@@ -298,6 +298,33 @@ export default async function ToolPage({
         ) : null;
       })()}
 
+      {/* 이 도구가 안 맞을 때 옆 후보로 넘어가는 길. 용도 칩은 홈 목록으로 돌아가지만,
+          여기서는 바로 다른 도구 상세로 간다. 도구 상세끼리 서로 링크하는 곳은 여기뿐이다. */}
+      {tool.related.length > 0 && (
+        <Section title="같은 일을 하는 다른 도구">
+          <ul className="space-y-1" data-testid="related-tools">
+            {tool.related.map((r) => (
+              <li key={r.slug}>
+                <Link
+                  href={`/tools/${r.slug}`}
+                  className="-mx-2 flex items-start gap-3 rounded-lg px-2 py-2 transition hover:bg-[var(--color-surface-2)]/45"
+                >
+                  <ToolLogo name={r.name} logoUrl={r.logoUrl} size="sm" className="mt-0.5" />
+                  <span className="min-w-0">
+                    <span className="block text-[14px] font-semibold text-[var(--color-text)]">
+                      {r.name}
+                    </span>
+                    <span className="block text-[13px] leading-relaxed text-[var(--color-text-mute)]">
+                      {r.summary}
+                    </span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
+
       {/* 두 층을 잇는 지점. 모델이 없는 도구가 대부분이라 있을 때만 그린다. */}
       {tool.models.length > 0 && (
         <Section title="이 도구가 쓰는 모델">

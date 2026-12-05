@@ -212,6 +212,12 @@ export interface ModelDetail {
   benchmarkRank: number | null;
   gap: Gap | null;
   benchmarks: BenchmarkRow[];
+  /**
+   * 이 모델을 안에 품은 도구. 모델 상세에서 도구 상세로 가는 유일한 길이다.
+   * 모델 페이지가 300개가 넘는데 예전엔 어디로도 링크가 나가지 않아서, 검색엔진이
+   * 모델 페이지를 아무리 읽어도 도구 페이지로 넘어갈 길이 없었다. 매핑이 없으면 null.
+   */
+  tool: { slug: string; name: string } | null;
 }
 
 export async function getModelDetail(
@@ -236,12 +242,15 @@ export async function getModelDetail(
       output_price_per_m: string | null;
       modalities: string[] | string;
       is_open_weight: boolean;
+      tool_slug: string | null;
+      tool_name: string | null;
     }>(sql`
     SELECT m.id, m.slug, m.name, m.description, m.status, m.released_at, m.context_window,
            m.input_price_per_m, m.output_price_per_m, m.modalities, m.is_open_weight,
            d.name AS developer_name, d.slug AS developer_slug, d.site_url AS developer_site_url,
-           d.country
+           d.country, t.slug AS tool_slug, t.name AS tool_name
     FROM model m JOIN developer d ON d.id = m.developer_id
+    LEFT JOIN tool t ON t.id = m.tool_id AND t.is_published
     WHERE m.slug = ${slug} AND m.is_published
     LIMIT 1
   `),
@@ -366,6 +375,10 @@ export async function getModelDetail(
         : null,
     ),
     benchmarks,
+    tool:
+      m.tool_slug && m.tool_name
+        ? { slug: m.tool_slug, name: m.tool_name }
+        : null,
   };
 }
 
@@ -610,6 +623,17 @@ export interface ToolDetail extends ToolListRow {
     score: number | null;
     tier: TierName | null;
   }[];
+  /**
+   * 같은 일을 하는 다른 도구. 이 도구가 안 맞을 때 넘어갈 후보이자, 도구 상세끼리
+   * 서로 잇는 링크다. 예전엔 도구 상세에서 다른 도구로 가는 링크가 0개라 검색엔진이
+   * 도구 페이지를 찾는 길이 홈 하나뿐이었다.
+   */
+  related: {
+    slug: string;
+    name: string;
+    summary: string;
+    logoUrl: string | null;
+  }[];
   /** 축별 점수. 후기가 없으면 빈 객체다 — 0이 아니라 "아직 없음"이다. */
   axisScores: Partial<Record<ToolAxis, { score: number; sampleCount: number }>>;
   /** 검색용 다른 이름. 화면 본문에는 안 나오고 메타데이터(keywords·JSON-LD)에만 쓴다. */
@@ -678,8 +702,8 @@ export const getToolDetail = cache(
     const t = rows.rows?.[0];
     if (!t) return null;
 
-    // 아래 두 쿼리는 서로 기다릴 이유가 없어서 같이 보낸다.
-    const [axes, models] = await Promise.all([
+    // 아래 세 쿼리는 서로 기다릴 이유가 없어서 같이 보낸다.
+    const [axes, models, related] = await Promise.all([
       // 축별 점수. OVERALL은 위에서 이미 조인했으므로 나머지 4축만 가져온다.
       db.execute<{ scope: ToolAxis; score: number; sample_count: number }>(sql`
       SELECT scope, score, sample_count
@@ -700,6 +724,25 @@ export const getToolDetail = cache(
       WHERE m.tool_id = ${t.id} AND m.is_published
       ORDER BY ms.score DESC NULLS LAST, m.name ASC
       LIMIT 12
+    `),
+      // 같은 일을 하는 다른 도구. 대표 용도가 같은 도구를 먼저, 그 일을 겸하는 도구를
+      // 뒤에 놓는다. 같은 줄 안에서는 홈 목록과 같은 순서(많이 쓰는 순)를 따른다.
+      db.execute<{
+        slug: string;
+        name: string;
+        summary: string;
+        logo_url: string | null;
+      }>(sql`
+      SELECT o.slug, o.name, o.summary, o.logo_url
+      FROM tool o
+      WHERE o.is_published
+        AND o.id <> ${t.id}
+        AND (o.purpose = ${t.purpose}::tool_purpose
+             OR ${t.purpose}::tool_purpose = ANY(o.also_for))
+      ORDER BY (o.purpose = ${t.purpose}::tool_purpose) DESC,
+               o.popularity_rank ASC NULLS LAST,
+               o.name ASC
+      LIMIT 6
     `),
     ]);
     const axisScores: Partial<
@@ -737,6 +780,12 @@ export const getToolDetail = cache(
       tier: t.tier,
       reviewCount: Number(t.review_count) || 0,
       models: models.rows ?? [],
+      related: (related.rows ?? []).map((r) => ({
+        slug: r.slug,
+        name: r.name,
+        summary: r.summary,
+        logoUrl: r.logo_url,
+      })),
       axisScores,
     };
   },

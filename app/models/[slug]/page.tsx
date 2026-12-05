@@ -106,6 +106,21 @@ export default async function ModelPage({ params }: { params: Promise<{ slug: st
         {model.description && (
           <p className="text-sm text-[var(--color-text-dim)]">{model.description}</p>
         )}
+        {/* 도구 상세의 "이 도구가 쓰는 모델"을 거꾸로 잇는 링크. 벤치마크를 보러 왔다가
+            "그래서 어디서 써?"로 넘어가는 길이고, 모델 페이지에서 나가는 유일한 도구 링크다. */}
+        {model.tool && (
+          <p className="text-sm text-[var(--color-text-dim)]" data-testid="model-tool">
+            {/* "이 모델은 ○○에서 쓸 수 있어요"라고 쓰지 않는다. 매핑은 개발사 규칙(SPEC 23.4)이라
+                GPT-3.5처럼 지금은 ChatGPT에서 못 고르는 옛 모델도 ChatGPT에 붙어 있다. */}
+            관련 도구:{" "}
+            <Link
+              href={`/tools/${model.tool.slug}`}
+              className="font-semibold text-[var(--color-text)] underline decoration-[var(--color-line)] underline-offset-4 hover:decoration-[var(--color-text-mute)]"
+            >
+              {model.tool.name}
+            </Link>
+          </p>
+        )}
       </header>
 
       <DualScore
