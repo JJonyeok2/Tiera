@@ -37,7 +37,7 @@ test("첫 화면은 하려는 일부터 고르게 한다", async ({ page }) => {
   await tiles.first().click();
   await expect(page).toHaveURL(/for=/);
   await expect(
-    main(page).locator('a:has-text("하려는 일 다시 고르기")'),
+    main(page).locator('a:has-text("다른 일 고르기")'),
   ).toBeVisible();
 });
 
@@ -477,7 +477,7 @@ test("이름을 몰라도 하려는 일로 검색된다 (ppt → 발표자료 �
   // SPEC 23.22. 예전엔 'ppt'가 감마·젠스파크 둘만 나왔다.
   await page.goto("/?q=ppt");
   const rows = main(page).locator("ul > li a[data-purpose]");
-  await expect(main(page)).toContainText("발표자료에 맞는 도구도 함께");
+  await expect(main(page)).toContainText("발표자료에 쓰는 도구도 함께");
   const purposes = await rows.evaluateAll((els) =>
     els.map((e) => e.getAttribute("data-purpose")),
   );

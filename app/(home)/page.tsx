@@ -139,7 +139,7 @@ export default async function HomePage({
             {/* 두 문장을 줄로 나눈다. 폭에 맡기면 "돈이 / 드는지"처럼 문장 중간에서
                 끊겨 읽는 호흡이 깨졌다. */}
             <p className="mt-2 text-[15px] leading-relaxed text-[var(--color-text-dim)] sm:mt-3 sm:text-[16px]">
-              어떤 AI를 써야 할지 모르겠을 때, 하려는 일부터 고르면 돼요.
+              어떤 AI를 써야 할지 모르겠을 때는 할 일부터 고르세요.
               <br />
               돈이 드는지, 한국어가 되는지 같이 보여드려요.
             </p>
@@ -167,7 +167,6 @@ export default async function HomePage({
             // 이름이 아니라 하려는 일로 걸려 온 결과가 섞여 있다는 걸 알린다. 안 그러면
             // "ppt"를 쳤는데 이름에 ppt가 없는 미리캔버스가 왜 나왔는지 의아해한다.
             <p className="mt-1.5 text-[14px] text-[var(--color-text-mute)]">
-              하려는 일{" "}
               {matchedPurposes.map((p, i) => (
                 <span key={p}>
                   {i > 0 && ", "}
@@ -179,7 +178,7 @@ export default async function HomePage({
                   </Link>
                 </span>
               ))}
-              에 맞는 도구도 함께 보여드려요.
+              에 쓰는 도구도 함께 보여드려요.
             </p>
           ) : null}
           {q ? null : (
@@ -188,7 +187,7 @@ export default async function HomePage({
                 href="/"
                 className="text-[13px] text-[var(--color-text-mute)] hover:underline"
               >
-                ← 하려는 일 다시 고르기
+                ← 다른 일 고르기
               </Link>
               <h1 className="mt-2 text-[28px] font-bold leading-[1.25] tracking-[-0.02em] text-[var(--color-text)] sm:text-[32px]">
                 {heading}
@@ -273,7 +272,7 @@ export default async function HomePage({
             // 이름을 몰라도 되는 길(하려는 일 고르기)로 돌려보낸다.
             <div className="mt-4">
               <p className="text-[13px] text-[var(--color-text-mute)]">
-                도구 이름을 몰라도 돼요. 하려는 일로 찾아보세요.
+                도구 이름을 몰라도 돼요. 할 일을 적어도 찾아 드려요.
               </p>
               <ul
                 className="mt-3 flex flex-wrap justify-center gap-1.5"
@@ -297,7 +296,7 @@ export default async function HomePage({
               href="/"
               className="mt-5 inline-block rounded-lg border border-[var(--color-line)] px-4 py-2 text-[13px] text-[var(--color-text-dim)] hover:border-[var(--color-text-mute)]"
             >
-              하려는 일 고르기로 돌아가기
+              다른 일 고르기
             </Link>
           )}
         </div>

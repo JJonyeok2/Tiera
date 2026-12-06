@@ -45,7 +45,7 @@ export const SITE_TAGLINE = "할 일 따라 고르는 AI";
  */
 export const SITE_TITLE = "나에게 맞는 AI 도구 찾기 | 무료·한국어·시작법 정리";
 export const SITE_DESCRIPTION =
-  "발표자료, 번역, 영상, 포트폴리오까지 — 하려는 일로 AI 도구를 골라보세요. 무료인지, 한국어가 되는지, 어떻게 시작하는지 정리해 뒀어요.";
+  "발표자료, 번역, 영상, 포트폴리오까지 — 할 일에 맞는 AI 도구를 골라보세요. 무료인지, 한국어가 되는지, 어떻게 시작하는지 정리해 뒀어요.";
 
 /** 절대 URL로 만든다. sitemap·canonical·OG에서 공통으로 쓴다. */
 export function absoluteUrl(path: string): string {

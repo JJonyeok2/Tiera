@@ -68,7 +68,7 @@ export default function Header({
   const placeholder =
     pathname === "/models"
       ? "모델 또는 개발사 검색"
-      : "도구 이름이나 하려는 일 (예: PPT, 번역)";
+      : "할 일이나 도구 이름 (예: PPT, 번역)";
 
   return (
     <header className="sticky top-0 z-30 border-b border-[var(--color-line)] bg-[var(--color-bg)]/92 backdrop-blur">
