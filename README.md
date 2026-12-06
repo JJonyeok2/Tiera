@@ -1,6 +1,6 @@
 # Tiera
 
-**어떤 AI를 써야 할지 모를 때.**
+**할 일 따라 고르는 AI.**
 
 👉 **https://tiera-sable.vercel.app**
 

@@ -11,7 +11,7 @@ export function websiteJsonLd(): Record<string, unknown> {
     "@type": "WebSite",
     name: SITE_NAME,
     // 브랜드 검색어("티에라")를 이 사이트와 묶기 위한 다른 이름. 구글 사이트 이름 표시에 쓰인다.
-    alternateName: ["티에라", "Tiera AI 도구 안내서"],
+    alternateName: ["티에라", "Tiera 할 일 따라 고르는 AI"],
     url: absoluteUrl("/"),
     inLanguage: "ko-KR",
     potentialAction: {

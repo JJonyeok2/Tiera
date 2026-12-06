@@ -12,7 +12,7 @@
  * 다시 자르는 법: python3 scripts/subset-og-font.py <Pretendard OTF 폴더>
  * ------------------------------------------------------------------------- */
 
-export const OG_TITLE = "어떤 AI를 써야 할지 모를 때";
+export const OG_TITLE = "할 일 따라 고르는 AI";
 export const OG_SUBTITLE = "쓸 일로 고르고, 돈이 드는지·한국어가 되는지 먼저 확인하세요";
 export const OG_CHIPS = ["대화", "자료조사", "발표자료", "이미지", "영상", "코딩"] as const;
 
