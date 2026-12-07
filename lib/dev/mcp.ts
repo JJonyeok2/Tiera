@@ -191,7 +191,10 @@ export const MCP_SERVERS: McpServer[] = [
     install: [
       {
         label: "JSON 설정",
-        code: '{ "filesystem": { "command": "npx", "args": ["-y", "@modelcontextprotocol/server-filesystem", "/path/to/allowed"] } }',
+        // 예전 예시 "/path/to/allowed"는 슬래시로 시작해서 구글이 이 사이트의 상대 주소로
+        // 읽고 크롤링했다가 404로 잡았다(Search Console, 2026-12). ~로 시작하는 실제
+        // 경로 모양으로 바꾼다. 이 서버는 ~를 홈 폴더로 풀어 준다.
+        code: '{ "filesystem": { "command": "npx", "args": ["-y", "@modelcontextprotocol/server-filesystem", "~/projects/my-app"] } }',
       },
     ],
     security: "교육용 예제예요. 허용 폴더는 최소로, 홈 폴더 전체는 열지 마세요.",
