@@ -12,6 +12,8 @@ const nextConfig: NextConfig = {
   // 다시 네모로 나오거나 이미지 생성 자체가 실패한다. 명시적으로 넣어 둔다.
   outputFileTracingIncludes: {
     "/opengraph-image": ["./assets/og/**"],
+    // /dev/tagging은 리포트를 런타임 경로(process.cwd() 기준)로 읽어서 자동 추적에 안 잡힌다. SPEC 27.6.
+    "/dev/tagging": ["./data/tagging-report.json"],
   },
 };
 

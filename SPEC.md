@@ -1991,3 +1991,116 @@ PR #2의 Preview 배포가 실패해서 원인을 찾았다. **이번 기능과 
 같이 고친 것: `/usage` 개발자 API 칸이 "아직 7일치가 안 모였다"(첫 배포 직후)와
 "못 불러왔다"(DB 오류)를 같은 문구로 보여주고 있었다. 첫 배포 직후 실제로 "불러오지 못했어요"가 떠서
 고장처럼 보였다. 전자는 "데이터를 모으는 중이에요"로 나눴다.
+
+---
+
+# 27. 도구 자동 태깅 — LLM이 붙인 태그를 사람이 적은 정답으로 채점 (2026-12-12)
+
+## 27.1 왜
+
+도구 카드의 속성(용도, 무료 여부, 한국어 지원, 플랫폼, 학생 무료)은 지금 전부 사람이
+공식 사이트를 열어 보고 적는다(db/seed-tools-data.ts 작성 규칙). 50개까지는 손으로 되지만
+도구가 늘면 이 일이 병목이 된다.
+
+그래서 "LLM에게 맡기면 얼마나 맞는가"를 **숫자로** 먼저 잰다. 이미 사람이 확인한 50개가
+그대로 정답지다. 정확도가 충분한 속성만 자동 태깅 초안으로 쓰고, 낮은 속성은 계속 사람이 본다.
+어느 쪽인지 감으로 정하지 않으려고 이 장을 만든다.
+
+## 27.2 범위
+
+- v1은 **평가만** 한다. 모델이 붙인 태그를 DB에 쓰지 않는다. 운영 DB에 확인 안 된 값을
+  넣지 않는다는 원칙(더미 리뷰 2,879건을 걷어낸 것과 같은 이유)을 그대로 지킨다.
+- 평가는 개발자가 로컬에서 CLI로 돌린다. 결과 JSON을 커밋하면 `/dev/tagging`이 그린다.
+- 운영 서버에서 Gemini를 부르지 않는다. API 키는 로컬 `.env.local`에만 둔다.
+
+## 27.3 입력과 출력
+
+- 입력(`TagInput`): slug, name, maker, siteUrl **만**. summary·priceNote·koreanNote처럼
+  정답이 비치는 필드는 절대 넣지 않는다. 넣으면 채점이 아니라 베끼기다.
+- 모델: Gemini API. 기본 `gemini-flash-latest`, `GEMINI_MODEL`로 바꾼다.
+- 도구: Google 검색 grounding(`google_search`)을 기본으로 켠다. `--no-search`로 끄면
+  모델이 아는 것만으로 답한다. 둘의 정확도 차이가 "검색이 얼마나 도움이 되나"의 답이다.
+- 출력: JSON 한 덩어리. enum 밖의 값, 빠진 필드는 파싱 실패로 기록한다(조용히 고치지 않는다).
+- 모르면 `koreanLevel: "UNKNOWN"`을 내도 된다고 프롬프트에 적는다. 채점에서는 틀림으로 세지만
+  `abstained`로 따로 센다. 지어낸 오답과 모른다는 답은 다른 실패다.
+
+## 27.4 채점
+
+| 속성 | 종류 | 지표 | 비고 |
+|---|---|---|---|
+| purpose | 단일 | 정확도 + 혼동행렬 | 11개 용도 |
+| alsoFor | 다중 | 완전일치율, micro P/R/F1 | 빈 집합끼리는 일치 |
+| pricingKind | 단일 | 정확도 + 혼동행렬 | FREEMIUM vs TRIAL 혼동이 핵심 위험 |
+| koreanLevel | 단일 | 정확도 + 혼동행렬 + abstained | **정답이 UNKNOWN인 도구는 분모에서 뺀다** |
+| platforms | 다중 | 완전일치율, micro P/R/F1 | |
+| studentFree | 단일(불리언) | 정확도 | 정답 true가 10개뿐이라 정확도만 보면 속는다 — 혼동행렬을 같이 본다 |
+
+- 실패한 도구(파싱 실패, API 오류)는 모든 속성의 분모에서 빠지고 `failed`에 남는다.
+  화면에 "50개 중 N개 채점"(도구 수는 report.total에서 읽는다)을 항상 같이 쓴다.
+- 비율은 0~1 실수로 저장하고 화면에서만 %로 바꾼다.
+
+## 27.5 파일
+
+| 파일 | 내용 |
+|---|---|
+| `lib/tagging/types.ts` | 공용 타입 계약 (먼저 만든다) |
+| `lib/tagging/ground-truth.ts` | SEED_TOOLS → `TagInput[]`, 정답 `ToolTags` 맵 |
+| `lib/tagging/prompt.ts` | 프롬프트 생성 (순수 함수) |
+| `lib/tagging/parse.ts` | 모델 응답 텍스트 → `TagPrediction` (zod 검증, 코드펜스 허용) |
+| `lib/tagging/score.ts` | 정답 + 예측 → `FieldScore[]`, `ToolMismatch[]` |
+| `lib/tagging/report.ts` | 위를 묶어 `TaggingReport` 생성 |
+| `lib/tagging/gemini.ts` | Gemini REST 호출. 타임아웃, 429/5xx 재시도(지수 백오프), 키는 헤더로만 |
+| `lib/tagging/run.ts` | 캐시 경로(`cachePath`, 모델 이름 정리), 동시 실행 풀(`runPool`) |
+| `lib/tagging/load-report.ts` | 화면이 리포트 JSON을 읽는다. `TAGGING_REPORT_PATH`로 경로를 바꿀 수 있다(e2e 픽스처용) |
+| `app/dev/tagging/verdict.ts` | "초안으로 써도 됨" 기준 80% 상수와 판정 |
+| `scripts/tag-eval.ts` | CLI. `--limit N`, `--only a,b`, `--concurrency N`(기본 2), `--no-search`, `--model` |
+| `data/tagging-report.json` | 최신 결과(커밋 대상). 없으면 화면이 "아직 돌리지 않음"을 보여준다 |
+| `app/dev/tagging/page.tsx` | 결과 화면 |
+| `tests/tagging-*.test.ts`, `tests/e2e/tagging.spec.ts` | 테스트 |
+
+- 원시 응답은 `.cache/tagging/<model>/<search|nosearch>/<slug>.json`에 캐시한다(gitignore).
+  같은 설정, 같은 프롬프트(해시로 확인)로 다시 돌리면 API를 부르지 않는다. `--fresh`로 무시한다.
+- 키가 없으면 CLI는 호출 전에 한 줄 안내를 찍고 종료 코드 1로 끝난다.
+
+## 27.6 화면 `/dev/tagging`
+
+- 맨 위: 모델, 검색 사용 여부, 실행 시각, "50개 중 N개 채점"(도구 수는 report.total에서 읽는다).
+- 속성별 점수 표: 단일은 정확도(+ koreanLevel은 "모른다고 답함 N"), 다중은 완전일치율과 F1.
+  정확도 80% 이상이면 "초안으로 써도 됨", 미만이면 "사람이 확인" 표시. 기준은 상수 하나로 둔다.
+- 혼동행렬: purpose, pricingKind, koreanLevel. 대각선 밖 칸만 강조.
+- 틀린 것 표: 도구, 속성, 정답, 모델 답.
+- 리포트 파일이 없으면 실행 방법(`npm run tag:eval`) 안내만 보인다.
+- 개발자 탭(DevNav)에 "자동 태깅"을 추가한다.
+
+## 27.7 작업 분할 (병렬)
+
+서로 다른 파일만 건드리도록 나눴다. 공용 계약은 types.ts 하나다.
+
+| Task | 담당 파일 | 의존 |
+|---|---|---|
+| A. 채점 코어 | ground-truth, prompt, parse, score, report + 단위 테스트 | types.ts |
+| B. 실행기 | gemini.ts, scripts/tag-eval.ts, package.json 스크립트, .env.example, .gitignore | types.ts, A의 함수 이름(27.5) |
+| C. 화면 | app/dev/tagging, DevNav 탭, 샘플 리포트 픽스처, e2e | types.ts |
+
+A·B·C를 동시에 돌리고, 끝나면 스펙 준수 리뷰와 보안·유지보수 리뷰를 동시에 돌린다.
+
+## 27.8 검증
+
+- 단위: 채점 지표를 손으로 계산한 작은 예제와 대조, 파싱 실패 케이스(enum 밖, 필드 누락, 코드펜스).
+- 실행기: fetch를 가짜로 바꿔 재시도·타임아웃·캐시 동작 확인. 실제 API는 부르지 않는다.
+- 화면: 픽스처 리포트로 e2e. 리포트 없을 때 안내 문구.
+- 최종: 로컬에서 실제 키로 `npm run tag:eval` → 화면 확인은 사람이 한다.
+
+## 27.9 QA에서 고친 것 (2026-12-12)
+
+리뷰 에이전트 두 개(스펙 준수 / 보안·유지보수)를 동시에 돌려 나온 지적 중 반영한 것.
+
+- 타임아웃이 응답 헤더까지만 걸려 있었다. 본문이 멈추면 작업자 하나가 영원히 묶인다 → 본문을 다 읽을 때까지 타이머 유지
+- 캐시 경로 계산이 try 밖이라 slug 하나가 이상하면 전체 실행이 멈췄다 → try 안으로
+- 모델이 라벨을 하나도 안 내면 F1이 "—"(채점 안 됨)로 나왔다 → 0으로
+- prompt.ts를 고쳐도 예전 캐시 답을 그대로 채점했다 → 캐시에 프롬프트 해시를 남기고 다르면 다시 부름
+- 캐시 저장 실패가 도구 실패로 기록됐다 → 경고만
+- `models/` 접두어가 붙은 모델 이름이 URL에서 404가 났다 → 접두어 제거
+- `Retry-After: 0`이면 바로 다시 쳤다 → 백오프보다 짧게 쉬지 않음
+- 리포트 기본 경로, 빈 집합 표기 "(없음)"이 두 군데씩 적혀 있었다 → 상수 하나로
+- 리포트 없을 때 화면에 e2e가 없었다 → tests/e2e/tagging-empty.spec.ts
