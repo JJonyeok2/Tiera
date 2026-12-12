@@ -44,4 +44,11 @@ export function sweepRateLimit(now = Date.now()) {
 
 /** 리뷰 작성: 사용자당 10분에 5건. SPEC 11절. */
 export const REVIEW_LIMIT = { limit: 5, windowMs: 10 * 60 * 1000 };
+/**
+ * 리뷰 수정, 삭제: 사용자당 10분에 20건.
+ * 작성(5건)보다 넉넉하게 둔다. 오타를 몇 번 고치는 건 정상 사용이다.
+ * 다만 수정, 삭제도 매번 점수 재계산(recompute)을 돌리므로 제한이 아예 없으면
+ * 로그인한 계정 하나로 DB에 무거운 집계를 계속 걸 수 있다.
+ */
+export const REVIEW_EDIT_LIMIT = { limit: 20, windowMs: 10 * 60 * 1000 };
 /* Footer: lib/rate-limit.ts */

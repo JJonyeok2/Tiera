@@ -2,26 +2,15 @@
    다른 크론과 같은 방식: CRON_SECRET Bearer 검증, 미설정 503 / 불일치 401.
    OPENROUTER_API_KEY가 없으면 503 — 키 없이 조용히 성공하면 화면이 계속 옛 숫자를 보여준다. */
 import { NextResponse } from "next/server";
+import { checkCronAuth } from "@/lib/cron-auth";
 import { syncOpenRouterUsage } from "@/lib/usage/sync";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
 
 async function handle(req: Request) {
-  const secret = process.env.CRON_SECRET;
-  if (!secret) {
-    return NextResponse.json(
-      { error: { code: "CRON_SECRET_NOT_SET", message: "서버에 CRON_SECRET이 설정되어 있지 않습니다." } },
-      { status: 503 },
-    );
-  }
-  const provided = req.headers.get("authorization")?.replace(/^Bearer\s+/i, "");
-  if (provided !== secret) {
-    return NextResponse.json(
-      { error: { code: "UNAUTHORIZED", message: "시크릿이 일치하지 않습니다." } },
-      { status: 401 },
-    );
-  }
+  const denied = checkCronAuth(req);
+  if (denied) return denied;
 
   const key = process.env.OPENROUTER_API_KEY;
   if (!key) {
