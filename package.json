@@ -30,12 +30,12 @@
     "dotenv": "^17.4.2",
     "drizzle-orm": "^0.45.2",
     "hyparquet": "^1.30.0",
-    "next": "^15.5.25",
+    "next": "^15.5.29",
     "next-auth": "^5.0.0-beta.32",
     "pg": "^8.23.0",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
-    "zod": "^4.5.4"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.7",
