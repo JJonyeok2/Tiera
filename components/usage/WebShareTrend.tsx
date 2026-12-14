@@ -44,10 +44,10 @@ export default function WebShareTrend({ series, months }: { series: TrendSeries[
 
   return (
     <figure className="max-w-[720px] space-y-2" data-testid="web-trend">
-      <div className="flex flex-wrap gap-x-4 gap-y-1 text-[12.5px] text-[var(--color-text-dim)]" aria-hidden>
+      <div className="flex flex-wrap gap-x-4 gap-y-1 text-caption text-[var(--color-text-dim)]" aria-hidden>
         {series.map((s) => (
           <span key={s.key} className="inline-flex items-center gap-1.5">
-            <span className="inline-block h-[2px] w-4 rounded" style={{ background: s.color }} />
+            <span className="inline-block h-[2px] w-4 rounded-md" style={{ background: s.color }} />
             {s.name}
           </span>
         ))}
@@ -125,7 +125,7 @@ export default function WebShareTrend({ series, months }: { series: TrendSeries[
         </svg>
         {hover && (
           <div
-            className="pointer-events-none absolute top-2 rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2 text-[12px] shadow-sm"
+            className="pointer-events-none absolute top-2 rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2 text-caption shadow-sm"
             style={{ left: `${(x(hover) / W) * 100}%`, transform: "translateX(-50%)" }}
           >
             <div className="mb-1 font-semibold text-[var(--color-text)]">{hover.replace("-", ".")}</div>
@@ -138,17 +138,17 @@ export default function WebShareTrend({ series, months }: { series: TrendSeries[
           </div>
         )}
       </div>
-      <figcaption className="text-[12px] text-[var(--color-text-mute)]">
+      <figcaption className="text-caption text-[var(--color-text-mute)]">
         점은 Similarweb이 숫자를 공개한 달이에요. 점 사이 점선은 그 사이 값을 모른다는 뜻이에요.
       </figcaption>
-      <details className="text-[12.5px]">
+      <details className="text-caption">
         <summary className="cursor-pointer text-[var(--color-text-mute)]">표로 보기</summary>
         <table className="mt-2 w-full text-left tabular-nums">
           <thead>
             <tr className="text-[var(--color-text-mute)]">
-              <th className="py-1 font-medium">달</th>
+              <th className="py-1 font-semibold">달</th>
               {series.map((s) => (
-                <th key={s.key} className="py-1 text-right font-medium">{s.name}</th>
+                <th key={s.key} className="py-1 text-right font-semibold">{s.name}</th>
               ))}
             </tr>
           </thead>

@@ -62,17 +62,17 @@ export default function ScoreTypeSwitch({
           >
             <div className="flex flex-wrap items-baseline gap-x-2">
               <span
-                className={`text-sm font-semibold ${
+                className={`text-small font-semibold ${
                   active ? "text-[var(--color-text)]" : "text-[var(--color-text-dim)]"
                 }`}
               >
                 {p.label}
               </span>
-              <span className="text-[11px] tabular-nums text-[var(--color-text-mute)]">
+              <span className="text-caption tabular-nums text-[var(--color-text-mute)]">
                 {totals[p.value].toLocaleString("ko-KR")}개
               </span>
             </div>
-            <p className="mt-0.5 text-[11px] leading-snug text-[var(--color-text-mute)]">
+            <p className="mt-0.5 text-caption leading-snug text-[var(--color-text-mute)]">
               {p.desc}
             </p>
           </button>

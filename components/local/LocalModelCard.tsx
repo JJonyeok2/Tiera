@@ -40,12 +40,12 @@ export default function LocalModelCard({
     <article
       data-testid="local-model-card"
       data-verdict={j.verdict}
-      className="flex min-w-0 flex-col gap-3 rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] p-4"
+      className="flex min-w-0 flex-col gap-3 rounded-xl border border-[var(--color-line)] bg-[var(--color-surface)] p-4"
     >
       <header className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <h3 className="text-[16px] font-bold text-[var(--color-text)]">{v.name}</h3>
-          <p className="text-[12.5px] text-[var(--color-text-mute)]">
+          <h3 className="text-body font-bold text-[var(--color-text)]">{v.name}</h3>
+          <p className="text-caption text-[var(--color-text-mute)]">
             {v.developer} · {formatParams(v)} · {v.quant}
           </p>
         </div>
@@ -56,24 +56,24 @@ export default function LocalModelCard({
             title={`벤치마크 종합 ${score.score.toFixed(1)}점 — 모델 상세 보기`}
           >
             <TierStar tier={score.tier} size={18} />
-            <span className="text-[11.5px] font-semibold" style={{ color: tierVar(score.tier) }}>
+            <span className="text-caption font-semibold" style={{ color: tierVar(score.tier) }}>
               {TIER_LABEL[score.tier]}
             </span>
           </Link>
         ) : (
-          <span className="shrink-0 text-[11.5px] text-[var(--color-text-mute)]">티어 정보 없음</span>
+          <span className="shrink-0 text-caption text-[var(--color-text-mute)]">티어 정보 없음</span>
         )}
       </header>
 
-      {v.note && <p className="text-[13px] leading-relaxed text-[var(--color-text-dim)]">{v.note}</p>}
+      {v.note && <p className="text-small leading-relaxed text-[var(--color-text-dim)]">{v.note}</p>}
 
       {j.verdict === "short" ? (
-        <p className="text-[13px] text-[var(--color-text-dim)]">
+        <p className="text-small text-[var(--color-text-dim)]">
           이 모델은 최대 {formatContext(v.maxContext)}까지만 받아서 {formatContext(context)}이 필요한 이 쓰임새에는 짧아요.
         </p>
       ) : (
         <div className="space-y-1">
-          <div className="flex items-baseline justify-between text-[12.5px]">
+          <div className="flex items-baseline justify-between text-caption">
             <span className="text-[var(--color-text-dim)]">
               필요 <strong className="tabular-nums text-[var(--color-text)]">{formatGb(j.requiredGb)}</strong>
             </span>
@@ -87,12 +87,12 @@ export default function LocalModelCard({
             <div className="h-full rounded-full" style={{ width: `${ratio * 100}%`, background: BAR_TONE[j.verdict] }} />
           </div>
           {j.verdict === "fit" && ratio > TIGHT && (
-            <p className="text-[12px] text-[var(--color-text-mute)]">
+            <p className="text-caption text-[var(--color-text-mute)]">
               빠듯해요. 브라우저나 게임처럼 그래픽카드를 쓰는 프로그램을 닫고 쓰세요.
             </p>
           )}
           {j.requiredGb > j.capacityGb && (
-            <p className="text-[12px] text-[var(--color-text-mute)]">
+            <p className="text-caption text-[var(--color-text-mute)]">
               {formatGb(j.requiredGb - j.capacityGb)} 모자라요
             </p>
           )}

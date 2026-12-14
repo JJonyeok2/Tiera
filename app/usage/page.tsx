@@ -58,7 +58,7 @@ function Bars({ rows }: { rows: { key: string; label: string; value: number; tex
   return (
     <ul className="space-y-1.5">
       {rows.map((r) => (
-        <li key={r.key} className="grid grid-cols-[6.5rem_1fr_auto] items-center gap-2 text-[13px]">
+        <li key={r.key} className="grid grid-cols-[6.5rem_1fr_auto] items-center gap-2 text-small">
           <span className="truncate text-[var(--color-text)]">
             {r.rank && <span className="mr-1 tabular-nums text-[var(--color-text-mute)]">{r.rank}</span>}
             {r.label}
@@ -138,36 +138,36 @@ export default async function UsagePage() {
 
   return (
     <div className="space-y-10 pb-16 pt-7">
-      <Link href="/" className="text-[13px] text-[var(--color-text-mute)] hover:underline">
+      <Link href="/" className="text-small text-[var(--color-text-mute)] hover:underline">
         ← 도구로 돌아가기
       </Link>
 
       <header className="space-y-2">
-        <h1 className="text-[26px] font-bold tracking-[-0.02em] text-[var(--color-text)]">{TITLE}</h1>
-        <p className="max-w-2xl text-[14.5px] leading-relaxed text-[var(--color-text-dim)]">
+        <h1 className="text-h2 font-bold tracking-[-0.02em] text-[var(--color-text)]">{TITLE}</h1>
+        <p className="max-w-2xl text-small leading-relaxed text-[var(--color-text-dim)]">
           &quot;요즘 누가 제일 많이 써?&quot;에 대한 답은 <strong className="text-[var(--color-text)]">무엇으로 재느냐</strong>에
           따라 달라요. 세 가지 잣대를 나란히 놓았어요. 잣대끼리는 단위가 달라서 합치지 않았어요.
         </p>
       </header>
 
       <section aria-labelledby="tiles-h" className="space-y-3">
-        <h2 id="tiles-h" className="text-[17px] font-bold text-[var(--color-text)]">잣대별 1등</h2>
+        <h2 id="tiles-h" className="text-lead font-bold text-[var(--color-text)]">잣대별 1등</h2>
         <ul className="grid gap-3 sm:grid-cols-3" data-testid="usage-tiles">
           {tiles.map((t) => (
             <li
               key={t.id}
               data-testid={`tile-${t.id}`}
-              className="flex flex-col gap-1 rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] p-4"
+              className="flex flex-col gap-1 rounded-xl border border-[var(--color-line)] bg-[var(--color-surface)] p-4"
             >
-              <span className="text-[12.5px] text-[var(--color-text-mute)]">{t.label}</span>
+              <span className="text-caption text-[var(--color-text-mute)]">{t.label}</span>
               {t.top === "–" ? (
-                <span className="text-[14px] text-[var(--color-text-dim)]">{t.value}</span>
+                <span className="text-small text-[var(--color-text-dim)]">{t.value}</span>
               ) : (
                 <>
-                  <span className="text-[22px] font-bold text-[var(--color-text)]">{t.top}</span>
-                  <span className="text-[15px] font-semibold tabular-nums text-[var(--color-text)]">{t.value}</span>
-                  <span className="text-[12.5px] text-[var(--color-text-dim)]">{t.second}</span>
-                  <span className="mt-auto pt-1 text-[11.5px] text-[var(--color-text-mute)]">{t.when}</span>
+                  <span className="text-h3 font-bold text-[var(--color-text)]">{t.top}</span>
+                  <span className="text-body font-semibold tabular-nums text-[var(--color-text)]">{t.value}</span>
+                  <span className="text-caption text-[var(--color-text-dim)]">{t.second}</span>
+                  <span className="mt-auto pt-1 text-caption text-[var(--color-text-mute)]">{t.when}</span>
                 </>
               )}
             </li>
@@ -177,14 +177,14 @@ export default async function UsagePage() {
 
       <section aria-labelledby="big3-h" className="space-y-4" data-testid="big3">
         <div>
-          <h2 id="big3-h" className="text-[17px] font-bold text-[var(--color-text)]">ChatGPT · Gemini · Claude</h2>
-          <p className="text-[13px] text-[var(--color-text-mute)]">
+          <h2 id="big3-h" className="text-lead font-bold text-[var(--color-text)]">ChatGPT · Gemini · Claude</h2>
+          <p className="text-small text-[var(--color-text-mute)]">
             잣대마다 막대 길이의 기준이 달라요. 같은 잣대 안에서만 비교해 주세요.
           </p>
         </div>
         <div className="grid gap-6 md:grid-cols-3">
           <div className="space-y-2">
-            <h3 className="text-[13.5px] font-semibold text-[var(--color-text-dim)]">국내 앱 사용자 · {fmtMonth(appMonth)}</h3>
+            <h3 className="text-small font-semibold text-[var(--color-text-dim)]">국내 앱 사용자 · {fmtMonth(appMonth)}</h3>
             <Bars
               rows={BIG3.map((b) => {
                 const a = APP_USERS.find((x) => x.brand === b.key);
@@ -193,7 +193,7 @@ export default async function UsagePage() {
             />
           </div>
           <div className="space-y-2">
-            <h3 className="text-[13.5px] font-semibold text-[var(--color-text-dim)]">세계 웹 방문 · {fmtMonth(web.month)}</h3>
+            <h3 className="text-small font-semibold text-[var(--color-text-dim)]">세계 웹 방문 · {fmtMonth(web.month)}</h3>
             <Bars
               rows={BIG3.map((b) => {
                 const v = web.share[b.key];
@@ -202,7 +202,7 @@ export default async function UsagePage() {
             />
           </div>
           <div className="space-y-2">
-            <h3 className="text-[13.5px] font-semibold text-[var(--color-text-dim)]">개발자 API · 최근 7일</h3>
+            <h3 className="text-small font-semibold text-[var(--color-text-dim)]">개발자 API · 최근 7일</h3>
             {api.status === "ok" ? (
               <Bars
                 rows={BIG3.map((b) => {
@@ -217,7 +217,7 @@ export default async function UsagePage() {
                 })}
               />
             ) : (
-              <p className="text-[13px] text-[var(--color-text-mute)]">지금은 불러오지 못했어요.</p>
+              <p className="text-small text-[var(--color-text-mute)]">지금은 불러오지 못했어요.</p>
             )}
           </div>
         </div>
@@ -225,8 +225,8 @@ export default async function UsagePage() {
 
       <section aria-labelledby="trend-h" className="space-y-3">
         <div>
-          <h2 id="trend-h" className="text-[17px] font-bold text-[var(--color-text)]">세계 웹 방문 점유율, 1년 사이</h2>
-          <p className="text-[13.5px] text-[var(--color-text-dim)]">
+          <h2 id="trend-h" className="text-lead font-bold text-[var(--color-text)]">세계 웹 방문 점유율, 1년 사이</h2>
+          <p className="text-small text-[var(--color-text-dim)]">
             {fmtMonth(first.month)} ChatGPT {first.share.chatgpt}%, Claude {first.share.claude}% →{" "}
             {fmtMonth(web.month)} ChatGPT {web.share.chatgpt}%, Claude {web.share.claude}%.
           </p>
@@ -236,8 +236,8 @@ export default async function UsagePage() {
 
       <section aria-labelledby="api-h" className="space-y-3" data-testid="api-section">
         <div>
-          <h2 id="api-h" className="text-[17px] font-bold text-[var(--color-text)]">개발자 API에서는</h2>
-          <p className="text-[13.5px] text-[var(--color-text-dim)]">
+          <h2 id="api-h" className="text-lead font-bold text-[var(--color-text)]">개발자 API에서는</h2>
+          <p className="text-small text-[var(--color-text-dim)]">
             앱을 만드는 개발자들이 OpenRouter를 거쳐 쓴 토큰 양이에요. 사람들이 직접 쓰는 순위와 꽤 달라요.
           </p>
         </div>
@@ -256,21 +256,21 @@ export default async function UsagePage() {
                     : ` (${s.deltaPt > 0 ? "▲" : "▼"}${Math.abs(s.deltaPt).toFixed(1)}%p)`),
               }))}
             />
-            <p className="text-[12px] text-[var(--color-text-mute)]">
+            <p className="text-caption text-[var(--color-text-mute)]">
               {api.usage.start} ~ {api.usage.end} (UTC) 7일 합계 기준, 괄호는 그 전 7일 대비. 상위 50개 모델 밖 합계
               {" "}{fmtPct(api.usage.otherShare)}는 순위에서 뺐어요.
             </p>
           </>
         ) : (
-          <p className="text-[13.5px] text-[var(--color-text-mute)]" data-testid="api-unavailable">
+          <p className="text-small text-[var(--color-text-mute)]" data-testid="api-unavailable">
             {api.status === "empty" ? "아직 7일치가 다 모이지 않았어요." : "지금은 불러오지 못했어요."} 잠시 뒤 다시 와 주세요.
           </p>
         )}
       </section>
 
-      <section aria-labelledby="how-h" className="space-y-3 rounded-2xl bg-[var(--color-surface-2)] p-5" id="sources">
-        <h2 id="how-h" className="text-[15px] font-bold text-[var(--color-text)]">잣대마다 무엇을 세고, 무엇을 못 세나</h2>
-        <dl className="space-y-3 text-[13.5px] leading-relaxed text-[var(--color-text-dim)]">
+      <section aria-labelledby="how-h" className="space-y-3 rounded-xl bg-[var(--color-surface-2)] p-5" id="sources">
+        <h2 id="how-h" className="text-body font-bold text-[var(--color-text)]">잣대마다 무엇을 세고, 무엇을 못 세나</h2>
+        <dl className="space-y-3 text-small leading-relaxed text-[var(--color-text-dim)]">
           <div>
             <dt className="font-semibold text-[var(--color-text)]">국내 앱 사용자</dt>
             <dd>

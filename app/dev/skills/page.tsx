@@ -45,16 +45,16 @@ export default function SkillsPage() {
             key={s.slug}
             id={s.slug}
             data-testid="skill-card"
-            className="flex min-w-0 scroll-mt-20 flex-col gap-3 rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] p-5"
+            className="flex min-w-0 scroll-mt-20 flex-col gap-3 rounded-xl border border-[var(--color-line)] bg-[var(--color-surface)] p-5"
           >
             <div className="flex flex-wrap items-center gap-2">
-              <h2 className="text-[16px] font-bold text-[var(--color-text)]">{s.name}</h2>
+              <h2 className="text-body font-bold text-[var(--color-text)]">{s.name}</h2>
               {s.official ? <Badge tone="good">공식</Badge> : <Badge>커뮤니티</Badge>}
               {s.popularity && <Badge>{s.popularity}</Badge>}
             </div>
-            <p className="text-[12.5px] text-[var(--color-text-mute)]">{s.publisher}</p>
-            <p className="text-[14px] leading-relaxed text-[var(--color-text)]">{s.what}</p>
-            <p className="text-[12.5px] text-[var(--color-text-dim)]">
+            <p className="text-caption text-[var(--color-text-mute)]">{s.publisher}</p>
+            <p className="text-small leading-relaxed text-[var(--color-text)]">{s.what}</p>
+            <p className="text-caption text-[var(--color-text-dim)]">
               <span className="text-[var(--color-text-mute)]">쓸 수 있는 곳 · </span>
               {s.worksIn}
             </p>

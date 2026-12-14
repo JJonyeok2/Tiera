@@ -72,14 +72,14 @@ export default function DevHome() {
           <li key={c.href}>
             <Link
               href={c.href}
-              className="group flex h-full flex-col gap-2 rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] p-5 transition hover:border-[var(--color-text-mute)]"
+              className="group flex h-full flex-col gap-2 rounded-xl border border-[var(--color-line)] bg-[var(--color-surface)] p-5 transition hover:border-[var(--color-text-mute)]"
             >
               <div className="flex items-baseline justify-between gap-2">
-                <h2 className="text-[17px] font-bold text-[var(--color-text)]">{c.title}</h2>
-                <span className="text-[12px] text-[var(--color-text-mute)]">{c.count}</span>
+                <h2 className="text-lead font-bold text-[var(--color-text)]">{c.title}</h2>
+                <span className="text-caption text-[var(--color-text-mute)]">{c.count}</span>
               </div>
-              <p className="text-[13.5px] leading-relaxed text-[var(--color-text-dim)]">{c.what}</p>
-              <span className="mt-auto pt-1 text-[13px] font-medium text-[var(--color-text)] group-hover:underline">
+              <p className="text-small leading-relaxed text-[var(--color-text-dim)]">{c.what}</p>
+              <span className="mt-auto pt-1 text-small font-semibold text-[var(--color-text)] group-hover:underline">
                 보러 가기 →
               </span>
             </Link>
@@ -88,24 +88,24 @@ export default function DevHome() {
       </ul>
 
       <section className="space-y-3">
-        <h2 className="text-[17px] font-bold text-[var(--color-text)]">하네스를 넘나드는 공통 표준 두 가지</h2>
-        <p className="text-[13.5px] text-[var(--color-text-dim)]">
+        <h2 className="text-lead font-bold text-[var(--color-text)]">하네스를 넘나드는 공통 표준 두 가지</h2>
+        <p className="text-small text-[var(--color-text-dim)]">
           이 두 형식으로 써 두면 하네스를 바꿔도 대부분 그대로 쓸 수 있어요.
         </p>
         <ul className="grid gap-3 sm:grid-cols-2">
           {STANDARDS.map((s) => (
-            <li key={s.name} className="space-y-2 rounded-2xl border border-[var(--color-line)] p-5">
-              <h3 className="font-mono text-[15px] font-semibold text-[var(--color-text)]">{s.name}</h3>
-              <p className="text-[13.5px] leading-relaxed text-[var(--color-text-dim)]">{s.what}</p>
+            <li key={s.name} className="space-y-2 rounded-xl border border-[var(--color-line)] p-5">
+              <h3 className="font-mono text-body font-semibold text-[var(--color-text)]">{s.name}</h3>
+              <p className="text-small leading-relaxed text-[var(--color-text-dim)]">{s.what}</p>
               <ExtLink href={s.url}>공식 사이트</ExtLink>
             </li>
           ))}
         </ul>
       </section>
 
-      <section className="space-y-2 rounded-2xl bg-[var(--color-surface-2)] p-5">
-        <h2 className="text-[15px] font-bold text-[var(--color-text)]">처음이라면 이 순서로</h2>
-        <ol className="list-decimal space-y-1 pl-5 text-[13.5px] leading-relaxed text-[var(--color-text-dim)]">
+      <section className="space-y-2 rounded-xl bg-[var(--color-surface-2)] p-5">
+        <h2 className="text-body font-bold text-[var(--color-text)]">처음이라면 이 순서로</h2>
+        <ol className="list-decimal space-y-1 pl-5 text-small leading-relaxed text-[var(--color-text-dim)]">
           <li>
             <Link href="/dev/harness" className="underline underline-offset-4">하네스</Link>를 하나 고른다(무료로 시작하려면 Codex·Antigravity CLI·Copilot CLI).
           </li>

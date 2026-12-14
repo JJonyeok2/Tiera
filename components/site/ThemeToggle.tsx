@@ -51,7 +51,7 @@ export default function ThemeToggle() {
         aria-label="화면 테마"
         title="화면 테마"
         onClick={() => setOpen((v) => !v)}
-        className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--color-line)] bg-[var(--color-surface)] text-[13px] text-[var(--color-text-dim)] transition hover:border-[var(--color-text-mute)]"
+        className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--color-line)] bg-[var(--color-surface)] text-small text-[var(--color-text-dim)] transition hover:border-[var(--color-text-mute)]"
       >
         {/* 서버는 저장된 테마를 모른다(=system). 클라이언트는 마운트 직후 알게 되므로
             이 자리는 원래 어긋난다. 실제 버그가 아니라 경고만 끈다. */}
@@ -79,7 +79,7 @@ export default function ThemeToggle() {
                 setTheme(o.value);
                 setOpen(false);
               }}
-              className={`flex w-full items-center gap-2 px-3 py-1.5 text-left text-xs transition ${
+              className={`flex w-full items-center gap-2 px-3 py-1.5 text-left text-caption transition ${
                 active
                   ? "bg-[var(--color-surface-2)] text-[var(--color-text)]"
                   : "text-[var(--color-text-mute)] hover:text-[var(--color-text-dim)]"

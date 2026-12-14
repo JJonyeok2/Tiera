@@ -32,10 +32,10 @@ export default async function ComparePage({
   if (models.length < 2) {
     return (
       <div className="py-20 text-center">
-        <p className="text-sm text-[var(--color-text-dim)]">
+        <p className="text-small text-[var(--color-text-dim)]">
           비교하려면 모델을 2개 이상 골라 주세요. (최대 {MAX_COMPARE_MODELS}개)
         </p>
-        <Link href="/models" className="mt-3 inline-block text-xs text-[var(--color-tier-prism)] hover:underline">
+        <Link href="/models" className="mt-3 inline-block text-caption text-[var(--color-tier-prism)] hover:underline">
           모델 순위에서 고르기
         </Link>
       </div>
@@ -58,19 +58,19 @@ export default async function ComparePage({
   return (
     <div className="space-y-8 py-7">
       <header>
-        <Link href="/models" className="text-xs text-[var(--color-text-mute)] hover:underline">
+        <Link href="/models" className="text-caption text-[var(--color-text-mute)] hover:underline">
           ← 모델 순위로
         </Link>
-        <h1 className="mt-2 text-2xl font-bold">모델 비교</h1>
+        <h1 className="mt-2 text-h3 font-bold">모델 비교</h1>
       </header>
 
       <div className="grid gap-3" style={{ gridTemplateColumns: `repeat(${models.length}, minmax(0,1fr))` }}>
         {models.map((m) => (
           <div key={m.slug} className="rounded-xl border border-[var(--color-line)] bg-[var(--color-surface)] p-4 text-center">
-            <Link href={`/models/${m.slug}`} className="text-sm font-semibold hover:underline">
+            <Link href={`/models/${m.slug}`} className="text-small font-semibold hover:underline">
               {m.name}
             </Link>
-            <p className="mt-0.5 text-[11px] text-[var(--color-text-mute)]">
+            <p className="mt-0.5 text-caption text-[var(--color-text-mute)]">
               {m.developerName} · {COUNTRY_LABEL[m.country]}
             </p>
             {m.community.OVERALL && (
@@ -78,15 +78,15 @@ export default async function ComparePage({
                 <div className="mt-3 flex justify-center">
                   <TierStar tier={toKey(m.community.OVERALL.tier)} size={48} glow />
                 </div>
-                <p className="mt-2 text-2xl font-bold tabular-nums">
+                <p className="mt-2 text-h3 font-bold tabular-nums">
                   {m.community.OVERALL.score.toFixed(1)}
                 </p>
-                <p className="text-[10px] tracking-[0.18em] text-[var(--color-text-dim)]">
+                <p className="text-caption tracking-[0.18em] text-[var(--color-text-dim)]">
                   {TIER_LABEL[toKey(m.community.OVERALL.tier)]}
                 </p>
               </>
             )}
-            <p className="mt-2 text-[11px] text-[var(--color-text-mute)]">
+            <p className="mt-2 text-caption text-[var(--color-text-mute)]">
               벤치마크 {m.benchmark.OVERALL ? m.benchmark.OVERALL.score.toFixed(1) : "–"}
             </p>
             <div className="mt-2 flex flex-wrap justify-center gap-1">
@@ -98,14 +98,14 @@ export default async function ComparePage({
       </div>
 
       <section className="space-y-3">
-        <h2 className="text-sm font-semibold text-[var(--color-text-dim)]">스펙 비교</h2>
+        <h2 className="text-small font-semibold text-[var(--color-text-dim)]">스펙 비교</h2>
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[520px] text-sm">
+          <table className="w-full min-w-[520px] text-small">
             <thead>
-              <tr className="border-b border-[var(--color-line)] text-left text-[11px] text-[var(--color-text-mute)]">
-                <th className="py-2 font-medium">항목</th>
+              <tr className="border-b border-[var(--color-line)] text-left text-caption text-[var(--color-text-mute)]">
+                <th className="py-2 font-semibold">항목</th>
                 {models.map((m) => (
-                  <th key={m.slug} className="py-2 text-right font-medium">{m.name}</th>
+                  <th key={m.slug} className="py-2 text-right font-semibold">{m.name}</th>
                 ))}
               </tr>
             </thead>
@@ -118,7 +118,7 @@ export default async function ComparePage({
               <tr className="border-b border-[var(--color-line-soft)]">
                 <td className="py-2 text-[var(--color-text-dim)]">모달리티</td>
                 {models.map((m) => (
-                  <td key={m.slug} className="py-2 text-right text-xs">
+                  <td key={m.slug} className="py-2 text-right text-caption">
                     {m.modalities.map((x) => MODALITY_LABEL[x] ?? x).join(", ")}
                   </td>
                 ))}
@@ -126,7 +126,7 @@ export default async function ComparePage({
               <tr className="border-b border-[var(--color-line-soft)]">
                 <td className="py-2 text-[var(--color-text-dim)]">오픈 웨이트</td>
                 {models.map((m) => (
-                  <td key={m.slug} className="py-2 text-right text-xs">{m.isOpenWeight ? "예" : "아니오"}</td>
+                  <td key={m.slug} className="py-2 text-right text-caption">{m.isOpenWeight ? "예" : "아니오"}</td>
                 ))}
               </tr>
             </tbody>
@@ -135,10 +135,10 @@ export default async function ComparePage({
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-sm font-semibold text-[var(--color-text-dim)]">카테고리별</h2>
+        <h2 className="text-small font-semibold text-[var(--color-text-dim)]">카테고리별</h2>
         {models.map((m) => (
           <div key={m.slug} className="space-y-2">
-            <p className="text-xs font-medium">{m.name}</p>
+            <p className="text-caption font-semibold">{m.name}</p>
             <CategoryBars community={m.community} benchmark={m.benchmark} />
           </div>
         ))}

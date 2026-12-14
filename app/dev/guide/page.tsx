@@ -28,8 +28,8 @@ export default function GuidePage() {
         lead="규칙 파일 하나만 잘 써도 결과가 눈에 띄게 좋아져요. 위에서부터 필요한 만큼만 따라 하세요. 예시는 Claude Code 기준이고, 다른 하네스에서 다른 부분은 따로 적었어요."
       />
 
-      <nav aria-label="가이드 목차" className="rounded-2xl border border-[var(--color-line)] p-4">
-        <ol className="grid gap-1 text-[13.5px] sm:grid-cols-2">
+      <nav aria-label="가이드 목차" className="rounded-xl border border-[var(--color-line)] p-4">
+        <ol className="grid gap-1 text-small sm:grid-cols-2">
           {GUIDE_SECTIONS.map((s) => (
             <li key={s.id}>
               <a href={`#${s.id}`} className="text-[var(--color-text-dim)] hover:text-[var(--color-text)] hover:underline">
@@ -47,9 +47,9 @@ export default function GuidePage() {
 
       {GUIDE_SECTIONS.map((s) => (
         <section key={s.id} id={s.id} className="scroll-mt-20 space-y-3" data-testid="guide-section">
-          <h2 className="text-[19px] font-bold text-[var(--color-text)]">{s.title}</h2>
-          <p className="text-[14px] leading-relaxed text-[var(--color-text-dim)]">{s.why}</p>
-          <ul className="list-disc space-y-1.5 pl-5 text-[13.5px] leading-relaxed text-[var(--color-text-dim)]">
+          <h2 className="text-lead font-bold text-[var(--color-text)]">{s.title}</h2>
+          <p className="text-small leading-relaxed text-[var(--color-text-dim)]">{s.why}</p>
+          <ul className="list-disc space-y-1.5 pl-5 text-small leading-relaxed text-[var(--color-text-dim)]">
             {s.points.map((p) => (
               <li key={p}>{p}</li>
             ))}
@@ -63,12 +63,12 @@ export default function GuidePage() {
       ))}
 
       <section id="checklist" className="scroll-mt-20 space-y-3" data-testid="guide-checklist">
-        <h2 className="text-[19px] font-bold text-[var(--color-text)]">7. 시작 체크리스트</h2>
-        <p className="text-[14px] text-[var(--color-text-dim)]">저장소에 에이전트를 붙이기 전에 한 번 훑어보세요.</p>
+        <h2 className="text-lead font-bold text-[var(--color-text)]">7. 시작 체크리스트</h2>
+        <p className="text-small text-[var(--color-text-dim)]">저장소에 에이전트를 붙이기 전에 한 번 훑어보세요.</p>
         <ul className="space-y-1.5">
           {STARTER_CHECKLIST.map((item) => (
             <li key={item}>
-              <label className="flex cursor-pointer items-start gap-2 text-[13.5px] leading-relaxed text-[var(--color-text-dim)]">
+              <label className="flex cursor-pointer items-start gap-2 text-small leading-relaxed text-[var(--color-text-dim)]">
                 <input type="checkbox" className="mt-1 accent-[var(--color-text)]" />
                 <span>{item}</span>
               </label>
@@ -77,9 +77,9 @@ export default function GuidePage() {
         </ul>
       </section>
 
-      <section className="space-y-2 rounded-2xl bg-[var(--color-surface-2)] p-5">
-        <h2 className="text-[15px] font-bold text-[var(--color-text)]">2026년에 바뀐 것</h2>
-        <ul className="list-disc space-y-1 pl-5 text-[13.5px] leading-relaxed text-[var(--color-text-dim)]">
+      <section className="space-y-2 rounded-xl bg-[var(--color-surface-2)] p-5">
+        <h2 className="text-body font-bold text-[var(--color-text)]">2026년에 바뀐 것</h2>
+        <ul className="list-disc space-y-1 pl-5 text-small leading-relaxed text-[var(--color-text-dim)]">
           {RECENT_CHANGES.map((c) => (
             <li key={c}>{c}</li>
           ))}

@@ -29,7 +29,7 @@ export default function DevNav() {
               <Link
                 href={t.href}
                 aria-current={active ? "page" : undefined}
-                className={`-mb-px block whitespace-nowrap border-b-2 px-3 py-2 text-[14px] transition ${
+                className={`-mb-px block whitespace-nowrap border-b-2 px-3 py-2 text-small transition ${
                   active
                     ? "border-[var(--color-text)] font-semibold text-[var(--color-text)]"
                     : "border-transparent text-[var(--color-text-mute)] hover:text-[var(--color-text)]"

@@ -70,7 +70,7 @@ export default function ReviewSection({
   return (
     <section className="space-y-4">
       <div className="flex flex-wrap items-center gap-3">
-        <h2 className="text-sm font-semibold text-[var(--color-text-dim)]">
+        <h2 className="text-small font-semibold text-[var(--color-text-dim)]">
           리뷰 <span className="tabular-nums">{count.toLocaleString("ko-KR")}</span>
         </h2>
 
@@ -82,7 +82,7 @@ export default function ReviewSection({
                 setSort(s);
                 void load(s, 0);
               }}
-              className={`rounded px-2 py-1 text-[11px] ${
+              className={`rounded-md px-2 py-1 text-caption ${
                 sort === s
                   ? "bg-[var(--color-surface-2)] text-[var(--color-text)]"
                   : "text-[var(--color-text-mute)] hover:text-[var(--color-text-dim)]"
@@ -97,7 +97,7 @@ export default function ReviewSection({
       {!signedIn ? (
         <Link
           href={`/login?callbackUrl=/models/${slug}`}
-          className="inline-block rounded-lg border border-[var(--color-line)] px-4 py-2 text-xs text-[var(--color-text-dim)] hover:border-[var(--color-text-mute)]"
+          className="inline-block rounded-lg border border-[var(--color-line)] px-4 py-2 text-caption text-[var(--color-text-dim)] hover:border-[var(--color-text-mute)]"
         >
           로그인하고 평가하기
         </Link>
@@ -114,7 +114,7 @@ export default function ReviewSection({
       ) : (
         <button
           onClick={() => setEditing(true)}
-          className="rounded-lg bg-[var(--color-tier-prism)] px-4 py-2 text-xs font-semibold text-white"
+          className="rounded-lg bg-[var(--color-tier-prism)] px-4 py-2 text-caption font-semibold text-white"
         >
           {myReview ? "내 평가 수정" : "이 모델 평가하기"}
         </button>
@@ -122,7 +122,7 @@ export default function ReviewSection({
 
       <ul className="space-y-3">
         {items.length === 0 && (
-          <li className="py-8 text-center text-xs text-[var(--color-text-mute)]">
+          <li className="py-8 text-center text-caption text-[var(--color-text-mute)]">
             아직 평가가 없어요. 첫 평가를 남겨보세요.
           </li>
         )}
@@ -136,21 +136,21 @@ export default function ReviewSection({
                   쿼리 쪽 익명 처리(lib/reviews.ts)가 1차 방어선이고 이건 2차다.
                   한 겹만 두면 그 한 겹이 무너지는 날 이름이 그대로 노출된다. */}
               <span
-                className={`text-xs font-medium ${
+                className={`text-caption font-semibold ${
                   r.isAnonymous ? "text-[var(--color-text-mute)]" : "text-[var(--color-text)]"
                 }`}
               >
                 {displayAuthorName(r)}
               </span>
               {r.isMine && (
-                <span className="rounded bg-[var(--color-tier-prism)]/15 px-1.5 py-[2px] text-[10px] text-[var(--color-tier-prism)]">
+                <span className="rounded-md bg-[var(--color-tier-prism)]/15 px-1.5 py-[2px] text-caption text-[var(--color-tier-prism)]">
                   내 평가
                 </span>
               )}
-              <span className="text-[11px] tabular-nums text-[var(--color-text-mute)]">
+              <span className="text-caption tabular-nums text-[var(--color-text-mute)]">
                 평균 {r.average.toFixed(1)} / 5
               </span>
-              <time className="ml-auto text-[11px] text-[var(--color-text-mute)]">
+              <time className="ml-auto text-caption text-[var(--color-text-mute)]">
                 {r.createdAt.slice(0, 10)}
               </time>
             </div>
@@ -158,19 +158,19 @@ export default function ReviewSection({
               {r.ratings.map((x) => (
                 <span
                   key={x.category}
-                  className="rounded bg-[var(--color-surface-2)] px-1.5 py-[2px] text-[10px] text-[var(--color-text-dim)]"
+                  className="rounded-md bg-[var(--color-surface-2)] px-1.5 py-[2px] text-caption text-[var(--color-text-dim)]"
                 >
                   {CATEGORY_LABEL[x.category as keyof typeof CATEGORY_LABEL] ?? x.category} {x.score}
                 </span>
               ))}
             </div>
-            {r.comment && <p className="mt-2 text-sm text-[var(--color-text-dim)]">{r.comment}</p>}
+            {r.comment && <p className="mt-2 text-small text-[var(--color-text-dim)]">{r.comment}</p>}
           </li>
         ))}
       </ul>
 
       {error && (
-        <p className="py-2 text-center text-xs text-[var(--color-down)]">
+        <p className="py-2 text-center text-caption text-[var(--color-down)]">
           {error}{" "}
           <button
             onClick={() => void load(lastAttempt?.sort ?? sort, lastAttempt?.offset ?? 0)}
@@ -185,7 +185,7 @@ export default function ReviewSection({
         <button
           onClick={() => void load(sort, items.length)}
           disabled={loading}
-          className="w-full rounded-lg border border-[var(--color-line)] py-2 text-xs text-[var(--color-text-dim)] hover:border-[var(--color-text-mute)] disabled:opacity-50"
+          className="w-full rounded-lg border border-[var(--color-line)] py-2 text-caption text-[var(--color-text-dim)] hover:border-[var(--color-text-mute)] disabled:opacity-50"
         >
           {loading ? "불러오는 중…" : "더 보기"}
         </button>

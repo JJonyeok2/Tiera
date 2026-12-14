@@ -36,16 +36,16 @@ export default function Loading() {
         ))}
       </div>
 
-      <div className="mt-6 h-3 w-40 rounded bg-[var(--color-surface)]" />
+      <div className="mt-6 h-3 w-40 rounded-md bg-[var(--color-surface)]" />
 
       <div className="mt-5 space-y-3">
         {Array.from({ length: 8 }).map((_, i) => (
           <div key={i} className="flex items-center gap-4 border-b border-[var(--color-line-soft)] pb-3.5">
-            <div className="h-3 w-5 rounded bg-[var(--color-surface)]" />
+            <div className="h-3 w-5 rounded-md bg-[var(--color-surface)]" />
             <div className="h-10 w-10 shrink-0 rounded-full bg-[var(--color-surface-2)]" />
             <div className="flex-1 space-y-2">
-              <div className="h-3.5 w-1/3 rounded bg-[var(--color-surface-2)]" />
-              <div className="h-2.5 w-1/4 rounded bg-[var(--color-surface)]" />
+              <div className="h-3.5 w-1/3 rounded-md bg-[var(--color-surface-2)]" />
+              <div className="h-2.5 w-1/4 rounded-md bg-[var(--color-surface)]" />
             </div>
           </div>
         ))}

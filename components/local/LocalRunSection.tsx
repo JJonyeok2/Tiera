@@ -15,17 +15,17 @@ export default function LocalRunSection({ modelSlug }: { modelSlug: string }) {
 
   return (
     <section className="space-y-3" data-testid="local-run">
-      <h2 className="text-sm font-semibold text-[var(--color-text-dim)]">내 컴퓨터로 돌리려면</h2>
+      <h2 className="text-small font-semibold text-[var(--color-text-dim)]">내 컴퓨터로 돌리려면</h2>
       {variants.map((v) => (
         <div key={v.id} className="space-y-3 rounded-xl border border-[var(--color-line)] p-4">
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[420px] text-sm">
+            <table className="w-full min-w-[420px] text-small">
               <thead>
-                <tr className="border-b border-[var(--color-line)] text-left text-[11px] text-[var(--color-text-mute)]">
-                  <th className="py-2 font-medium">쓰임새</th>
-                  <th className="py-2 text-right font-medium">필요 메모리</th>
-                  <th className="py-2 text-right font-medium">그래픽카드</th>
-                  <th className="py-2 text-right font-medium">Mac</th>
+                <tr className="border-b border-[var(--color-line)] text-left text-caption text-[var(--color-text-mute)]">
+                  <th className="py-2 font-semibold">쓰임새</th>
+                  <th className="py-2 text-right font-semibold">필요 메모리</th>
+                  <th className="py-2 text-right font-semibold">그래픽카드</th>
+                  <th className="py-2 text-right font-semibold">Mac</th>
                 </tr>
               </thead>
               <tbody>
@@ -68,7 +68,7 @@ export default function LocalRunSection({ modelSlug }: { modelSlug: string }) {
             </table>
           </div>
           <CodeBlock code={`ollama run ${v.ollamaTag}`} label={`Ollama로 실행 · ${v.quant} ${formatGb(v.sizeGb)}`} lang="shell" />
-          <p className="text-[11.5px] text-[var(--color-text-mute)]">
+          <p className="text-caption text-[var(--color-text-mute)]">
             <Link href="/about#local" className="underline underline-offset-2">계산 추정치</Link>예요. 그래픽카드 한 장 기준.
           </p>
         </div>

@@ -79,14 +79,14 @@ export default async function ModelsPage({
         <div>
           <Link
             href="/"
-            className="text-xs text-[var(--color-text-mute)] hover:underline"
+            className="text-caption text-[var(--color-text-mute)] hover:underline"
           >
             ← 도구로 돌아가기
           </Link>
-          <h1 className="mt-2 text-lg font-bold tracking-tight text-[var(--color-text)]">
+          <h1 className="mt-2 text-lead font-bold tracking-tight text-[var(--color-text)]">
             모델 순위
           </h1>
-          <p className="mt-1.5 text-xs leading-relaxed text-[var(--color-text-dim)]">
+          <p className="mt-1.5 text-caption leading-relaxed text-[var(--color-text-dim)]">
             API 모델 단위 순위다. 제품을 찾는 거라면{" "}
             <Link href="/" className="underline">
               도구 목록
@@ -109,16 +109,16 @@ export default async function ModelsPage({
       <Suspense>
         {scoreType === "COMMUNITY" && total === 0 && !filtered ? (
           <div className="rounded-xl border border-[var(--color-line)] bg-[var(--color-surface)] px-6 py-16 text-center">
-            <p className="text-sm text-[var(--color-text-dim)]">
+            <p className="text-small text-[var(--color-text-dim)]">
               아직 커뮤니티 평가가 없어요.
             </p>
-            <p className="mt-2 text-xs text-[var(--color-text-mute)]">
+            <p className="mt-2 text-caption text-[var(--color-text-mute)]">
               첫 평가를 남겨주세요. 모델 하나에 한 사람이 한 번 평가할 수
               있어요.
             </p>
             <Link
               href="/models?type=BENCHMARK"
-              className="mt-4 inline-block rounded-lg border border-[var(--color-line)] px-4 py-2 text-xs text-[var(--color-text-dim)] hover:border-[var(--color-text-mute)]"
+              className="mt-4 inline-block rounded-lg border border-[var(--color-line)] px-4 py-2 text-caption text-[var(--color-text-dim)] hover:border-[var(--color-text-mute)]"
             >
               벤치마크 순위 보기
             </Link>

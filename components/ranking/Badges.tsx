@@ -9,7 +9,7 @@ export function TierPill({ tier }: { tier: TierName }) {
   const k = toKey(tier);
   return (
     <span
-      className="rounded-full border px-2.5 py-[3px] text-[9px] font-semibold tracking-[0.18em]"
+      className="rounded-full border px-2.5 py-[3px] text-caption font-semibold tracking-[0.06em]"
       style={{ borderColor: tierVar(k), color: tierVar(k) }}
     >
       {TIER_LABEL[k]}
@@ -44,7 +44,7 @@ export function RankChange({ change }: { change: number | null }) {
   const up = change > 0;
   return (
     <span
-      className={`text-[10px] font-medium tabular-nums ${up ? "text-[var(--color-up)]" : "text-[var(--color-down)]"}`}
+      className={`text-caption font-semibold tabular-nums ${up ? "text-[var(--color-up)]" : "text-[var(--color-down)]"}`}
       aria-label={up ? `${change}계단 상승` : `${-change}계단 하락`}
     >
       {up ? "▲" : "▼"}
@@ -60,7 +60,7 @@ export function GapBadge({ gap, verbose = false }: { gap: Gap | null; verbose?: 
   return (
     <span
       title={`${desc} (벤치마크 ${gap.benchmarkRank}위 / 커뮤니티 ${gap.communityRank}위)`}
-      className={`rounded px-1.5 py-[2px] text-[10px] font-medium ${
+      className={`rounded-md px-1.5 py-[2px] text-caption font-semibold ${
         feel ? "bg-sky-500/12 text-sky-300" : "bg-fuchsia-500/12 text-fuchsia-300"
       }`}
     >

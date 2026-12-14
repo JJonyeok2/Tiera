@@ -15,7 +15,7 @@ export default function RatingInput({
   const name = `rating-${label}`;
   return (
     <div className="flex flex-wrap items-center gap-3 py-2">
-      <span className="w-16 shrink-0 text-sm text-[var(--color-text-dim)]">{label}</span>
+      <span className="w-16 shrink-0 text-small text-[var(--color-text-dim)]">{label}</span>
 
       <div role="radiogroup" aria-label={`${label} 평점`} className="flex gap-1">
         {[1, 2, 3, 4, 5].map((n) => (
@@ -29,7 +29,7 @@ export default function RatingInput({
             />
             <span
               aria-label={`${n}점`}
-              className={`inline-block text-xl leading-none transition ${
+              className={`inline-block text-h3 leading-none transition ${
                 value !== null && n <= value
                   ? "text-[var(--color-tier-gold)]"
                   : "text-[var(--color-surface-2)] hover:text-[var(--color-text-mute)]"
@@ -45,7 +45,7 @@ export default function RatingInput({
         type="button"
         onClick={() => onChange(null)}
         aria-pressed={value === null}
-        className={`rounded px-2 py-1 text-[11px] transition ${
+        className={`rounded-md px-2 py-1 text-caption transition ${
           value === null
             ? "bg-[var(--color-surface-2)] text-[var(--color-text-dim)]"
             : "text-[var(--color-text-mute)] hover:text-[var(--color-text-dim)]"

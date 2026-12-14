@@ -10,10 +10,10 @@ import DevNav from "@/components/dev/DevNav";
 export default function DevLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="pb-16 pt-7">
-      <Link href="/" className="text-[13px] text-[var(--color-text-mute)] hover:underline">
+      <Link href="/" className="text-small text-[var(--color-text-mute)] hover:underline">
         ← 도구로 돌아가기
       </Link>
-      <p className="mt-2 text-[12px] font-semibold uppercase tracking-[0.08em] text-[var(--color-text-mute)]">
+      <p className="mt-2 text-caption font-semibold uppercase tracking-[0.08em] text-[var(--color-text-mute)]">
         개발자용
       </p>
       <div className="mt-2">

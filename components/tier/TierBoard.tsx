@@ -42,7 +42,7 @@ export default function TierBoard({ rows }: { rows: RankingRow[] }) {
   for (const r of rows) byTier.get(r.tier.toLowerCase() as Tier)?.push(r);
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)]">
+    <div className="overflow-hidden rounded-xl border border-[var(--color-line)] bg-[var(--color-surface)]">
       {TIERS.map((t, i) => (
         <TierRow key={t} tier={t} items={byTier.get(t)!} first={i === 0} />
       ))}
@@ -81,12 +81,12 @@ function TierRow({
         <TierStar tier={tier} size={36} glow labelled />
         <div>
           <p
-            className="text-[13px] font-bold tracking-[0.18em]"
+            className="text-small font-bold tracking-[0.18em]"
             style={{ color: tierVar(tier) }}
           >
             {TIER_LABEL[tier]}
           </p>
-          <p className="mt-0.5 text-[12px] tabular-nums text-[var(--color-text-mute)]">
+          <p className="mt-0.5 text-caption tabular-nums text-[var(--color-text-mute)]">
             {RANGE_TEXT[tier]} · {items.length}개
           </p>
         </div>
@@ -94,7 +94,7 @@ function TierRow({
       </header>
 
       {items.length === 0 ? (
-        <p className="self-center text-[13px] text-[var(--color-text-mute)]">
+        <p className="self-center text-small text-[var(--color-text-mute)]">
           이 조건에서는 이 티어에 든 모델이 없어요.
         </p>
       ) : (
@@ -106,7 +106,7 @@ function TierRow({
           </ul>
           {rest.length > 0 && (
             <details className="group mt-2">
-              <summary className="inline-flex cursor-pointer list-none items-center gap-1 rounded-lg px-2 py-1 text-[13px] text-[var(--color-text-mute)] hover:text-[var(--color-text-dim)] [&::-webkit-details-marker]:hidden">
+              <summary className="inline-flex cursor-pointer list-none items-center gap-1 rounded-lg px-2 py-1 text-small text-[var(--color-text-mute)] hover:text-[var(--color-text-dim)] [&::-webkit-details-marker]:hidden">
                 <span className="group-open:hidden">
                   {rest.length}개 더 보기
                 </span>
@@ -138,13 +138,13 @@ function Chip({ m }: { m: RankingRow }) {
         href={`/models/${m.slug}`}
         className="flex items-baseline gap-2 rounded-xl border border-[var(--color-line)] bg-[var(--color-bg)] px-3 py-2 transition-colors hover:border-[var(--color-text-mute)]"
       >
-        <span className="text-[14px] font-semibold text-[var(--color-text)]">
+        <span className="text-small font-semibold text-[var(--color-text)]">
           {m.name}
         </span>
-        <span className="text-[12px] text-[var(--color-text-mute)]">
+        <span className="text-caption text-[var(--color-text-mute)]">
           {m.developerName}
         </span>
-        <span className="text-[12px] font-medium tabular-nums text-[var(--color-text-dim)]">
+        <span className="text-caption font-semibold tabular-nums text-[var(--color-text-dim)]">
           {m.score.toFixed(1)}
         </span>
       </Link>

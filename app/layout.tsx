@@ -80,7 +80,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Header userMenu={<UserMenu />} themeToggle={<ThemeToggle />} />
         </Suspense>
         <main className="mx-auto w-full max-w-5xl px-4 pb-24 sm:px-6">{children}</main>
-        <footer className="mx-auto w-full max-w-5xl px-4 pb-10 text-xs text-[var(--color-text-mute)] sm:px-6">
+        <footer className="mx-auto w-full max-w-5xl px-4 pb-10 text-caption text-[var(--color-text-mute)] sm:px-6">
           Tiera는 AI 도구를 쓸 일·가격·한국어로 골라보는 곳이에요. 점수 매기는 방식은{" "}
           <a className="underline hover:text-[var(--color-text-dim)]" href="/about">
             여기
