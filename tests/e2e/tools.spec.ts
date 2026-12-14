@@ -32,6 +32,8 @@ test("첫 화면은 하려는 일부터 고르게 한다", async ({ page }) => {
   // 고르는 칸은 링크라서 뒤로 가기·새 탭이 그대로 된다. 버튼이면 안 된다.
   await page.goto("/");
   const tiles = main(page).locator('nav[aria-label="용도"] a[href^="/?for="]');
+  // count()는 기다리지 않는다. 스트리밍이 끝나기 전에 세면 0이 나와서 먼저 첫 칸을 기다린다.
+  await expect(tiles.first()).toBeVisible();
   expect(await tiles.count()).toBeGreaterThanOrEqual(8);
   // 고른 뒤에는 처음으로 돌아가는 길이 있어야 한다.
   await tiles.first().click();
@@ -349,8 +351,8 @@ test("첫 화면에는 고르기 칸만 보이고, 목록은 스크롤하면 떠
   await page.goto("/");
   const vh = 800;
   const tiles = main(page).locator('nav[aria-label="용도"] a');
-  const n = await tiles.count();
-  expect(n).toBe(12);
+  await expect(tiles).toHaveCount(12);
+  const n = 12;
   for (let i = 0; i < n; i++) {
     const b = await tiles.nth(i).boundingBox();
     expect(b!.y + b!.height, `칸 ${i}`).toBeLessThanOrEqual(vh);
@@ -405,7 +407,7 @@ test("휴대폰 첫 화면에도 고르기 칸 12개가 다 들어간다", async
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
   const tiles = main(page).locator('nav[aria-label="용도"] a');
-  expect(await tiles.count()).toBe(12);
+  await expect(tiles).toHaveCount(12);
   const last = await tiles.last().boundingBox();
   expect(last!.y + last!.height).toBeLessThanOrEqual(844);
 });
