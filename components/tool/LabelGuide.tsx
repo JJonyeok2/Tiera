@@ -38,18 +38,18 @@ const KOREAN_ORDER: KoreanLevel[] = [
 
 export default function LabelGuide() {
   return (
-    <details className="group relative text-[13px]">
+    <details className="group relative text-small">
       <summary className="inline-flex cursor-pointer list-none items-center gap-1 rounded-lg px-2 py-1.5 text-[var(--color-text-mute)] transition hover:bg-[var(--color-surface)] hover:text-[var(--color-text-dim)] [&::-webkit-details-marker]:hidden">
         <span
           aria-hidden="true"
-          className="flex h-4 w-4 items-center justify-center rounded-full border border-current text-[10px] font-bold"
+          className="flex h-4 w-4 items-center justify-center rounded-full border border-current text-caption font-bold"
         >
           ?
         </span>
         표시 보는 법
       </summary>
       {/* 목록을 밀어내지 않게 아래로 띄워 연다. 열고 닫을 때 목록이 들썩이면 읽던 줄을 놓친다. */}
-      <div className="absolute left-0 top-full z-20 mt-2 grid w-[min(40rem,calc(100vw-2rem))] gap-4 rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] p-4 shadow-[0_12px_32px_-12px_rgb(0_0_0/0.3)] sm:grid-cols-2">
+      <div className="absolute left-0 top-full z-20 mt-2 grid w-[min(40rem,calc(100vw-2rem))] gap-4 rounded-xl border border-[var(--color-line)] bg-[var(--color-surface)] p-4 shadow-[0_12px_32px_-12px_rgb(0_0_0/0.3)] sm:grid-cols-2">
         <Group title="가격">
           {PRICING_ORDER.map((k) => (
             <Row
@@ -68,11 +68,11 @@ export default function LabelGuide() {
             </Row>
           ))}
         </Group>
-        <p className="text-[12px] leading-relaxed text-[var(--color-text-mute)] sm:col-span-2">
+        <p className="text-caption leading-relaxed text-[var(--color-text-mute)] sm:col-span-2">
           이름 옆{" "}
-          <b className="font-medium text-[var(--color-text-dim)]">한국</b>은
+          <b className="font-semibold text-[var(--color-text-dim)]">한국</b>은
           한국 회사가 만든 도구,{" "}
-          <b className="font-medium text-[var(--color-text-dim)]">
+          <b className="font-semibold text-[var(--color-text-dim)]">
             대학생 혜택
           </b>
           은 학생 인증으로 할인·무료가 있다는 뜻이에요. 줄을 누르면 시작하는
@@ -92,7 +92,7 @@ function Group({
 }) {
   return (
     <div>
-      <p className="mb-2 text-[12px] font-semibold text-[var(--color-text-mute)]">
+      <p className="mb-2 text-caption font-semibold text-[var(--color-text-mute)]">
         {title}
       </p>
       <dl className="space-y-1.5">{children}</dl>

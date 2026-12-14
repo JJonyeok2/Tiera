@@ -57,7 +57,7 @@ export default function ScrollCue({ count }: { count: number }) {
       onClick={onClick}
       aria-hidden={hidden || undefined}
       tabIndex={hidden ? -1 : undefined}
-      className={`fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] left-1/2 z-20 flex -translate-x-1/2 items-center gap-1.5 rounded-full border border-[var(--color-line)] bg-[var(--color-surface)]/95 py-2 pl-4 pr-3.5 text-[13px] font-medium text-[var(--color-text-dim)] shadow-[0_6px_24px_-8px_rgb(0_0_0/0.25)] backdrop-blur transition-[opacity,translate,color] duration-300 hover:text-[var(--color-text)] ${
+      className={`fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] left-1/2 z-20 flex -translate-x-1/2 items-center gap-1.5 rounded-full border border-[var(--color-line)] bg-[var(--color-surface)]/95 py-2 pl-4 pr-3.5 text-small font-semibold text-[var(--color-text-dim)] shadow-[0_6px_24px_-8px_rgb(0_0_0/0.25)] backdrop-blur transition-[opacity,translate,color] duration-300 hover:text-[var(--color-text)] ${
         hidden
           ? "pointer-events-none translate-y-3 opacity-0"
           : "translate-y-0 opacity-100"
@@ -66,7 +66,7 @@ export default function ScrollCue({ count }: { count: number }) {
       전체 도구 {count}개 둘러보기
       <span
         aria-hidden="true"
-        className="tiera-float inline-block text-[14px] leading-none"
+        className="tiera-float inline-block text-small leading-none"
       >
         ↓
       </span>

@@ -20,14 +20,14 @@ export default function HowToSteps() {
   return (
     <ol
       aria-label="사용법"
-      className="mt-3 flex flex-wrap items-center gap-x-1.5 gap-y-1.5 text-[12px] text-[var(--color-text-dim)] sm:mt-4 sm:text-[13px]"
+      className="mt-3 flex flex-wrap items-center gap-x-1.5 gap-y-1.5 text-caption text-[var(--color-text-dim)] sm:mt-4 sm:text-small"
     >
       {STEPS.map((s, i) => (
         <li key={s.short} className="flex items-center gap-1.5">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-line)] bg-[var(--color-surface)] py-1 pl-1 pr-2.5">
             <span
               aria-hidden="true"
-              className="flex h-[18px] w-[18px] items-center justify-center rounded-full bg-[var(--color-text)] text-[11px] font-bold text-[var(--color-bg)]"
+              className="flex h-[18px] w-[18px] items-center justify-center rounded-full bg-[var(--color-text)] text-caption font-bold text-[var(--color-bg)]"
             >
               {i + 1}
             </span>

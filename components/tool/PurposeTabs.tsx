@@ -92,9 +92,9 @@ function Tab({
       aria-current={active ? "page" : undefined}
       // 선택된 탭은 테두리를 바꾸는 대신 **채운다.** 테두리만 바꾸면 알약 12개
       // 사이에서 어느 게 켜졌는지 한눈에 안 들어왔다.
-      className={`shrink-0 whitespace-nowrap rounded-full px-2.5 py-1.5 text-[13px] transition duration-150 ${
+      className={`shrink-0 whitespace-nowrap rounded-full px-2 py-1.5 text-small transition duration-150 ${
         active
-          ? "bg-[var(--color-text)] font-medium text-[var(--color-bg)]"
+          ? "bg-[var(--color-text)] font-semibold text-[var(--color-bg)]"
           : empty
             ? "text-[var(--color-text-mute)]/60 hover:bg-[var(--color-surface)]"
             : "text-[var(--color-text-dim)] hover:bg-[var(--color-surface)] hover:text-[var(--color-text)]"
@@ -102,7 +102,7 @@ function Tab({
     >
       {label}
       <span
-        className={`ml-1.5 tabular-nums text-[11px] ${
+        className={`ml-1.5 tabular-nums text-caption ${
           active ? "opacity-60" : "text-[var(--color-text-mute)]"
         }`}
       >

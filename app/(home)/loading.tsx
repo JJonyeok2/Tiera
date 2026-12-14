@@ -13,8 +13,8 @@ export default function Loading() {
   return (
     <div className="animate-pulse" aria-busy="true" aria-label="도구 목록을 불러오는 중">
       <div className="pt-7">
-        <div className="h-5 w-64 rounded bg-[var(--color-surface-2)]" />
-        <div className="mt-2.5 h-3 w-80 max-w-full rounded bg-[var(--color-surface)]" />
+        <div className="h-5 w-64 rounded-md bg-[var(--color-surface-2)]" />
+        <div className="mt-2.5 h-3 w-80 max-w-full rounded-md bg-[var(--color-surface)]" />
       </div>
 
       {/* 용도 탭 */}
@@ -33,15 +33,15 @@ export default function Loading() {
             key={i}
             className="rounded-xl border border-[var(--color-line)] bg-[var(--color-surface)] p-4"
           >
-            <div className="h-3.5 w-1/3 rounded bg-[var(--color-surface-2)]" />
-            <div className="mt-2 h-2.5 w-1/4 rounded bg-[var(--color-surface-2)]" />
+            <div className="h-3.5 w-1/3 rounded-md bg-[var(--color-surface-2)]" />
+            <div className="mt-2 h-2.5 w-1/4 rounded-md bg-[var(--color-surface-2)]" />
             <div className="mt-3 space-y-1.5">
-              <div className="h-2.5 w-full rounded bg-[var(--color-surface-2)]" />
-              <div className="h-2.5 w-4/5 rounded bg-[var(--color-surface-2)]" />
+              <div className="h-2.5 w-full rounded-md bg-[var(--color-surface-2)]" />
+              <div className="h-2.5 w-4/5 rounded-md bg-[var(--color-surface-2)]" />
             </div>
             <div className="mt-4 flex gap-1.5">
-              <div className="h-3 w-14 rounded bg-[var(--color-surface-2)]" />
-              <div className="h-3 w-16 rounded bg-[var(--color-surface-2)]" />
+              <div className="h-3 w-14 rounded-md bg-[var(--color-surface-2)]" />
+              <div className="h-3 w-16 rounded-md bg-[var(--color-surface-2)]" />
             </div>
           </div>
         ))}

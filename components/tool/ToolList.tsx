@@ -24,11 +24,11 @@ const COLS = "lg:grid-cols-[minmax(0,15rem)_minmax(0,1fr)_7rem_7.5rem]";
 
 export default function ToolList({ tools }: { tools: ToolListRow[] }) {
   return (
-    <div className="overflow-hidden rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)]">
+    <div className="overflow-hidden rounded-xl border border-[var(--color-line)] bg-[var(--color-surface)]">
       {/* 열 이름은 넓은 화면에서만. 접힌 행에서는 위치가 아니라 모양(배지)으로 구분된다. */}
       <div
         aria-hidden="true"
-        className={`hidden border-b border-[var(--color-line-soft)] px-5 py-2.5 text-[12px] text-[var(--color-text-mute)] lg:grid lg:gap-6 ${COLS}`}
+        className={`hidden border-b border-[var(--color-line-soft)] px-5 py-2.5 text-caption text-[var(--color-text-mute)] lg:grid lg:gap-6 ${COLS}`}
       >
         <span>도구</span>
         <span>하는 일</span>
@@ -72,7 +72,7 @@ function ToolRow({ tool }: { tool: ToolListRow }) {
         <ToolLogo name={tool.name} logoUrl={tool.logoUrl} />
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
-            <h3 className="text-[17px] font-bold leading-snug tracking-tight text-[var(--color-text)] group-hover:underline group-hover:decoration-[var(--color-line)] group-hover:underline-offset-4">
+            <h3 className="text-lead font-bold leading-snug tracking-tight text-[var(--color-text)] group-hover:underline group-hover:decoration-[var(--color-line)] group-hover:underline-offset-4">
               {tool.name}
             </h3>
             {tool.origin === "KR" && <Badge>한국</Badge>}
@@ -86,13 +86,13 @@ function ToolRow({ tool }: { tool: ToolListRow }) {
                   }
                   size={14}
                 />
-                <span className="text-[13px] font-semibold tabular-nums text-[var(--color-text)]">
+                <span className="text-small font-semibold tabular-nums text-[var(--color-text)]">
                   {tool.score!.toFixed(1)}
                 </span>
               </span>
             )}
           </div>
-          <p className="mt-0.5 truncate text-[13px] text-[var(--color-text-mute)]">
+          <p className="mt-0.5 truncate text-small text-[var(--color-text-mute)]">
             {tool.maker}
           </p>
         </div>
@@ -100,13 +100,13 @@ function ToolRow({ tool }: { tool: ToolListRow }) {
 
       {/* 2열: 하는 일. 좁은 화면에서는 로고 아래 칸을 비우지 않고 전체 폭을 쓴다. */}
       <div className="col-span-2 min-w-0 lg:col-span-1">
-        <p className="line-clamp-2 text-[15px] leading-[1.6] text-[var(--color-text-dim)]">
+        <p className="line-clamp-2 text-body text-[var(--color-text-dim)]">
           {tool.summary}
         </p>
         {/* 무료로 오해하기 쉬운 것은 목록에서 미리 말한다. 상세에서만 보이면
             가입하고 나서 아는 사람이 생긴다. */}
         {tool.caution && payAttention && (
-          <p className="mt-1.5 text-[13px] leading-normal text-[var(--color-tier-bronze)]">
+          <p className="mt-1.5 text-small leading-normal text-[var(--color-tier-bronze)]">
             {tool.caution}
           </p>
         )}
@@ -116,7 +116,7 @@ function ToolRow({ tool }: { tool: ToolListRow }) {
       <div className="col-span-2 flex flex-wrap items-center gap-1.5 lg:contents">
         <span className="lg:pt-0.5">
           <span
-            className={`inline-block rounded-md px-2 py-0.5 text-[13px] font-medium ${
+            className={`inline-block rounded-md px-2 py-0.5 text-small font-semibold ${
               payAttention
                 ? "bg-[var(--color-tier-bronze)]/14 text-[var(--color-tier-bronze)]"
                 : tool.pricingKind === "FREE"
@@ -129,9 +129,9 @@ function ToolRow({ tool }: { tool: ToolListRow }) {
         </span>
         <span className="lg:pt-0.5">
           <span
-            className={`inline-block rounded-md px-2 py-0.5 text-[13px] ${
+            className={`inline-block rounded-md px-2 py-0.5 text-small ${
               koreanBest
-                ? "bg-[var(--color-tier-prism)]/10 font-medium text-[var(--color-tier-prism)]"
+                ? "bg-[var(--color-tier-prism)]/10 font-semibold text-[var(--color-tier-prism)]"
                 : koreanWeak
                   ? "bg-[var(--color-surface-2)] text-[var(--color-text-mute)]"
                   : "text-[var(--color-text-dim)] lg:px-0"
@@ -142,7 +142,7 @@ function ToolRow({ tool }: { tool: ToolListRow }) {
         </span>
         {/* 후기 수는 있을 때만. 행마다 "후기 없음"이 반복되면 비어 보인다. */}
         {tool.reviewCount > 0 && (
-          <span className="ml-auto text-[12px] tabular-nums text-[var(--color-text-mute)] lg:hidden">
+          <span className="ml-auto text-caption tabular-nums text-[var(--color-text-mute)] lg:hidden">
             후기 {tool.reviewCount}
           </span>
         )}
@@ -151,7 +151,7 @@ function ToolRow({ tool }: { tool: ToolListRow }) {
           생기고 열 머리가 있어 표 모양으로 읽히지만, 휴대폰의 카드는 그냥 글 상자로 보였다. */}
       <span
         aria-hidden="true"
-        className="absolute right-4 top-1/2 -translate-y-1/2 text-[18px] text-[var(--color-text-mute)] lg:hidden"
+        className="absolute right-4 top-1/2 -translate-y-1/2 text-lead text-[var(--color-text-mute)] lg:hidden"
       >
         ›
       </span>
@@ -161,7 +161,7 @@ function ToolRow({ tool }: { tool: ToolListRow }) {
 
 function Badge({ children }: { children: React.ReactNode }) {
   return (
-    <span className="rounded-md bg-[var(--color-surface-2)] px-1.5 py-px text-[12px] font-medium text-[var(--color-text-dim)]">
+    <span className="rounded-md bg-[var(--color-surface-2)] px-1.5 py-px text-caption font-semibold text-[var(--color-text-dim)]">
       {children}
     </span>
   );

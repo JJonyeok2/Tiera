@@ -77,7 +77,7 @@ export default function Header({
           <TierStar tier="prism" size={24} />
           {/* leading-none이 없으면 줄상자(기본 line-height)가 글자보다 커서,
               박스를 기준으로 정렬해도 글자가 별보다 아래로 내려앉아 보인다. */}
-          <span className="text-[17px] font-bold leading-none tracking-tight">
+          <span className="text-lead font-bold leading-none tracking-tight">
             Tiera
           </span>
         </Link>
@@ -120,7 +120,7 @@ export default function Header({
                   key={n.href}
                   href={n.href}
                   aria-current={on ? "page" : undefined}
-                  className={`whitespace-nowrap rounded-full px-2.5 py-1 text-[13px] transition hover:text-[var(--color-text)] ${
+                  className={`whitespace-nowrap rounded-full px-2.5 py-1 text-small transition hover:text-[var(--color-text)] ${
                     on
                       ? "bg-[var(--color-surface-2)] font-semibold text-[var(--color-text)]"
                       : "text-[var(--color-text-mute)]"
