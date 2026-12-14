@@ -2,8 +2,8 @@
 /* ---------------------------------------------------------------------------
  * Header: 개발자 섹션 탭(개요·하네스·스킬·MCP·설정 가이드). SPEC 23.24.
  *
- * 다섯 페이지가 한 묶음이라는 걸 보여주고, 어디서든 옆 페이지로 한 번에 가게 한다.
- * 모바일에서는 가로 스크롤 — 다섯 개를 두 줄로 접으면 탭처럼 안 보인다.
+ * 여섯 페이지(개요, 하네스, 스킬, MCP, 설정 가이드, 자동 태깅)가 한 묶음이라는 걸 보여주고, 어디서든 옆 페이지로 한 번에 가게 한다.
+ * 모바일에서는 가로 스크롤 — 여섯 개를 두 줄로 접으면 탭처럼 안 보인다.
  * ------------------------------------------------------------------------- */
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -14,6 +14,7 @@ export const DEV_TABS = [
   { href: "/dev/skills", label: "스킬" },
   { href: "/dev/mcp", label: "MCP" },
   { href: "/dev/guide", label: "설정 가이드" },
+  { href: "/dev/tagging", label: "자동 태깅" },
 ] as const;
 
 export default function DevNav() {

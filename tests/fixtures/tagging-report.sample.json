@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "createdAt": "2026-12-12T05:30:00.000Z",
+  "model": "gemini-flash-latest",
+  "search": true,
+  "total": 6,
+  "succeeded": 5,
+  "failed": [
+    { "slug": "kling", "error": "스키마 불일치: pricingKind: Invalid option: expected one of \"FREE\"|\"FREEMIUM\"|\"TRIAL\"|\"PAID\"" }
+  ],
+  "scores": [
+    {
+      "kind": "single",
+      "field": "purpose",
+      "evaluated": 5,
+      "correct": 5,
+      "accuracy": 1,
+      "abstained": 0,
+      "confusion": {
+        "CHAT": { "CHAT": 2 },
+        "RESEARCH": { "RESEARCH": 1 },
+        "SLIDES": { "SLIDES": 1 },
+        "NOTE": { "NOTE": 1 }
+      }
+    },
+    {
+      "kind": "multi",
+      "field": "alsoFor",
+      "evaluated": 5,
+      "exactMatch": 0.6,
+      "precision": 1,
+      "recall": 0.7777777777777778,
+      "f1": 0.875
+    },
+    {
+      "kind": "single",
+      "field": "pricingKind",
+      "evaluated": 5,
+      "correct": 4,
+      "accuracy": 0.8,
+      "abstained": 0,
+      "confusion": {
+        "FREEMIUM": { "FREEMIUM": 4, "TRIAL": 1 }
+      }
+    },
+    {
+      "kind": "single",
+      "field": "koreanLevel",
+      "evaluated": 5,
+      "correct": 3,
+      "accuracy": 0.6,
+      "abstained": 1,
+      "confusion": {
+        "NATIVE": { "NATIVE": 1 },
+        "GOOD": { "GOOD": 2, "UNKNOWN": 1 },
+        "PARTIAL": { "GOOD": 1 }
+      }
+    },
+    {
+      "kind": "multi",
+      "field": "platforms",
+      "evaluated": 5,
+      "exactMatch": 0.6,
+      "precision": 0.9375,
+      "recall": 0.9375,
+      "f1": 0.9375
+    },
+    {
+      "kind": "single",
+      "field": "studentFree",
+      "evaluated": 5,
+      "correct": 4,
+      "accuracy": 0.8,
+      "abstained": 0,
+      "confusion": {
+        "true": { "false": 1 },
+        "false": { "false": 4 }
+      }
+    }
+  ],
+  "mismatches": [
+    { "slug": "chatgpt", "name": "ChatGPT", "field": "alsoFor", "expected": "CODE, IMAGE, RESEARCH", "predicted": "CODE, IMAGE" },
+    { "slug": "perplexity", "name": "퍼플렉시티", "field": "koreanLevel", "expected": "GOOD", "predicted": "UNKNOWN" },
+    { "slug": "perplexity", "name": "퍼플렉시티", "field": "platforms", "expected": "ANDROID, IOS, WEB", "predicted": "ANDROID, DESKTOP, IOS, WEB" },
+    { "slug": "perplexity", "name": "퍼플렉시티", "field": "studentFree", "expected": "true", "predicted": "false" },
+    { "slug": "gamma", "name": "감마", "field": "pricingKind", "expected": "FREEMIUM", "predicted": "TRIAL" },
+    { "slug": "gamma", "name": "감마", "field": "koreanLevel", "expected": "PARTIAL", "predicted": "GOOD" },
+    { "slug": "tiro", "name": "티로", "field": "alsoFor", "expected": "TRANSLATE", "predicted": "(없음)" },
+    { "slug": "tiro", "name": "티로", "field": "platforms", "expected": "ANDROID, DESKTOP, IOS, WEB", "predicted": "ANDROID, IOS, WEB" }
+  ],
+  "usage": { "inputTokens": 18420, "outputTokens": 3115, "elapsedMs": 41870 }
+}

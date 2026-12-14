@@ -23,7 +23,8 @@
     "db:seed-tools:deploy": "tsx db/seed-tools-deploy.ts",
     "logos:fetch": "tsx scripts/fetch-logos.ts",
     "doctor": "tsx scripts/doctor.ts",
-    "doctor:fix": "tsx scripts/doctor.ts --fix"
+    "doctor:fix": "tsx scripts/doctor.ts --fix",
+    "tag:eval": "tsx scripts/tag-eval.ts"
   },
   "dependencies": {
     "@auth/drizzle-adapter": "^1.11.3",
