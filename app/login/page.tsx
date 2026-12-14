@@ -72,7 +72,7 @@ export default async function LoginPage({
             }}
             className="space-y-2 rounded-xl border border-dashed border-[var(--color-line)] p-4 text-left"
           >
-            <p className="text-[11px] text-amber-400">
+            <p className="text-caption text-warning">
               개발용 로그인 — 비밀번호를 검사하지 않아요. 배포 환경에서는 꺼져요.
             </p>
             <input

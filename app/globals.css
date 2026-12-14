@@ -40,6 +40,33 @@
   --color-up: var(--c-up);
   --color-down: var(--c-down);
 
+  /* DESIGN.md 토큰 (2026-12-14). 버튼과 링크는 primary, 티어 표시는 tier-prism.
+     값은 같지만 이름을 나눠 둬야 나중에 둘 중 하나만 바꿀 수 있다. */
+  --color-primary: var(--c-prism);
+  --color-on-primary: var(--c-on-primary);
+  --color-success: var(--c-up);
+  --color-warning: var(--c-warning);
+  --color-error: var(--c-down);
+
+  /* 글자 7단계 (DESIGN.md "글자"). text-[13px] 같은 날 값 대신 이 이름을 쓴다. */
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1rem;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.25rem;
+  --text-body: 1rem;
+  --text-body--line-height: 1.625rem;
+  --text-lead: 1.125rem;
+  --text-lead--line-height: 1.75rem;
+  --text-h3: 1.375rem;
+  --text-h3--line-height: 1.875rem;
+  --text-h2: 1.75rem;
+  --text-h2--line-height: 2.25rem;
+  --text-h1: 2.25rem;
+  --text-h1--line-height: 2.75rem;
+
+  /* 떠 있는 것(메뉴, 드롭다운)에만 쓰는 그림자 하나. 카드에는 쓰지 않는다. */
+  --shadow-overlay: var(--c-shadow-overlay);
+
   /* Pretendard가 먼저다. 예전 스택은 Pretendard를 Segoe UI 뒤에 뒀는데,
      웹폰트로 싣지도 않았으면서 뒤에 두기까지 해서 윈도우에서는 한 번도
      쓰이지 않았다. 뒤쪽은 폰트를 받는 동안(swap)과 실패했을 때의 대비책이다. */
@@ -74,13 +101,17 @@
   --c-silver: #64708a;
   --c-bronze: #a05a1c;
 
-  --c-up: #0f9d63;
+  /* 2026-12-14: 흰 카드 위 글자 대비가 3.5:1, 4.4:1이라 4.5:1 넘는 값으로 내렸다. */
+  --c-up: #0a7a4c;
   /* 사용량 대시보드 3강 색(SPEC 26). dataviz 기본 팔레트 1~3번, 검증기 통과값.
      라이트 아쿠아는 바탕 대비 2.8:1이라 항상 글자 라벨·표와 함께 쓴다. */
   --c-brand-chatgpt: #2a78d6;
   --c-brand-gemini: #eb6834;
   --c-brand-claude: #1baf7a;
-  --c-down: #d64545;
+  --c-down: #c23a3a;
+  --c-warning: #a15c00;
+  --c-on-primary: #ffffff;
+  --c-shadow-overlay: 0 8px 24px rgb(15 20 30 / 0.12);
 
   /* 별 마크 뒤 글로우 세기 — 밝은 배경에서는 약하게 */
   --star-glow: 0.45;
@@ -121,6 +152,9 @@
     --c-brand-gemini: #d95926;
     --c-brand-claude: #199e70;
     --c-down: #ef8a8a;
+    --c-warning: #f0b43c;
+    --c-on-primary: #181a1f;
+    --c-shadow-overlay: 0 8px 24px rgb(0 0 0 / 0.4);
 
     --star-glow: 1;
     --star-outline: none;
@@ -153,6 +187,9 @@
   --c-brand-gemini: #d95926;
   --c-brand-claude: #199e70;
   --c-down: #ef8a8a;
+  --c-warning: #f0b43c;
+  --c-on-primary: #181a1f;
+  --c-shadow-overlay: 0 8px 24px rgb(0 0 0 / 0.4);
 
   --star-glow: 1;
   --star-outline: none;

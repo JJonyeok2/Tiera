@@ -26,10 +26,10 @@ export function StatusBadge({ status }: { status: "CERTIFIED" | "PROVISIONAL" })
           ? "평가가 충분히 쌓여서 점수가 안정적이에요"
           : "평가가 아직 적어서 점수가 크게 움직일 수 있어요"
       }
-      className={`rounded px-1.5 py-[2px] text-[10px] font-medium ${
+      className={`rounded-md px-1.5 py-[2px] text-caption font-semibold ${
         certified
-          ? "bg-emerald-500/12 text-emerald-400"
-          : "bg-amber-500/12 text-amber-400"
+          ? "bg-success/12 text-success"
+          : "bg-warning/12 text-warning"
       }`}
     >
       {certified ? "공인" : "평가 중"}
