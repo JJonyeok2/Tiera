@@ -487,7 +487,7 @@ export const SEED_TOOLS: SeedTool[] = [
     alsoFor: ["VIDEO", "AUDIO"],
     origin: "GLOBAL",
     summary:
-      "여러 회사의 이미지·영상 모델 수십 개를 한 구독으로 골라 쓰는 곳이에요. 어도비가 직접 만든 모델은 저작권이 정리돼 있어서 과제나 공모전에 쓰기 안전해요.",
+      "여러 회사 모델 수십 개를 한 구독으로 골라 써요. 어도비 자체 모델은 저작권이 정리돼 있어 과제나 공모전에 안전해요.",
     howToStart: "어도비 계정으로 로그인하면 웹에서 바로 쓸 수 있어요. 포토샵이 없어도 돼요.",
     pricingKind: "FREEMIUM",
     priceNote: "무료로 매일 일정 횟수를 만들 수 있고 매일 다시 차요.",
@@ -784,7 +784,7 @@ export const SEED_TOOLS: SeedTool[] = [
     alsoFor: ["RESEARCH", "SLIDES", "CODE"],
     origin: "GLOBAL",
     summary:
-      "답만 주는 게 아니라 시킨 일을 끝까지 대신 해요. 자료를 찾아보고 파일을 만들고 사이트까지 돌아다니면서 결과물을 내놔요.",
+      "답만 주는 게 아니라 시킨 일을 끝까지 해요. 자료를 찾고 파일을 만들고 사이트를 돌아다니며 결과물을 내놔요.",
     howToStart: "웹에 가입하고 시킬 일을 한 줄로 적으면 돼요. 앱과 PC 프로그램도 있어요.",
     pricingKind: "FREEMIUM",
     priceNote:
@@ -832,7 +832,7 @@ export const SEED_TOOLS: SeedTool[] = [
     purpose: "WEBSITE",
     origin: "GLOBAL",
     summary:
-      "만들고 싶은 사이트를 설명하면 AI가 초안을 만들어 주고, 그다음은 끌어다 놓으면서 고쳐요. 무료로도 바로 주소가 생겨요.",
+      "만들고 싶은 사이트를 설명하면 AI가 초안을 만들고, 끌어다 놓으며 고쳐요. 무료로도 바로 주소가 생겨요.",
     howToStart: "가입하면 바로 시작할 수 있어요. 신용카드는 필요 없어요.",
     pricingKind: "FREEMIUM",
     priceNote:
@@ -959,7 +959,7 @@ export const SEED_TOOLS: SeedTool[] = [
     purpose: "CODE",
     origin: "GLOBAL",
     summary:
-      "바로 코드를 짜지 않고 '뭘 만들 건지'를 먼저 문서로 정리한 다음에 그걸 보고 짜요. 혼자 만들다 방향이 엎어지는 걸 줄이려는 방식이에요.",
+      "바로 코드를 짜지 않고 '뭘 만들 건지'를 먼저 문서로 정리한 뒤 짜요. 혼자 만들다 방향이 엎어지는 걸 줄여요.",
     howToStart:
       "사이트에서 프로그램을 내려받아 설치하고, 구글 같은 소셜 계정이나 AWS Builder ID로 로그인하면 돼요.",
     pricingKind: "FREEMIUM",
@@ -1022,7 +1022,7 @@ export const SEED_TOOLS: SeedTool[] = [
     alsoFor: ["WEBSITE"],
     origin: "GLOBAL",
     summary:
-      "만들고 싶은 앱을 말로 설명하면 코드를 짜고, 바로 써볼 수 있는 주소까지 만들어 줘요. 이 분야에서 무료로 시작하기 가장 쉬워요.",
+      "만들고 싶은 앱을 말로 설명하면 코드를 짜고 써볼 주소까지 만들어요. 이 분야에서 무료로 시작하기 가장 쉬워요.",
     howToStart: "구글 계정으로 들어가서 Build 화면에 만들고 싶은 걸 적으면 돼요. 카드 등록은 필요 없어요.",
     pricingKind: "FREEMIUM",
     priceNote:
