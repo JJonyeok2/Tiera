@@ -133,12 +133,12 @@ export default async function HomePage({
             {/* 사이트가 던지는 질문 그대로를 제목으로 쓴다. 아래 칸들이 그 대답이다.
                 예전 제목("어떤 AI를 써야 할지 모르겠을 때")은 상황 설명이라 다음에
                 뭘 하라는 건지가 없었다 — 그 말은 설명 줄로 내려 보냈다. */}
-            <h1 className="text-[26px] font-bold leading-[1.25] tracking-[-0.02em] text-[var(--color-text)] sm:text-[36px]">
+            <h1 className="text-h2 font-bold leading-[1.25] tracking-[-0.02em] text-[var(--color-text)] sm:text-h1">
               무엇을 하려고 하세요?
             </h1>
             {/* 두 문장을 줄로 나눈다. 폭에 맡기면 "돈이 / 드는지"처럼 문장 중간에서
                 끊겨 읽는 호흡이 깨졌다. */}
-            <p className="mt-2 text-[15px] leading-relaxed text-[var(--color-text-dim)] sm:mt-3 sm:text-[16px]">
+            <p className="mt-2 text-body leading-relaxed text-[var(--color-text-dim)] sm:mt-3">
               어떤 AI를 써야 할지 모르겠을 때는 할 일부터 고르세요.
               <br />
               돈이 드는지, 한국어가 되는지 같이 보여드려요.
@@ -154,7 +154,7 @@ export default async function HomePage({
       ) : (
         <section className="scroll-mt-20 pt-8">
           {q ? (
-            <p className="text-[16px] text-[var(--color-text-dim)]">
+            <p className="text-body text-[var(--color-text-dim)]">
               {/* 개수는 아래 목록과 같은 값이어야 한다. 탭까지 걸린 상태에서 전체 개수를
                   적으면, 적힌 숫자와 보이는 행 수가 달라진다. */}
               <strong className="font-semibold text-[var(--color-text)]">
@@ -166,13 +166,13 @@ export default async function HomePage({
           {q && matchedPurposes.length > 0 ? (
             // 이름이 아니라 하려는 일로 걸려 온 결과가 섞여 있다는 걸 알린다. 안 그러면
             // "ppt"를 쳤는데 이름에 ppt가 없는 미리캔버스가 왜 나왔는지 의아해한다.
-            <p className="mt-1.5 text-[14px] text-[var(--color-text-mute)]">
+            <p className="mt-1.5 text-small text-[var(--color-text-mute)]">
               {matchedPurposes.map((p, i) => (
                 <span key={p}>
                   {i > 0 && ", "}
                   <Link
                     href={`/?for=${p}`}
-                    className="font-medium text-[var(--color-text-dim)] underline underline-offset-2"
+                    className="font-semibold text-[var(--color-text-dim)] underline underline-offset-2"
                   >
                     {PURPOSE_LABEL[p]}
                   </Link>
@@ -185,15 +185,15 @@ export default async function HomePage({
             <>
               <Link
                 href="/"
-                className="text-[13px] text-[var(--color-text-mute)] hover:underline"
+                className="text-small text-[var(--color-text-mute)] hover:underline"
               >
                 ← 다른 일 고르기
               </Link>
-              <h1 className="mt-2 text-[28px] font-bold leading-[1.25] tracking-[-0.02em] text-[var(--color-text)] sm:text-[32px]">
+              <h1 className="mt-2 text-h2 font-bold leading-[1.25] tracking-[-0.02em] text-[var(--color-text)] sm:text-h1">
                 {heading}
               </h1>
               {purpose && (
-                <p className="mt-1.5 text-[15px] text-[var(--color-text-dim)]">
+                <p className="mt-1.5 text-body text-[var(--color-text-dim)]">
                   {PURPOSE_HINT[purpose]}
                 </p>
               )}
@@ -216,7 +216,7 @@ export default async function HomePage({
       >
         {landing ? (
           <>
-            <h2 className="text-[20px] font-bold tracking-tight text-[var(--color-text)]">
+            <h2 className="text-h3 font-bold tracking-tight text-[var(--color-text)]">
               전체 도구
             </h2>
             <SortNote />
@@ -239,7 +239,7 @@ export default async function HomePage({
                   : `/?origin=KR${purpose ? `&for=${purpose}` : ""}`
               }
               aria-pressed={origin === "KR"}
-              className={`ml-auto flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[13px] transition ${
+              className={`ml-auto flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-small transition ${
                 origin === "KR"
                   ? "bg-[var(--color-tier-prism)]/12 text-[var(--color-tier-prism)]"
                   : "text-[var(--color-text-mute)] hover:bg-[var(--color-surface)] hover:text-[var(--color-text-dim)]"
@@ -261,8 +261,8 @@ export default async function HomePage({
       </div>
 
       {tools.length === 0 ? (
-        <div className="mt-3 rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] px-6 py-16 text-center">
-          <p className="text-[15px] text-[var(--color-text-dim)]">
+        <div className="mt-3 rounded-xl border border-[var(--color-line)] bg-[var(--color-surface)] px-6 py-16 text-center">
+          <p className="text-body text-[var(--color-text-dim)]">
             {filtered
               ? "찾으시는 조건에 맞는 도구가 없어요."
               : "아직 등록된 도구가 없어요."}
@@ -271,7 +271,7 @@ export default async function HomePage({
             // 빈 결과에서 끝내지 않는다. 사람들이 실제로 치는 말을 예로 보여 주고,
             // 이름을 몰라도 되는 길(하려는 일 고르기)로 돌려보낸다.
             <div className="mt-4">
-              <p className="text-[13px] text-[var(--color-text-mute)]">
+              <p className="text-small text-[var(--color-text-mute)]">
                 도구 이름을 몰라도 돼요. 할 일을 적어도 찾아 드려요.
               </p>
               <ul
@@ -282,7 +282,7 @@ export default async function HomePage({
                   <li key={ex}>
                     <Link
                       href={`/?q=${encodeURIComponent(ex)}`}
-                      className="inline-block rounded-full border border-[var(--color-line)] px-3 py-1 text-[13px] text-[var(--color-text-dim)] hover:border-[var(--color-text-mute)]"
+                      className="inline-block rounded-full border border-[var(--color-line)] px-3 py-1 text-small text-[var(--color-text-dim)] hover:border-[var(--color-text-mute)]"
                     >
                       {ex}
                     </Link>
@@ -294,7 +294,7 @@ export default async function HomePage({
           {filtered && (
             <Link
               href="/"
-              className="mt-5 inline-block rounded-lg border border-[var(--color-line)] px-4 py-2 text-[13px] text-[var(--color-text-dim)] hover:border-[var(--color-text-mute)]"
+              className="mt-5 inline-block rounded-lg border border-[var(--color-line)] px-4 py-2 text-small text-[var(--color-text-dim)] hover:border-[var(--color-text-mute)]"
             >
               다른 일 고르기
             </Link>
@@ -321,31 +321,31 @@ export default async function HomePage({
       <div className="mt-14 flex flex-wrap gap-x-6 gap-y-2 border-t border-[var(--color-line-soft)] pt-6">
         <Link
           href="/usage"
-          className="text-[13px] text-[var(--color-text-mute)] underline-offset-4 transition hover:text-[var(--color-text-dim)] hover:underline"
+          className="text-small text-[var(--color-text-mute)] underline-offset-4 transition hover:text-[var(--color-text-dim)] hover:underline"
         >
           지금 누가 제일 많이 쓰이나 — 잣대별 1등 →
         </Link>
         <Link
           href="/local"
-          className="text-[13px] text-[var(--color-text-mute)] underline-offset-4 transition hover:text-[var(--color-text-dim)] hover:underline"
+          className="text-small text-[var(--color-text-mute)] underline-offset-4 transition hover:text-[var(--color-text-dim)] hover:underline"
         >
           내 컴퓨터로 돌릴 수 있는 AI — 그래픽카드별 →
         </Link>
         <Link
           href="/tiers"
-          className="text-[13px] text-[var(--color-text-mute)] underline-offset-4 transition hover:text-[var(--color-text-dim)] hover:underline"
+          className="text-small text-[var(--color-text-mute)] underline-offset-4 transition hover:text-[var(--color-text-dim)] hover:underline"
         >
           AI 모델 티어표 →
         </Link>
         <Link
           href="/models"
-          className="text-[13px] text-[var(--color-text-mute)] underline-offset-4 transition hover:text-[var(--color-text-dim)] hover:underline"
+          className="text-small text-[var(--color-text-mute)] underline-offset-4 transition hover:text-[var(--color-text-dim)] hover:underline"
         >
           모델 단위로 보기 — 벤치마크·커뮤니티 순위 →
         </Link>
         <Link
           href="/dev"
-          className="text-[13px] text-[var(--color-text-mute)] underline-offset-4 transition hover:text-[var(--color-text-dim)] hover:underline"
+          className="text-small text-[var(--color-text-mute)] underline-offset-4 transition hover:text-[var(--color-text-dim)] hover:underline"
         >
           개발자용 — 하네스·스킬·MCP →
         </Link>
@@ -365,7 +365,7 @@ function SortNote() {
     <Link
       href="/about#tool-order"
       data-testid="sort-note"
-      className="text-[13px] text-[var(--color-text-mute)] underline-offset-4 hover:text-[var(--color-text-dim)] hover:underline"
+      className="text-small text-[var(--color-text-mute)] underline-offset-4 hover:text-[var(--color-text-dim)] hover:underline"
     >
       많이 쓰는 순
     </Link>
@@ -388,10 +388,10 @@ function Section({
   return (
     <section id={`sec-${purpose}`} className="scroll-mt-20 pt-8">
       <div className="mb-3 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-        <h3 className="text-[17px] font-bold tracking-tight text-[var(--color-text)]">
+        <h3 className="text-lead font-bold tracking-tight text-[var(--color-text)]">
           {PURPOSE_LABEL[purpose]}
         </h3>
-        <span className="text-[13px] text-[var(--color-text-mute)]">
+        <span className="text-small text-[var(--color-text-mute)]">
           {PURPOSE_HINT[purpose]}
         </span>
       </div>
