@@ -54,7 +54,7 @@ export default function TaskChooser({
             <Link
               key={p}
               href={`/?for=${p}`}
-              className="group flex flex-col rounded-xl border border-[var(--color-line)] bg-[var(--color-surface)] p-3.5 transition-colors hover:border-[var(--color-text-mute)] sm:min-h-[7.5rem] sm:p-4 tall:p-5"
+              className="group flex flex-col rounded-xl border border-[var(--color-line)] bg-[var(--color-surface)] p-3 transition-colors hover:border-[var(--color-text-mute)] sm:min-h-[7.5rem] sm:p-4 tall:p-5"
             >
               <span className="text-body font-bold leading-snug tracking-tight sm:text-lead tall:text-h3 text-[var(--color-text)]">
                 {PURPOSE_LABEL[p]}
@@ -93,7 +93,7 @@ export default function TaskChooser({
             "한국어가 제일 잘 되는 걸 원한다"는 것도 고르는 출발점이 되기 때문이다. */}
         <Link
           href="/?origin=KR"
-          className="group flex flex-col rounded-xl border border-dashed border-[var(--color-line)] bg-[var(--color-surface)] p-3.5 transition-colors hover:border-[var(--color-text-mute)] sm:min-h-[7.5rem] sm:p-4 tall:p-5"
+          className="group flex flex-col rounded-xl border border-dashed border-[var(--color-line)] bg-[var(--color-surface)] p-3 transition-colors hover:border-[var(--color-text-mute)] sm:min-h-[7.5rem] sm:p-4 tall:p-5"
         >
           <span className="text-body font-bold leading-snug tracking-tight sm:text-lead tall:text-h3 text-[var(--color-text)]">
             한국에서 만든 도구

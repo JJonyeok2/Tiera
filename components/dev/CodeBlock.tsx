@@ -46,20 +46,20 @@ export default function CodeBlock({
       className="min-w-0 max-w-full overflow-hidden rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-2)]"
     >
       <div className="flex items-center justify-between gap-2 border-b border-[var(--color-line-soft)] px-3 py-1.5">
-        <span className="truncate font-mono text-[11.5px] text-[var(--color-text-mute)]">
+        <span className="truncate font-mono text-caption text-[var(--color-text-mute)]">
           {label ?? lang ?? "명령어"}
         </span>
         <button
           type="button"
           onClick={copy}
-          className="shrink-0 rounded-md px-2 py-0.5 text-[12px] font-medium text-[var(--color-text-dim)] transition hover:bg-[var(--color-surface)] hover:text-[var(--color-text)]"
+          className="shrink-0 rounded-md px-2 py-0.5 text-caption font-semibold text-[var(--color-text-dim)] transition hover:bg-[var(--color-surface)] hover:text-[var(--color-text)]"
           aria-label={label ? `${label} 복사` : "코드 복사"}
         >
           {state === "done" ? "복사됨" : state === "fail" ? "복사 안 됨" : "복사"}
         </button>
       </div>
       <pre
-        className="overflow-x-auto px-3 py-2.5 text-[12.5px] leading-relaxed text-[var(--color-text)]"
+        className="overflow-x-auto px-3 py-2.5 text-caption leading-relaxed text-[var(--color-text)]"
         aria-label={lang ? `${lang} 코드` : undefined}
       >
         <code className="select-all font-mono whitespace-pre">{code}</code>

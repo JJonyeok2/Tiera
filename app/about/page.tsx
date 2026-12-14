@@ -55,12 +55,12 @@ export default function AboutPage() {
   const equalWeights = weights.every((w) => w === weights[0]);
 
   return (
-    <article className="space-y-10 py-8 text-sm leading-relaxed text-[var(--color-text-dim)]">
+    <article className="space-y-10 py-8 text-small leading-relaxed text-[var(--color-text-dim)]">
       <header className="space-y-2">
-        <Link href="/" className="text-xs text-[var(--color-text-mute)] hover:underline">
+        <Link href="/" className="text-caption text-[var(--color-text-mute)] hover:underline">
           ← 도구 목록
         </Link>
-        <h1 className="text-2xl font-bold text-[var(--color-text)]">점수는 이렇게 매겨요</h1>
+        <h1 className="text-h3 font-bold text-[var(--color-text)]">점수는 이렇게 매겨요</h1>
         <p>
           Tiera의 점수는 두 가지예요.{" "}
           <strong className="text-[var(--color-text)]">도구 점수</strong>는 실제로 써본 사람들이
@@ -70,7 +70,7 @@ export default function AboutPage() {
       </header>
 
       <section className="space-y-3">
-        <h2 className="text-base font-semibold text-[var(--color-text)]">도구 점수</h2>
+        <h2 className="text-body font-semibold text-[var(--color-text)]">도구 점수</h2>
         <p>후기를 남길 때 네 가지를 각각 1~5점으로 매겨요. 안 써본 항목은 건너뛰어도 돼요.</p>
         <dl className="grid gap-2 sm:grid-cols-2">
           {TOOL_AXES.map((a) => (
@@ -78,8 +78,8 @@ export default function AboutPage() {
               key={a}
               className="rounded-xl border border-[var(--color-line)] bg-[var(--color-surface)] px-4 py-3"
             >
-              <dt className="text-xs font-semibold text-[var(--color-text)]">{TOOL_AXIS_LABEL[a]}</dt>
-              <dd className="mt-0.5 text-xs text-[var(--color-text-mute)]">{TOOL_AXIS_QUESTION[a]}</dd>
+              <dt className="text-caption font-semibold text-[var(--color-text)]">{TOOL_AXIS_LABEL[a]}</dt>
+              <dd className="mt-0.5 text-caption text-[var(--color-text-mute)]">{TOOL_AXIS_QUESTION[a]}</dd>
             </div>
           ))}
         </dl>
@@ -87,7 +87,7 @@ export default function AboutPage() {
           <li>항목별 평균을 100점으로 바꿔요 (1점 = 20점, 5점 = 100점).</li>
           <li>
             후기가 적은 도구는 점수를 전체 평균 쪽으로 조금 당겨요 —{" "}
-            <code className="rounded bg-[var(--color-surface-2)] px-1 text-xs">
+            <code className="rounded-md bg-[var(--color-surface-2)] px-1 text-caption">
               S = (v·R + {TOOL_CONFIDENCE_M}·C) / (v + {TOOL_CONFIDENCE_M})
             </code>
             . 한두 명이 5점을 줬다고 바로 1등이 되지 않게 하려는 거예요.
@@ -99,7 +99,7 @@ export default function AboutPage() {
             건너뛴 항목은 계산에서 통째로 빠져서, 한국어를 안 써본 사람이 많다고 종합이 깎이지는 않아요.
           </li>
         </ol>
-        <p className="text-xs text-[var(--color-text-mute)]">
+        <p className="text-caption text-[var(--color-text-mute)]">
           후기가 <strong>{TOOL_MIN_REVIEWS_FOR_TIER}개</strong> 쌓이기 전에는 티어와 종합 점수를
           카드에 띄우지 않아요. 후기 한두 개로는 &ldquo;이 도구는 골드&rdquo;가 아니라 &ldquo;한
           사람이 그렇게 말했다&rdquo;에 가깝기 때문이에요.
@@ -110,7 +110,7 @@ export default function AboutPage() {
           숫자와 출처는 db/seed-tools-popularity.ts에서 가져온다 — 여기 따로 적으면
           순위를 갱신했을 때 설명만 옛 조사로 남는다. */}
       <section id="tool-order" className="scroll-mt-20 space-y-3">
-        <h2 className="text-base font-semibold text-[var(--color-text)]">도구 목록의 순서</h2>
+        <h2 className="text-body font-semibold text-[var(--color-text)]">도구 목록의 순서</h2>
         <p>
           도구는 <strong className="text-[var(--color-text)]">많이 쓰는 순</strong>으로 보여드려요.
           위에 있다고 추천하는 건 아니에요. 처음 오신 분이 이름을 들어 본 도구부터 찾을 수 있게
@@ -146,7 +146,7 @@ export default function AboutPage() {
             앞에 세우지 않아요.
           </li>
         </ol>
-        <p className="text-xs text-[var(--color-text-mute)]">
+        <p className="text-caption text-[var(--color-text-mute)]">
           지금 순서가 매겨진 도구는 <strong>{POPULARITY.length}개</strong>예요 (
           {POPULARITY_SOURCES.checkedAt} 확인). 한국 조사는 휴대폰 앱만 세서 PC로만 쓰는 사람은
           빠져 있고, 파파고처럼 한국 수치를 아직 찾지 못한 국산 도구는 실제보다 아래에 있을 수
@@ -156,7 +156,7 @@ export default function AboutPage() {
 
       {/* 로컬 모델 메모리 계산(SPEC 25.4). 상수는 lib/local/vram.ts에서 그대로 읽는다. */}
       <section id="local" className="scroll-mt-20 space-y-3">
-        <h2 className="text-base font-semibold text-[var(--color-text)]">
+        <h2 className="text-body font-semibold text-[var(--color-text)]">
           <Link href="/local" className="hover:underline">내 컴퓨터로 돌릴 수 있는 AI</Link>의 메모리 계산
         </h2>
         <p>
@@ -185,39 +185,39 @@ export default function AboutPage() {
             한 번에 일부만 쓰는 모델(MoE, 예: 30B-A3B)도 메모리에는 전체가 올라가요. 그래서 전체 크기로 계산해요.
           </li>
         </ol>
-        <p className="text-xs text-[var(--color-text-mute)]">
+        <p className="text-caption text-[var(--color-text-mute)]">
           그래픽카드는 VRAM 용량으로 묶어서 보여줘요. 메모리만 계산하는 지금은 VRAM이 같으면 결과가 같아서예요.
           카드마다 다른 속도는 실측 데이터가 생기면 붙일게요.
         </p>
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-base font-semibold text-[var(--color-text)]">티어</h2>
+        <h2 className="text-body font-semibold text-[var(--color-text)]">티어</h2>
         <div className="grid gap-3 sm:grid-cols-4">
           {TIERS.map((t) => (
             <div key={t} className="rounded-xl border border-[var(--color-line)] bg-[var(--color-surface)] p-4 text-center">
               <div className="flex justify-center"><TierStar tier={t} size={52} glow /></div>
-              <p className="mt-2 text-[10px] tracking-[0.2em]" style={{ color: tierVar(t) }}>
+              <p className="mt-2 text-caption tracking-[0.2em]" style={{ color: tierVar(t) }}>
                 {TIER_LABEL[t]}
               </p>
-              <p className="mt-1 text-[11px] text-[var(--color-text-mute)]">{TIER_DESC[t]}</p>
-              <p className="mt-1 text-[11px] tabular-nums text-[var(--color-text-mute)]">
+              <p className="mt-1 text-caption text-[var(--color-text-mute)]">{TIER_DESC[t]}</p>
+              <p className="mt-1 text-caption tabular-nums text-[var(--color-text-mute)]">
                 {t === "prism" ? "90 – 100" : t === "gold" ? "80 – 89.9" : t === "silver" ? "65 – 79.9" : "0 – 64.9"}
               </p>
             </div>
           ))}
         </div>
-        <p className="text-xs text-[var(--color-text-mute)]">
+        <p className="text-caption text-[var(--color-text-mute)]">
           도구와 모델 모두 같은 컷을 써요. 상위 몇 %를 잘라 주는 방식이 아니라 점수 기준이라서,
           전반적으로 좋아지면 프리즘이 늘어나요.
         </p>
       </section>
 
       <div className="border-t border-[var(--color-line-soft)] pt-8">
-        <p className="text-xs font-semibold uppercase tracking-wider text-[var(--color-text-mute)]">
+        <p className="text-caption font-semibold uppercase tracking-wider text-[var(--color-text-mute)]">
           모델 점수 — 개발자용
         </p>
-        <p className="mt-2 text-xs text-[var(--color-text-mute)]">
+        <p className="mt-2 text-caption text-[var(--color-text-mute)]">
           <Link href="/models" className="underline hover:text-[var(--color-text-dim)]">
             모델 순위
           </Link>
@@ -226,7 +226,7 @@ export default function AboutPage() {
       </div>
 
       <section className="space-y-3">
-        <h2 className="text-base font-semibold text-[var(--color-text)]">커뮤니티 점수</h2>
+        <h2 className="text-body font-semibold text-[var(--color-text)]">커뮤니티 점수</h2>
         <p>
           카테고리마다 5점 척도로 평가해요. 안 써본 카테고리는 건너뛸 수 있고, 건너뛴 항목은
           계산에서 통째로 빠져요.
@@ -235,7 +235,7 @@ export default function AboutPage() {
           <li>카테고리별 평균을 100점으로 바꿔요 (1점 = 20점, 5점 = 100점).</li>
           <li>
             평가 수가 적은 모델은 전체 평균 쪽으로 당겨요 —{" "}
-            <code className="rounded bg-[var(--color-surface-2)] px-1 text-xs">
+            <code className="rounded-md bg-[var(--color-surface-2)] px-1 text-caption">
               S = (v·R + {CONFIDENCE_M}·C) / (v + {CONFIDENCE_M})
             </code>
             . 리뷰 세 개짜리 신규 모델이 평균 5.0으로 1위를 차지하는 일을 막으려는 거예요.
@@ -247,27 +247,27 @@ export default function AboutPage() {
               .join(" · ")}
           </li>
         </ol>
-        <p className="text-xs text-[var(--color-text-mute)]">
+        <p className="text-caption text-[var(--color-text-mute)]">
           리뷰가 {CONFIDENCE_M}개 미만이면 <strong>평가 중</strong>으로 표시하고 점수 링을 점선으로
           그려요. 점수가 아직 크게 움직일 수 있다는 뜻이에요.
         </p>
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-semibold text-[var(--color-text)]">벤치마크 점수</h2>
+        <h2 className="text-body font-semibold text-[var(--color-text)]">벤치마크 점수</h2>
         <p>
           MMLU(%)와 LMArena(Elo)처럼 단위가 전혀 다른 지표를 한 축에 올리려고, 벤치마크마다 등록된
           모델 안에서 {BENCH_FLOOR}~100으로 정규화한 다음 가중 평균해요. 결과가{" "}
           {MIN_MODELS_FOR_NORMALIZATION}개 모델 미만인 벤치마크는 뺐어요.
         </p>
-        <p className="text-xs text-[var(--color-text-mute)]">
+        <p className="text-caption text-[var(--color-text-mute)]">
           바닥을 0이 아니라 {BENCH_FLOOR}으로 둔 건, 5점 척도를 바꾼 커뮤니티 점수의 바닥이
           20점이라서예요. 두 점수를 나란히 놓고 보는 곳이라 축의 바닥을 맞췄어요.
         </p>
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-semibold text-[var(--color-text)]">괴리 배지</h2>
+        <h2 className="text-body font-semibold text-[var(--color-text)]">괴리 배지</h2>
         <p>
           두 점수의 <strong className="text-[var(--color-text)]">순위</strong>가{" "}
           {GAP_RANK_THRESHOLD}계단 이상 벌어지면 배지를 붙여요.
@@ -276,7 +276,7 @@ export default function AboutPage() {
           <li><strong className="text-sky-300">체감 우위</strong> — 벤치마크 순위보다 커뮤니티 평가가 높은 모델</li>
           <li><strong className="text-fuchsia-300">스펙 우위</strong> — 벤치마크 순위는 높은데 체감 평가는 아쉬운 모델</li>
         </ul>
-        <p className="text-xs text-[var(--color-text-mute)]">
+        <p className="text-caption text-[var(--color-text-mute)]">
           점수 차가 아니라 순위 차로 봐요. 벤치마크 점수는 정규화한 값이라 사실상 상대 순위이고,
           커뮤니티 점수는 절대 평점이에요. 둘을 그냥 빼면 &ldquo;평가가 엇갈렸다&rdquo;가 아니라
           &ldquo;두 척도의 분포가 다르다&rdquo;를 재게 돼요.
@@ -284,7 +284,7 @@ export default function AboutPage() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-semibold text-[var(--color-text)]">데이터 출처</h2>
+        <h2 className="text-body font-semibold text-[var(--color-text)]">데이터 출처</h2>
         <p>
           벤치마크 점수는{" "}
           <a
@@ -298,23 +298,23 @@ export default function AboutPage() {
           의 공개 데이터를 하루 한 번 받아와요. 모델 상세 페이지의 벤치마크 표에서 지표별 원점수와
           출처 링크를 볼 수 있어요.
         </p>
-        <p className="text-xs text-[var(--color-text-mute)]">
+        <p className="text-caption text-[var(--color-text-mute)]">
           이 데이터에 없는 항목(글쓰기·멀티모달)은 <strong>비워 둬요.</strong> 없는 값을 0으로
           채우면 &ldquo;진짜 0점&rdquo;과 구분이 안 되니까요. 그 카테고리는 종합 점수 계산에서도
           빠져요.
         </p>
-        <p className="text-xs text-[var(--color-text-mute)]">
+        <p className="text-caption text-[var(--color-text-mute)]">
           싣는 범위는 개발사 국적 기준 미국·중국·한국이에요. 어떤 개발사를 실을지는 저희가 고르고,
           숫자는 위 출처에서 그대로 가져와요.
         </p>
-        <p className="text-xs text-[var(--color-text-mute)]">
+        <p className="text-caption text-[var(--color-text-mute)]">
           출처는 같은 모델을 추론 강도별로 나눠 실어요(Max / High / Medium / Low). Tiera는 이걸{" "}
           <strong>모델 하나로 묶고 가장 높은 설정의 값</strong>을 써요 — 그 모델이 낼 수 있는
           성능을 보는 게 목적이라서요. 같은 모델이 설정만 바꿔 순위를 여러 칸 차지하는 것도 막아요.
         </p>
       </section>
 
-      <p className="text-xs text-[var(--color-text-mute)]">
+      <p className="text-caption text-[var(--color-text-mute)]">
         점수는 고르는 데 참고하시라고 매긴 거예요. 마음에 드는 게 보이면 직접 한 번 써보시는 게
         제일 정확해요.
       </p>

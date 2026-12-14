@@ -10,9 +10,9 @@
 import Image from "next/image";
 
 const SIZE = {
-  sm: { box: "h-6 w-6 rounded-md", px: 24, text: "text-[11px]" },
-  md: { box: "h-10 w-10 rounded-xl", px: 40, text: "text-[15px]" },
-  lg: { box: "h-14 w-14 rounded-2xl", px: 56, text: "text-[20px]" },
+  sm: { box: "h-6 w-6 rounded-md", px: 24, text: "text-caption" },
+  md: { box: "h-10 w-10 rounded-xl", px: 40, text: "text-body" },
+  lg: { box: "h-14 w-14 rounded-xl", px: 56, text: "text-h3" },
 } as const;
 
 /** 이름 첫 글자. 영문은 대문자로, 한글은 그대로. */

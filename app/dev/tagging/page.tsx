@@ -137,13 +137,13 @@ function ScoreNote({ score }: { score: FieldScore }) {
 function EmptyState() {
   return (
     <div className="space-y-4" data-testid="tagging-empty">
-      <p className="max-w-2xl text-[14.5px] leading-relaxed text-[var(--color-text-dim)]">
+      <p className="max-w-2xl text-small leading-relaxed text-[var(--color-text-dim)]">
         아직 평가 결과가 없어요. 이 페이지는 AI가 도구 이름과 주소만 보고 붙인 태그를, 사람이 공식 사이트를
-        확인하고 적은 값과 비교해 보여줘요. 로컬에서 평가를 돌리면 <code className="font-mono text-[13px]">data/tagging-report.json</code>이
+        확인하고 적은 값과 비교해 보여줘요. 로컬에서 평가를 돌리면 <code className="font-mono text-small">data/tagging-report.json</code>이
         생기고, 그 파일을 커밋하면 여기에 결과가 나와요.
       </p>
       <CodeBlock label="평가 실행" code="npm run tag:eval" />
-      <p className="max-w-2xl text-[13px] leading-relaxed text-[var(--color-text-mute)]">
+      <p className="max-w-2xl text-small leading-relaxed text-[var(--color-text-mute)]">
         Gemini API 키가 필요해요. <code className="font-mono">GEMINI_API_KEY</code>를{" "}
         <code className="font-mono">.env.local</code>에 넣어 두세요. 키는 커밋하지 않아요.
       </p>
@@ -155,9 +155,9 @@ function ReportMeta({ report }: { report: TaggingReport }) {
   const { usage } = report;
   return (
     <section className="space-y-3" data-testid="tagging-meta">
-      <dl className="grid gap-x-6 gap-y-1.5 text-[13px] sm:grid-cols-[7rem_1fr]">
+      <dl className="grid gap-x-6 gap-y-1.5 text-small sm:grid-cols-[7rem_1fr]">
         <dt className="text-[var(--color-text-mute)]">모델</dt>
-        <dd className="font-mono text-[12.5px] text-[var(--color-text)]">{report.model}</dd>
+        <dd className="font-mono text-caption text-[var(--color-text)]">{report.model}</dd>
         <dt className="text-[var(--color-text-mute)]">검색</dt>
         <dd className="text-[var(--color-text-dim)]">{report.search ? "검색 사용" : "검색 미사용"}</dd>
         <dt className="text-[var(--color-text-mute)]">실행 시각</dt>
@@ -176,12 +176,12 @@ function ReportMeta({ report }: { report: TaggingReport }) {
         </dd>
       </dl>
       {report.failed.length > 0 && (
-        <div className="rounded-lg bg-[var(--color-surface-2)] px-3 py-2 text-[13px]" data-testid="tagging-failed">
+        <div className="rounded-lg bg-[var(--color-surface-2)] px-3 py-2 text-small" data-testid="tagging-failed">
           <p className="font-semibold text-[var(--color-down)]">채점에서 빠진 도구 {report.failed.length}개</p>
           <ul className="mt-1 space-y-0.5 text-[var(--color-text-dim)]">
             {report.failed.map((f) => (
               <li key={f.slug}>
-                <span className="font-mono text-[12.5px] text-[var(--color-text)]">{f.slug}</span>: {f.error}
+                <span className="font-mono text-caption text-[var(--color-text)]">{f.slug}</span>: {f.error}
               </li>
             ))}
           </ul>
@@ -196,21 +196,21 @@ function ScoreTable({ scores }: { scores: FieldScore[] }) {
   const rows = TAG_FIELDS.map((f) => scores.find((s) => s.field === f)).filter((s): s is FieldScore => !!s);
   return (
     <section className="space-y-3">
-      <h2 className="text-[17px] font-bold text-[var(--color-text)]">속성별 점수</h2>
-      <p className="text-[12.5px] leading-relaxed text-[var(--color-text-mute)]">
+      <h2 className="text-lead font-bold text-[var(--color-text)]">속성별 점수</h2>
+      <p className="text-caption leading-relaxed text-[var(--color-text-mute)]">
         정확도(여러 값인 속성은 완전일치율)가 {pct(DRAFT_OK_THRESHOLD)} 이상이면 &ldquo;초안으로 써도 됨&rdquo;이에요.
         한국어 지원은 정답이 &lsquo;확인 중&rsquo;인 도구를 빼고 셌고, 모른다고 답한 건 틀림으로 셌어요.
       </p>
       <div className="relative -mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
-        <table className="w-full min-w-[560px] border-collapse text-[13px]" data-testid="tagging-scores">
+        <table className="w-full min-w-[560px] border-collapse text-small" data-testid="tagging-scores">
           <caption className="sr-only">속성별 자동 태깅 점수</caption>
           <thead>
-            <tr className="border-b border-[var(--color-line)] text-left text-[12px] text-[var(--color-text-mute)]">
-              <th scope="col" className="py-2 pr-3 font-medium">속성</th>
-              <th scope="col" className="px-2 py-2 font-medium">점수</th>
-              <th scope="col" className="px-2 py-2 font-medium">비고</th>
-              <th scope="col" className="px-2 py-2 text-right font-medium">채점한 도구</th>
-              <th scope="col" className="py-2 pl-2 font-medium">판정</th>
+            <tr className="border-b border-[var(--color-line)] text-left text-caption text-[var(--color-text-mute)]">
+              <th scope="col" className="py-2 pr-3 font-semibold">속성</th>
+              <th scope="col" className="px-2 py-2 font-semibold">점수</th>
+              <th scope="col" className="px-2 py-2 font-semibold">비고</th>
+              <th scope="col" className="px-2 py-2 text-right font-semibold">채점한 도구</th>
+              <th scope="col" className="py-2 pl-2 font-semibold">판정</th>
             </tr>
           </thead>
           <tbody>
@@ -244,17 +244,17 @@ function ConfusionMatrix({ score }: { score: SingleLabelScore }) {
   if (axis.length === 0) return null;
   return (
     <div className="space-y-2" data-testid={`tagging-confusion-${score.field}`}>
-      <h3 className="text-[14.5px] font-semibold text-[var(--color-text)]">{FIELD_LABEL[score.field]}</h3>
+      <h3 className="text-small font-semibold text-[var(--color-text)]">{FIELD_LABEL[score.field]}</h3>
       <div className="relative -mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
-        <table className="border-collapse text-[12.5px]">
+        <table className="border-collapse text-caption">
           <caption className="sr-only">{FIELD_LABEL[score.field]} 혼동행렬. 행은 정답, 열은 모델 답</caption>
           <thead>
-            <tr className="border-b border-[var(--color-line)] text-[11.5px] text-[var(--color-text-mute)]">
-              <th scope="col" className="whitespace-nowrap py-1.5 pr-3 text-left font-medium">
+            <tr className="border-b border-[var(--color-line)] text-caption text-[var(--color-text-mute)]">
+              <th scope="col" className="whitespace-nowrap py-1.5 pr-3 text-left font-semibold">
                 정답 ↓ / 모델 답 →
               </th>
               {axis.map((c) => (
-                <th key={c} scope="col" className="whitespace-nowrap px-2 py-1.5 text-center font-medium">
+                <th key={c} scope="col" className="whitespace-nowrap px-2 py-1.5 text-center font-semibold">
                   {valueLabel(score.field, c)}
                 </th>
               ))}
@@ -263,7 +263,7 @@ function ConfusionMatrix({ score }: { score: SingleLabelScore }) {
           <tbody>
             {axis.map((r) => (
               <tr key={r} className="border-b border-[var(--color-line-soft)]">
-                <th scope="row" className="whitespace-nowrap py-1.5 pr-3 text-left font-medium text-[var(--color-text-dim)]">
+                <th scope="row" className="whitespace-nowrap py-1.5 pr-3 text-left font-semibold text-[var(--color-text-dim)]">
                   {valueLabel(score.field, r)}
                 </th>
                 {axis.map((c) => {
@@ -301,19 +301,19 @@ function MismatchTable({ report }: { report: TaggingReport }) {
   const rows = [...report.mismatches].sort((a, b) => a.name.localeCompare(b.name, "ko") || order(a.field) - order(b.field));
   return (
     <section className="space-y-3">
-      <h2 className="text-[17px] font-bold text-[var(--color-text)]">틀린 것 {rows.length}개</h2>
+      <h2 className="text-lead font-bold text-[var(--color-text)]">틀린 것 {rows.length}개</h2>
       {rows.length === 0 ? (
-        <p className="text-[13px] text-[var(--color-text-mute)]">채점한 도구에서 틀린 속성이 없어요.</p>
+        <p className="text-small text-[var(--color-text-mute)]">채점한 도구에서 틀린 속성이 없어요.</p>
       ) : (
         <div className="relative -mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
-          <table className="w-full min-w-[560px] border-collapse text-[13px]" data-testid="tagging-mismatches">
+          <table className="w-full min-w-[560px] border-collapse text-small" data-testid="tagging-mismatches">
             <caption className="sr-only">모델 답이 정답과 다른 속성 목록</caption>
             <thead>
-              <tr className="border-b border-[var(--color-line)] text-left text-[12px] text-[var(--color-text-mute)]">
-                <th scope="col" className="py-2 pr-3 font-medium">도구</th>
-                <th scope="col" className="px-2 py-2 font-medium">속성</th>
-                <th scope="col" className="px-2 py-2 font-medium">정답</th>
-                <th scope="col" className="py-2 pl-2 font-medium">모델 답</th>
+              <tr className="border-b border-[var(--color-line)] text-left text-caption text-[var(--color-text-mute)]">
+                <th scope="col" className="py-2 pr-3 font-semibold">도구</th>
+                <th scope="col" className="px-2 py-2 font-semibold">속성</th>
+                <th scope="col" className="px-2 py-2 font-semibold">정답</th>
+                <th scope="col" className="py-2 pl-2 font-semibold">모델 답</th>
               </tr>
             </thead>
             <tbody>
@@ -321,7 +321,7 @@ function MismatchTable({ report }: { report: TaggingReport }) {
                 <tr key={`${m.slug}:${m.field}`} className="border-b border-[var(--color-line-soft)]">
                   <th scope="row" className="whitespace-nowrap py-2 pr-3 text-left font-semibold text-[var(--color-text)]">
                     {m.name}
-                    <span className="ml-1.5 font-mono text-[11.5px] font-normal text-[var(--color-text-mute)]">{m.slug}</span>
+                    <span className="ml-1.5 font-mono text-caption font-normal text-[var(--color-text-mute)]">{m.slug}</span>
                   </th>
                   <td className="whitespace-nowrap px-2 py-2 text-[var(--color-text-dim)]">{FIELD_LABEL[m.field]}</td>
                   <td className="px-2 py-2 text-[var(--color-text)]">{mismatchValue(m.field, m.expected)}</td>
@@ -347,8 +347,8 @@ export default async function TaggingPage() {
   return (
     <div className="space-y-10">
       <header className="space-y-2">
-        <h1 className="text-[26px] font-bold tracking-[-0.02em] text-[var(--color-text)]">{TITLE}</h1>
-        <p className="max-w-2xl text-[14.5px] leading-relaxed text-[var(--color-text-dim)]">
+        <h1 className="text-h2 font-bold tracking-[-0.02em] text-[var(--color-text)]">{TITLE}</h1>
+        <p className="max-w-2xl text-small leading-relaxed text-[var(--color-text-dim)]">
           도구 카드의 속성을 AI에게 맡기면 얼마나 맞는지 재 봤어요. AI에게는 도구 이름, 만든 곳, 주소만 주고, 사람이
           확인한 값과 비교했어요. 여기 나온 태그는 DB에 넣지 않아요.
         </p>
@@ -363,8 +363,8 @@ export default async function TaggingPage() {
           {matrices.length > 0 && (
             <section className="space-y-4">
               <div className="space-y-1">
-                <h2 className="text-[17px] font-bold text-[var(--color-text)]">헷갈린 값</h2>
-                <p className="text-[12.5px] text-[var(--color-text-mute)]">
+                <h2 className="text-lead font-bold text-[var(--color-text)]">헷갈린 값</h2>
+                <p className="text-caption text-[var(--color-text-mute)]">
                   행은 정답, 열은 모델 답이에요. 색이 칠해진 칸이 틀린 조합이에요.
                 </p>
               </div>

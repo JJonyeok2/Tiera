@@ -49,7 +49,7 @@ export default function FilterBar() {
               role="tab"
               aria-selected={active}
               onClick={() => push("scope", s === "OVERALL" ? null : s)}
-              className={`rounded-md px-3 py-1.5 text-xs font-medium transition ${
+              className={`rounded-md px-3 py-1.5 text-caption font-semibold transition ${
                 active
                   ? "bg-[var(--color-surface-2)] text-[var(--color-text)]"
                   : "text-[var(--color-text-mute)] hover:text-[var(--color-text-dim)]"
@@ -77,7 +77,7 @@ function Chip({
     <button
       onClick={onClick}
       aria-pressed={active}
-      className={`rounded-lg border px-3.5 py-1.5 text-xs font-medium transition ${
+      className={`rounded-lg border px-3.5 py-1.5 text-caption font-semibold transition ${
         active
           ? "border-[var(--color-text-dim)] bg-[var(--color-surface-2)] text-[var(--color-text)]"
           : "border-[var(--color-line)] text-[var(--color-text-mute)] hover:border-[var(--color-text-mute)] hover:text-[var(--color-text-dim)]"

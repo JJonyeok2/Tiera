@@ -18,12 +18,12 @@ export default function CategoryBars({
 }) {
   return (
     <section aria-label="카테고리별 점수" className="space-y-3">
-      <div className="flex items-center gap-4 text-[11px] text-[var(--color-text-mute)]">
+      <div className="flex items-center gap-4 text-caption text-[var(--color-text-mute)]">
         <span className="flex items-center gap-1.5">
-          <span className="inline-block h-2 w-4 rounded-sm bg-[var(--color-tier-prism)]" /> 커뮤니티
+          <span className="inline-block h-2 w-4 rounded-md bg-[var(--color-tier-prism)]" /> 커뮤니티
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="inline-block h-2 w-4 rounded-sm bg-[var(--color-text-mute)]" /> 벤치마크
+          <span className="inline-block h-2 w-4 rounded-md bg-[var(--color-text-mute)]" /> 벤치마크
         </span>
       </div>
 
@@ -32,12 +32,12 @@ export default function CategoryBars({
         const bm = benchmark[c];
         return (
           <div key={c} className="grid grid-cols-[64px_1fr_88px] items-center gap-3">
-            <span className="text-xs text-[var(--color-text-dim)]">{CATEGORY_LABEL[c]}</span>
+            <span className="text-caption text-[var(--color-text-dim)]">{CATEGORY_LABEL[c]}</span>
             <div className="space-y-1">
               <Bar value={cm?.score} color="var(--color-tier-prism)" />
               <Bar value={bm?.score} color="var(--color-text-mute)" />
             </div>
-            <span className="text-right text-[11px] tabular-nums text-[var(--color-text-mute)]">
+            <span className="text-right text-caption tabular-nums text-[var(--color-text-mute)]">
               {cm ? cm.score.toFixed(0) : "–"} / {bm ? bm.score.toFixed(0) : "–"}
             </span>
           </div>
@@ -49,9 +49,9 @@ export default function CategoryBars({
 
 function Bar({ value, color }: { value?: number; color: string }) {
   return (
-    <div className="h-2 w-full overflow-hidden rounded-sm bg-[var(--color-surface-2)]">
+    <div className="h-2 w-full overflow-hidden rounded-md bg-[var(--color-surface-2)]">
       {value !== undefined && (
-        <div className="h-full rounded-sm" style={{ width: `${pct(value)}%`, background: color }} />
+        <div className="h-full rounded-md" style={{ width: `${pct(value)}%`, background: color }} />
       )}
     </div>
   );

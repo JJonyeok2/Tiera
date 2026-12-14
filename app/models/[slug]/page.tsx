@@ -75,19 +75,19 @@ export default async function ModelPage({ params }: { params: Promise<{ slug: st
     <article className="space-y-8 py-7">
       <JsonLd data={modelJsonLd(model)} />
       <header className="space-y-2">
-        <Link href="/models" className="text-xs text-[var(--color-text-mute)] hover:underline">
+        <Link href="/models" className="text-caption text-[var(--color-text-mute)] hover:underline">
           ← 모델 순위로
         </Link>
         <div className="flex flex-wrap items-center gap-2">
-          <h1 className="text-2xl font-bold">{model.name}</h1>
+          <h1 className="text-h3 font-bold">{model.name}</h1>
           <StatusBadge status={model.status} />
           {model.isOpenWeight && (
-            <span className="rounded bg-[var(--color-surface-2)] px-1.5 py-[2px] text-[10px] text-[var(--color-text-dim)]">
+            <span className="rounded-md bg-[var(--color-surface-2)] px-1.5 py-[2px] text-caption text-[var(--color-text-dim)]">
               오픈 웨이트
             </span>
           )}
         </div>
-        <p className="text-sm text-[var(--color-text-dim)]">
+        <p className="text-small text-[var(--color-text-dim)]">
           {model.developerSiteUrl ? (
             <a
               href={model.developerSiteUrl}
@@ -104,12 +104,12 @@ export default async function ModelPage({ params }: { params: Promise<{ slug: st
           {model.releasedAt && ` · ${model.releasedAt} 출시`}
         </p>
         {model.description && (
-          <p className="text-sm text-[var(--color-text-dim)]">{model.description}</p>
+          <p className="text-small text-[var(--color-text-dim)]">{model.description}</p>
         )}
         {/* 도구 상세의 "이 도구가 쓰는 모델"을 거꾸로 잇는 링크. 벤치마크를 보러 왔다가
             "그래서 어디서 써?"로 넘어가는 길이고, 모델 페이지에서 나가는 유일한 도구 링크다. */}
         {model.tool && (
-          <p className="text-sm text-[var(--color-text-dim)]" data-testid="model-tool">
+          <p className="text-small text-[var(--color-text-dim)]" data-testid="model-tool">
             {/* "이 모델은 ○○에서 쓸 수 있어요"라고 쓰지 않는다. 매핑은 개발사 규칙(SPEC 23.4)이라
                 GPT-3.5처럼 지금은 ChatGPT에서 못 고르는 옛 모델도 ChatGPT에 붙어 있다. */}
             관련 도구:{" "}
@@ -137,7 +137,7 @@ export default async function ModelPage({ params }: { params: Promise<{ slug: st
       </Section>
 
       <Section title="스펙">
-        <dl className="grid grid-cols-2 gap-x-6 gap-y-3 text-sm sm:grid-cols-4">
+        <dl className="grid grid-cols-2 gap-x-6 gap-y-3 text-small sm:grid-cols-4">
           <Spec label="컨텍스트" value={formatContext(model.contextWindow)} />
           <Spec label="입력 가격" value={`${formatPrice(model.inputPricePerM)} / 1M`} />
           <Spec label="출력 가격" value={`${formatPrice(model.outputPricePerM)} / 1M`} />
@@ -152,18 +152,18 @@ export default async function ModelPage({ params }: { params: Promise<{ slug: st
 
       <Section title="벤치마크 원본">
         {model.benchmarks.length === 0 ? (
-          <p className="text-xs text-[var(--color-text-mute)]">등록된 벤치마크 결과가 없어요.</p>
+          <p className="text-caption text-[var(--color-text-mute)]">등록된 벤치마크 결과가 없어요.</p>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[560px] text-sm">
+            <table className="w-full min-w-[560px] text-small">
               <thead>
-                <tr className="border-b border-[var(--color-line)] text-left text-[11px] text-[var(--color-text-mute)]">
-                  <th className="py-2 font-medium">벤치마크</th>
-                  <th className="py-2 font-medium">카테고리</th>
-                  <th className="py-2 text-right font-medium">원점수</th>
-                  <th className="py-2 text-right font-medium">정규화</th>
-                  <th className="py-2 text-right font-medium">측정일</th>
-                  <th className="py-2 text-right font-medium">출처</th>
+                <tr className="border-b border-[var(--color-line)] text-left text-caption text-[var(--color-text-mute)]">
+                  <th className="py-2 font-semibold">벤치마크</th>
+                  <th className="py-2 font-semibold">카테고리</th>
+                  <th className="py-2 text-right font-semibold">원점수</th>
+                  <th className="py-2 text-right font-semibold">정규화</th>
+                  <th className="py-2 text-right font-semibold">측정일</th>
+                  <th className="py-2 text-right font-semibold">출처</th>
                 </tr>
               </thead>
               <tbody>
@@ -215,7 +215,7 @@ export default async function ModelPage({ params }: { params: Promise<{ slug: st
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="space-y-3">
-      <h2 className="text-sm font-semibold text-[var(--color-text-dim)]">{title}</h2>
+      <h2 className="text-small font-semibold text-[var(--color-text-dim)]">{title}</h2>
       {children}
     </section>
   );
@@ -224,7 +224,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 function Spec({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <dt className="text-[11px] text-[var(--color-text-mute)]">{label}</dt>
+      <dt className="text-caption text-[var(--color-text-mute)]">{label}</dt>
       <dd className="mt-0.5 tabular-nums">{value}</dd>
     </div>
   );

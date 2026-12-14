@@ -119,16 +119,16 @@ export default async function VramClassPage({ params, searchParams }: { params: 
 
   return (
     <div className="space-y-8">
-      <Link href="/local" className="text-[13px] text-[var(--color-text-mute)] hover:underline">
+      <Link href="/local" className="text-small text-[var(--color-text-mute)] hover:underline">
         ← 다른 그래픽카드
       </Link>
 
       <header className="space-y-2">
-        <h1 className="text-[26px] font-bold tracking-[-0.02em] text-[var(--color-text)]">
+        <h1 className="text-h2 font-bold tracking-[-0.02em] text-[var(--color-text)]">
           {c.kind === "UNIFIED" ? `${c.label} 메모리로` : `${c.label} 그래픽카드로`} 돌릴 수 있는 AI
         </h1>
         {cards.length > 0 && (
-          <p className="text-[13.5px] leading-relaxed text-[var(--color-text-dim)]" data-testid="class-cards">
+          <p className="text-small leading-relaxed text-[var(--color-text-dim)]" data-testid="class-cards">
             이 등급:{" "}
             {cards.map((g, i) => (
               <span key={g.slug}>
@@ -136,7 +136,7 @@ export default async function VramClassPage({ params, searchParams }: { params: 
                 <span
                   className={
                     g.slug === highlighted?.slug
-                      ? "rounded bg-[var(--color-surface-2)] px-1 font-semibold text-[var(--color-text)]"
+                      ? "rounded-md bg-[var(--color-surface-2)] px-1 font-semibold text-[var(--color-text)]"
                       : undefined
                   }
                   data-highlighted={g.slug === highlighted?.slug || undefined}
@@ -149,11 +149,11 @@ export default async function VramClassPage({ params, searchParams }: { params: 
           </p>
         )}
         {c.kind === "UNIFIED" && (
-          <p className="text-[13.5px] text-[var(--color-text-dim)]">
+          <p className="text-small text-[var(--color-text-dim)]">
             Mac은 메모리를 운영체제와 나눠 써서 {c.memoryGb}GB 중 약 70%를 AI 몫으로 봤어요.
           </p>
         )}
-        <p className="text-[12px] text-[var(--color-text-mute)]">
+        <p className="text-caption text-[var(--color-text-mute)]">
           {LOCAL_CHECKED_AT} 기준 ·{" "}
           <Link href="/about#local" className="underline underline-offset-4">
             계산 추정치
@@ -163,7 +163,7 @@ export default async function VramClassPage({ params, searchParams }: { params: 
       </header>
 
       <section className="space-y-3">
-        <h2 className="text-[15px] font-bold text-[var(--color-text)]">어디에 쓸 건가요</h2>
+        <h2 className="text-body font-bold text-[var(--color-text)]">어디에 쓸 건가요</h2>
         <nav className="flex flex-wrap gap-2" aria-label="쓰임새" data-testid="use-tabs">
           {USE_CASES.map((u) => {
             const on = u.id === use.id;
@@ -172,7 +172,7 @@ export default async function VramClassPage({ params, searchParams }: { params: 
                 key={u.id}
                 href={href({ use: u.id })}
                 aria-current={on ? "page" : undefined}
-                className={`rounded-full border px-3.5 py-1.5 text-[13.5px] transition ${
+                className={`rounded-full border px-3.5 py-1.5 text-small transition ${
                   on
                     ? "border-[var(--color-text)] bg-[var(--color-text)] font-semibold text-[var(--color-bg)]"
                     : "border-[var(--color-line)] text-[var(--color-text-dim)] hover:border-[var(--color-text-mute)]"
@@ -183,7 +183,7 @@ export default async function VramClassPage({ params, searchParams }: { params: 
             );
           })}
         </nav>
-        <p className="text-[13px] text-[var(--color-text-mute)]">
+        <p className="text-small text-[var(--color-text-mute)]">
           {use.desc} · 한 번에 {formatContext(use.context)} 토큰까지 기억하는 기준이에요. 길수록 메모리를 더 써요.
         </p>
 
@@ -191,7 +191,7 @@ export default async function VramClassPage({ params, searchParams }: { params: 
           <form method="get" action={`/local/${c.slug}`} className="flex flex-wrap items-center gap-2" data-testid="ram-form">
             {use.id !== "chat" && <input type="hidden" name="use" value={use.id} />}
             {highlighted && <input type="hidden" name="gpu" value={highlighted.slug} />}
-            <label htmlFor="ram" className="text-[13px] text-[var(--color-text-dim)]">
+            <label htmlFor="ram" className="text-small text-[var(--color-text-dim)]">
               시스템 RAM(선택)
             </label>
             <input
@@ -203,16 +203,16 @@ export default async function VramClassPage({ params, searchParams }: { params: 
               max={1024}
               defaultValue={ram}
               placeholder="32"
-              className="w-20 rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] px-2 py-1 text-[13.5px] tabular-nums text-[var(--color-text)]"
+              className="w-20 rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] px-2 py-1 text-small tabular-nums text-[var(--color-text)]"
             />
-            <span className="text-[13px] text-[var(--color-text-dim)]">GB</span>
+            <span className="text-small text-[var(--color-text-dim)]">GB</span>
             <button
               type="submit"
-              className="rounded-lg border border-[var(--color-line)] px-3 py-1 text-[13px] text-[var(--color-text-dim)] transition hover:border-[var(--color-text-mute)]"
+              className="rounded-lg border border-[var(--color-line)] px-3 py-1 text-small text-[var(--color-text-dim)] transition hover:border-[var(--color-text-mute)]"
             >
               반영
             </button>
-            <span className="text-[12px] text-[var(--color-text-mute)]">
+            <span className="text-caption text-[var(--color-text-mute)]">
               넣으면 &quot;느리지만 돌아가요&quot;도 보여줘요
             </span>
           </form>
@@ -225,7 +225,7 @@ export default async function VramClassPage({ params, searchParams }: { params: 
         if (items.length === 0 && !g.empty) return null;
         const body =
           items.length === 0 ? (
-            <p className="text-[13.5px] text-[var(--color-text-mute)]">{g.empty}</p>
+            <p className="text-small text-[var(--color-text-mute)]">{g.empty}</p>
           ) : (
             <div className="grid gap-3 md:grid-cols-2">
               {items.map((r) => (
@@ -235,16 +235,16 @@ export default async function VramClassPage({ params, searchParams }: { params: 
           );
         return g.open ? (
           <section key={g.title} className="space-y-3" data-testid={`group-${g.verdict[0]}`}>
-            <h2 className="text-[17px] font-bold text-[var(--color-text)]">
-              {g.title} <span className="text-[13px] font-normal text-[var(--color-text-mute)]">{items.length}개</span>
+            <h2 className="text-lead font-bold text-[var(--color-text)]">
+              {g.title} <span className="text-small font-normal text-[var(--color-text-mute)]">{items.length}개</span>
             </h2>
             {body}
           </section>
         ) : (
           <details key={g.title} className="group space-y-3" data-testid={`group-${g.verdict[0]}`}>
-            <summary className="cursor-pointer list-none text-[17px] font-bold text-[var(--color-text)]">
+            <summary className="cursor-pointer list-none text-lead font-bold text-[var(--color-text)]">
               <span className="mr-1 inline-block transition group-open:rotate-90">›</span>
-              {g.title} <span className="text-[13px] font-normal text-[var(--color-text-mute)]">{items.length}개</span>
+              {g.title} <span className="text-small font-normal text-[var(--color-text-mute)]">{items.length}개</span>
             </summary>
             {body}
           </details>
@@ -252,16 +252,16 @@ export default async function VramClassPage({ params, searchParams }: { params: 
       })}
 
       {up && up.models.length > 0 && (
-        <section className="space-y-2 rounded-2xl bg-[var(--color-surface-2)] p-5" data-testid="next-class">
-          <h2 className="text-[15px] font-bold text-[var(--color-text)]">
+        <section className="space-y-2 rounded-xl bg-[var(--color-surface-2)] p-5" data-testid="next-class">
+          <h2 className="text-body font-bold text-[var(--color-text)]">
             한 단계 위 {up.next.label}이면 이것까지 돼요
           </h2>
-          <p className="text-[13.5px] text-[var(--color-text-dim)]">
+          <p className="text-small text-[var(--color-text-dim)]">
             {up.models.map((m) => m.name).join(", ")}
           </p>
           <Link
             href={`/local/${up.next.slug}${use.id !== "chat" ? `?use=${use.id}` : ""}`}
-            className="text-[13px] font-medium text-[var(--color-text)] underline underline-offset-4"
+            className="text-small font-semibold text-[var(--color-text)] underline underline-offset-4"
           >
             {up.next.label} 보기 →
           </Link>

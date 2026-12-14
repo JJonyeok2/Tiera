@@ -62,14 +62,14 @@ export default async function TiersPage({
         <div>
           <Link
             href="/"
-            className="text-[13px] text-[var(--color-text-mute)] hover:underline"
+            className="text-small text-[var(--color-text-mute)] hover:underline"
           >
             ← 도구로 돌아가기
           </Link>
-          <h1 className="mt-2 text-[26px] font-bold tracking-[-0.02em] text-[var(--color-text)]">
+          <h1 className="mt-2 text-h2 font-bold tracking-[-0.02em] text-[var(--color-text)]">
             AI 모델 티어표
           </h1>
-          <p className="mt-1 text-[14px] text-[var(--color-text-dim)]">
+          <p className="mt-1 text-small text-[var(--color-text-dim)]">
             {/* 지금 어떤 단면을 보고 있는지 문장으로 한 번 더 적는다. 탭만으로는
                 "코딩 · 커뮤니티"처럼 두 축이 겹친 상태가 잘 안 읽힌다. */}
             <strong className="font-semibold text-[var(--color-text)]">
@@ -92,15 +92,15 @@ export default async function TiersPage({
       </Suspense>
 
       {total === 0 ? (
-        <div className="rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] px-6 py-16 text-center">
-          <p className="text-[15px] text-[var(--color-text-dim)]">
+        <div className="rounded-xl border border-[var(--color-line)] bg-[var(--color-surface)] px-6 py-16 text-center">
+          <p className="text-body text-[var(--color-text-dim)]">
             {scoreType === "COMMUNITY"
               ? "아직 커뮤니티 평가가 쌓이지 않았어요."
               : "이 조건에 점수가 있는 모델이 없어요."}
           </p>
           <Link
             href="/tiers"
-            className="mt-4 inline-block rounded-lg border border-[var(--color-line)] px-4 py-2 text-[13px] text-[var(--color-text-dim)] hover:border-[var(--color-text-mute)]"
+            className="mt-4 inline-block rounded-lg border border-[var(--color-line)] px-4 py-2 text-small text-[var(--color-text-dim)] hover:border-[var(--color-text-mute)]"
           >
             종합 벤치마크 티어표 보기
           </Link>
@@ -109,7 +109,7 @@ export default async function TiersPage({
         <TierBoard rows={rows} />
       )}
 
-      <p className="mt-4 text-[13px] leading-relaxed text-[var(--color-text-mute)]">
+      <p className="mt-4 text-small leading-relaxed text-[var(--color-text-mute)]">
         티어는 0~100점으로 맞춘 점수에서 정해요. 벤치마크는 Artificial
         Analysis의 공개 측정치를 매일 받아 와서 계산하고, 커뮤니티는 써 본
         사람들의 평가예요. 계산 방식은{" "}

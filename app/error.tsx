@@ -33,30 +33,30 @@ export default function Error({
         <TierStar tier="bronze" size={48} />
       </div>
 
-      <h1 className="mt-5 text-lg font-bold">잠시 문제가 생겼어요</h1>
-      <p className="mt-2 text-sm text-[var(--color-text-dim)]">
+      <h1 className="mt-5 text-lead font-bold">잠시 문제가 생겼어요</h1>
+      <p className="mt-2 text-small text-[var(--color-text-dim)]">
         데이터를 불러오지 못했어요. 잠깐 뒤에 다시 해보면 대부분 괜찮아져요.
       </p>
 
       <div className="mt-6 flex items-center justify-center gap-2">
         <button
           onClick={reset}
-          className="rounded-lg bg-[var(--color-tier-prism)] px-4 py-2 text-xs font-semibold text-white"
+          className="rounded-lg bg-[var(--color-tier-prism)] px-4 py-2 text-caption font-semibold text-white"
         >
           다시 시도
         </button>
         <Link
           href="/"
-          className="rounded-lg border border-[var(--color-line)] px-4 py-2 text-xs text-[var(--color-text-dim)] hover:border-[var(--color-text-mute)]"
+          className="rounded-lg border border-[var(--color-line)] px-4 py-2 text-caption text-[var(--color-text-dim)] hover:border-[var(--color-text-mute)]"
         >
           랭킹으로
         </Link>
       </div>
 
       {error.digest && (
-        <p className="mt-8 text-[11px] text-[var(--color-text-mute)]">
+        <p className="mt-8 text-caption text-[var(--color-text-mute)]">
           문제가 계속되면 이 코드를 알려주세요 —{" "}
-          <code className="rounded bg-[var(--color-surface-2)] px-1.5 py-0.5">{error.digest}</code>
+          <code className="rounded-md bg-[var(--color-surface-2)] px-1.5 py-0.5">{error.digest}</code>
         </p>
       )}
     </div>

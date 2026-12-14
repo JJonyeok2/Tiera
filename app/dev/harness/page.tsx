@@ -31,8 +31,8 @@ const SUPPORT_MARK: Record<Support, { text: string; shape: React.ReactNode }> = 
     text: "일부",
     shape: <span className="inline-block h-2.5 w-2.5 rounded-full border-2 border-[var(--color-tier-gold)]" />,
   },
-  no: { text: "없음", shape: <span className="inline-block h-0.5 w-2.5 rounded bg-[var(--color-text-mute)]" /> },
-  unknown: { text: "확인 못 함", shape: <span className="text-[12px] font-semibold leading-none text-[var(--color-text-mute)]">?</span> },
+  no: { text: "없음", shape: <span className="inline-block h-0.5 w-2.5 rounded-md bg-[var(--color-text-mute)]" /> },
+  unknown: { text: "확인 못 함", shape: <span className="text-caption font-semibold leading-none text-[var(--color-text-mute)]">?</span> },
 };
 
 function Mark({ s }: { s: Support }) {
@@ -54,8 +54,8 @@ export default function HarnessPage() {
       />
 
       <section className="space-y-3">
-        <h2 className="text-[17px] font-bold text-[var(--color-text)]">기능 한눈에 보기</h2>
-        <p className="flex flex-wrap gap-x-4 gap-y-1 text-[12.5px] text-[var(--color-text-mute)]" aria-label="표 기호 설명">
+        <h2 className="text-lead font-bold text-[var(--color-text)]">기능 한눈에 보기</h2>
+        <p className="flex flex-wrap gap-x-4 gap-y-1 text-caption text-[var(--color-text-mute)]" aria-label="표 기호 설명">
           {(Object.keys(SUPPORT_MARK) as Support[]).map((k) => (
             <span key={k} className="inline-flex items-center gap-1.5">
               <span aria-hidden="true" className="inline-flex">{SUPPORT_MARK[k].shape}</span>
@@ -66,14 +66,14 @@ export default function HarnessPage() {
         {/* relative가 없으면 칸 안의 sr-only(절대 위치) 글자가 스크롤 상자를 빠져나가
             문서 전체를 가로로 늘린다(모바일에서 페이지가 옆으로 밀렸다). */}
         <div className="relative -mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
-          <table className="w-full min-w-[720px] border-collapse text-[13px]" data-testid="harness-table">
+          <table className="w-full min-w-[720px] border-collapse text-small" data-testid="harness-table">
             <caption className="sr-only">하네스별 기능 지원 표</caption>
             <thead>
-              <tr className="border-b border-[var(--color-line)] text-left text-[12px] text-[var(--color-text-mute)]">
-                <th scope="col" className="py-2 pr-3 font-medium">하네스</th>
-                <th scope="col" className="px-2 py-2 font-medium">무료</th>
+              <tr className="border-b border-[var(--color-line)] text-left text-caption text-[var(--color-text-mute)]">
+                <th scope="col" className="py-2 pr-3 font-semibold">하네스</th>
+                <th scope="col" className="px-2 py-2 font-semibold">무료</th>
                 {HARNESS_FEATURES.map((f) => (
-                  <th key={f} scope="col" className="px-2 py-2 text-center font-medium">
+                  <th key={f} scope="col" className="px-2 py-2 text-center font-semibold">
                     {HARNESS_FEATURE_LABEL[f]}
                   </th>
                 ))}
@@ -99,32 +99,32 @@ export default function HarnessPage() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-[17px] font-bold text-[var(--color-text)]">하나씩 보기</h2>
+        <h2 className="text-lead font-bold text-[var(--color-text)]">하나씩 보기</h2>
         <ul className="space-y-4">
           {HARNESSES.map((h) => (
             <li
               key={h.slug}
               id={h.slug}
               data-testid="harness-card"
-              className="scroll-mt-20 space-y-3 rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] p-5"
+              className="scroll-mt-20 space-y-3 rounded-xl border border-[var(--color-line)] bg-[var(--color-surface)] p-5"
             >
               <div className="flex flex-wrap items-center gap-2">
-                <h3 className="text-[17px] font-bold text-[var(--color-text)]">{h.name}</h3>
-                <span className="text-[13px] text-[var(--color-text-mute)]">{h.maker}</span>
+                <h3 className="text-lead font-bold text-[var(--color-text)]">{h.name}</h3>
+                <span className="text-small text-[var(--color-text-mute)]">{h.maker}</span>
                 {h.free ? <Badge tone="good">무료로 시작</Badge> : <Badge>유료</Badge>}
                 {h.openSource && <Badge>오픈소스 · {h.openSource}</Badge>}
                 {h.kinds.map((k) => (
                   <Badge key={k}>{k}</Badge>
                 ))}
               </div>
-              <p className="text-[14px] leading-relaxed text-[var(--color-text)]">{h.bestAt}</p>
-              <dl className="grid gap-x-6 gap-y-1.5 text-[13px] sm:grid-cols-[7rem_1fr]">
+              <p className="text-small leading-relaxed text-[var(--color-text)]">{h.bestAt}</p>
+              <dl className="grid gap-x-6 gap-y-1.5 text-small sm:grid-cols-[7rem_1fr]">
                 <dt className="text-[var(--color-text-mute)]">가장 싸게</dt>
                 <dd className="text-[var(--color-text-dim)]">{h.cheapest}</dd>
                 <dt className="text-[var(--color-text-mute)]">모델</dt>
                 <dd className="text-[var(--color-text-dim)]">{h.models}</dd>
                 <dt className="text-[var(--color-text-mute)]">규칙 파일</dt>
-                <dd className="font-mono text-[12.5px] text-[var(--color-text-dim)]">{h.contextFile}</dd>
+                <dd className="font-mono text-caption text-[var(--color-text-dim)]">{h.contextFile}</dd>
               </dl>
               <CodeBlock label="설치" code={h.install} />
               <Caution>{h.caution}</Caution>

@@ -37,15 +37,15 @@ function ClassCard({ c }: { c: VramClass }) {
       <Link
         href={`/local/${c.slug}`}
         data-testid="vram-class-card"
-        className="group flex h-full flex-col gap-1.5 rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] p-4 transition hover:border-[var(--color-text-mute)]"
+        className="group flex h-full flex-col gap-1.5 rounded-xl border border-[var(--color-line)] bg-[var(--color-surface)] p-4 transition hover:border-[var(--color-text-mute)]"
       >
-        <h3 className="text-[17px] font-bold text-[var(--color-text)]">{c.label}</h3>
+        <h3 className="text-lead font-bold text-[var(--color-text)]">{c.label}</h3>
         {cards.length > 0 && (
-          <p className="line-clamp-2 text-[12.5px] text-[var(--color-text-mute)]">
+          <p className="line-clamp-2 text-caption text-[var(--color-text-mute)]">
             {cards.map((g) => g.name).join(", ")}
           </p>
         )}
-        <p className="mt-auto pt-1 text-[13px] text-[var(--color-text-dim)]">
+        <p className="mt-auto pt-1 text-small text-[var(--color-text-dim)]">
           {best ? (
             <>
               대화: <strong className="text-[var(--color-text)]">{best.paramsB}B급</strong>까지 쾌적
@@ -65,17 +65,17 @@ export default function LocalHome() {
 
   return (
     <div className="space-y-10">
-      <Link href="/" className="text-[13px] text-[var(--color-text-mute)] hover:underline">
+      <Link href="/" className="text-small text-[var(--color-text-mute)] hover:underline">
         ← 도구로 돌아가기
       </Link>
       <header className="space-y-2">
-        <h1 className="text-[26px] font-bold tracking-[-0.02em] text-[var(--color-text)]">{TITLE}</h1>
-        <p className="max-w-2xl text-[14.5px] leading-relaxed text-[var(--color-text-dim)]">
+        <h1 className="text-h2 font-bold tracking-[-0.02em] text-[var(--color-text)]">{TITLE}</h1>
+        <p className="max-w-2xl text-small leading-relaxed text-[var(--color-text-dim)]">
           AI를 인터넷 서비스가 아니라 <strong className="text-[var(--color-text)]">내 컴퓨터에서</strong> 돌리면
           돈이 안 들고, 내 글이 밖으로 나가지 않아요. 대신 그래픽카드 메모리(VRAM)만큼만 큰 모델을 쓸 수 있어요.
           내 카드로 뭐가 되는지 골라 보세요.
         </p>
-        <p className="text-[12px] text-[var(--color-text-mute)]">
+        <p className="text-caption text-[var(--color-text-mute)]">
           {LOCAL_CHECKED_AT} 기준 · 모든 수치는{" "}
           <Link href="/about#local" className="underline underline-offset-4">
             계산 추정치
@@ -89,7 +89,7 @@ export default function LocalHome() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-[17px] font-bold text-[var(--color-text)]">그래픽카드</h2>
+        <h2 className="text-lead font-bold text-[var(--color-text)]">그래픽카드</h2>
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" data-testid="vram-classes">
           {dedicated.map((c) => (
             <ClassCard key={c.slug} c={c} />
@@ -98,8 +98,8 @@ export default function LocalHome() {
       </section>
 
       <section id="mac" className="scroll-mt-20 space-y-3">
-        <h2 className="text-[17px] font-bold text-[var(--color-text)]">Mac (Apple 실리콘)</h2>
-        <p className="text-[13.5px] text-[var(--color-text-dim)]">
+        <h2 className="text-lead font-bold text-[var(--color-text)]">Mac (Apple 실리콘)</h2>
+        <p className="text-small text-[var(--color-text-dim)]">
           M1~M5 칩 Mac은 그래픽카드가 따로 없고 메모리를 나눠 써요. 메모리 용량으로 고르세요.
         </p>
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -110,9 +110,9 @@ export default function LocalHome() {
       </section>
 
       <section className="grid gap-3 sm:grid-cols-2">
-        <div className="space-y-2 rounded-2xl bg-[var(--color-surface-2)] p-5">
-          <h2 className="text-[15px] font-bold text-[var(--color-text)]">내 그래픽카드 확인하는 법</h2>
-          <ul className="space-y-1 text-[13.5px] leading-relaxed text-[var(--color-text-dim)]">
+        <div className="space-y-2 rounded-xl bg-[var(--color-surface-2)] p-5">
+          <h2 className="text-body font-bold text-[var(--color-text)]">내 그래픽카드 확인하는 법</h2>
+          <ul className="space-y-1 text-small leading-relaxed text-[var(--color-text-dim)]">
             <li>
               <strong className="text-[var(--color-text)]">Windows</strong>: Ctrl+Shift+Esc로 작업 관리자 → 성능 → GPU.
               이름과 &quot;전용 GPU 메모리&quot;가 보여요.
@@ -123,9 +123,9 @@ export default function LocalHome() {
             </li>
           </ul>
         </div>
-        <div className="space-y-2 rounded-2xl bg-[var(--color-surface-2)] p-5">
-          <h2 className="text-[15px] font-bold text-[var(--color-text)]">처음이라면</h2>
-          <ol className="list-decimal space-y-1 pl-5 text-[13.5px] leading-relaxed text-[var(--color-text-dim)]">
+        <div className="space-y-2 rounded-xl bg-[var(--color-surface-2)] p-5">
+          <h2 className="text-body font-bold text-[var(--color-text)]">처음이라면</h2>
+          <ol className="list-decimal space-y-1 pl-5 text-small leading-relaxed text-[var(--color-text-dim)]">
             <li>
               <ExtLink href="https://ollama.com/download">Ollama</ExtLink>를 설치해요. 모델을 받아서 돌려 주는 무료 프로그램이에요.
               버튼으로 쓰고 싶으면 <ExtLink href="https://lmstudio.ai">LM Studio</ExtLink>도 좋아요.

@@ -105,7 +105,7 @@ export default async function ToolPage({
       <JsonLd data={toolJsonLd(tool)} />
       <Link
         href="/"
-        className="text-[13px] text-[var(--color-text-mute)] hover:underline"
+        className="text-small text-[var(--color-text-mute)] hover:underline"
       >
         ← 도구 목록
       </Link>
@@ -116,7 +116,7 @@ export default async function ToolPage({
         <ToolLogo name={tool.name} logoUrl={tool.logoUrl} size="lg" />
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
-            <h1 className="text-[28px] font-bold leading-tight tracking-[-0.02em] text-[var(--color-text)] sm:text-[30px]">
+            <h1 className="text-h2 font-bold leading-tight tracking-[-0.02em] text-[var(--color-text)]">
               {tool.name}
             </h1>
             {tool.origin === "KR" && <Badge>한국</Badge>}
@@ -130,13 +130,13 @@ export default async function ToolPage({
                   }
                   size={20}
                 />
-                <span className="text-sm font-semibold tabular-nums">
+                <span className="text-small font-semibold tabular-nums">
                   {tool.score!.toFixed(1)}
                 </span>
               </span>
             )}
           </div>
-          <p className="mt-1 text-[14px] text-[var(--color-text-mute)]">
+          <p className="mt-1 text-small text-[var(--color-text-mute)]">
             {tool.maker}
           </p>
         </div>
@@ -145,7 +145,7 @@ export default async function ToolPage({
       {/* "뭘 해주나요"는 섹션으로 두지 않고 제목 바로 아래 크게 쓴다. 이 도구가 내 일에
           맞는지가 가장 먼저 궁금한데, 예전엔 요약 판·버튼 아래까지 내려가야 나왔다. */}
       <h2 className="sr-only">뭘 해주나요</h2>
-      <p className="mt-5 text-[17px] leading-[1.65] text-[var(--color-text)]">
+      <p className="mt-5 text-lead leading-[1.65] text-[var(--color-text)]">
         {tool.summary}
       </p>
 
@@ -156,7 +156,7 @@ export default async function ToolPage({
           <li key={p}>
             <Link
               href={`/?for=${p}`}
-              className="inline-block rounded-full border border-[var(--color-line)] px-2.5 py-1 text-[13px] text-[var(--color-text-dim)] transition hover:border-[var(--color-text-mute)] hover:text-[var(--color-text)]"
+              className="inline-block rounded-full border border-[var(--color-line)] px-2.5 py-1 text-small text-[var(--color-text-dim)] transition hover:border-[var(--color-text-mute)] hover:text-[var(--color-text)]"
             >
               {PURPOSE_LABEL[p]}
             </Link>
@@ -165,7 +165,7 @@ export default async function ToolPage({
       </ul>
 
       {/* 고를 때 가장 먼저 보는 세 가지를 한 판에. 자세한 설명은 아래 섹션에 있다. */}
-      <dl className="mt-6 grid grid-cols-1 divide-y divide-[var(--color-line-soft)] rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+      <dl className="mt-6 grid grid-cols-1 divide-y divide-[var(--color-line-soft)] rounded-xl border border-[var(--color-line)] bg-[var(--color-surface)] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
         <Fact label="가격">
           <span
             className={
@@ -185,7 +185,7 @@ export default async function ToolPage({
       {tool.caution && (
         <p
           data-testid="tool-caution"
-          className={`mt-4 rounded-xl border px-4 py-3 text-[14px] leading-relaxed ${
+          className={`mt-4 rounded-xl border px-4 py-3 text-small leading-relaxed ${
             payAttention
               ? "border-[var(--color-tier-bronze)]/40 bg-[var(--color-tier-bronze)]/8 text-[var(--color-text)]"
               : "border-[var(--color-line-soft)] bg-[var(--color-surface)] text-[var(--color-text-dim)]"
@@ -200,7 +200,7 @@ export default async function ToolPage({
         href={tool.siteUrl}
         target="_blank"
         rel="noopener noreferrer nofollow"
-        className="mt-5 inline-flex items-center gap-1.5 rounded-xl bg-[var(--color-text)] px-5 py-3 text-[15px] font-semibold text-[var(--color-bg)] transition hover:opacity-90"
+        className="mt-5 inline-flex items-center gap-1.5 rounded-xl bg-[var(--color-text)] px-5 py-3 text-body font-semibold text-[var(--color-bg)] transition hover:opacity-90"
       >
         {tool.name} 써보러 가기
         <span aria-hidden="true">↗</span>
@@ -220,20 +220,20 @@ export default async function ToolPage({
                   key={a}
                   className="rounded-lg border border-[var(--color-line)] px-3 py-2.5"
                 >
-                  <dt className="text-[12px] text-[var(--color-text-mute)]">
+                  <dt className="text-caption text-[var(--color-text-mute)]">
                     {TOOL_AXIS_LABEL[a]}
                   </dt>
-                  <dd className="mt-0.5 text-base font-semibold tabular-nums text-[var(--color-text)]">
+                  <dd className="mt-0.5 text-body font-semibold tabular-nums text-[var(--color-text)]">
                     {s.score.toFixed(1)}
                   </dd>
-                  <dd className="text-[12px] text-[var(--color-text-mute)]">
+                  <dd className="text-caption text-[var(--color-text-mute)]">
                     {TOOL_AXIS_QUESTION[a]}
                   </dd>
                 </div>
               );
             })}
           </dl>
-          <p className="mt-2 text-[13px] text-[var(--color-text-mute)]">
+          <p className="mt-2 text-small text-[var(--color-text-mute)]">
             {tool.reviewCount < TOOL_MIN_REVIEWS_FOR_TIER
               ? `후기 ${TOOL_MIN_REVIEWS_FOR_TIER}개부터 티어를 매겨요. 지금 숫자는 ${tool.reviewCount}명이 매긴 값 그대로예요.`
               : "후기가 적을수록 점수를 전체 평균 쪽으로 당겨요. 몇 명 의견이 순위를 뒤집지 않게 하려는 보정이에요."}
@@ -279,7 +279,7 @@ export default async function ToolPage({
           href={tool.siteUrl}
           target="_blank"
           rel="noopener noreferrer nofollow"
-          className="mt-2.5 inline-block rounded-lg border border-[var(--color-line)] px-4 py-2 text-[13px] text-[var(--color-text-dim)] transition hover:border-[var(--color-text-mute)]"
+          className="mt-2.5 inline-block rounded-lg border border-[var(--color-line)] px-4 py-2 text-small text-[var(--color-text-dim)] transition hover:border-[var(--color-text-mute)]"
         >
           공식 사이트 열기 ↗
         </a>
@@ -291,7 +291,7 @@ export default async function ToolPage({
         return usage ? (
           <Section title="얼마나 많이 쓰나요">
             <p data-testid="tool-usage">{usage}</p>
-            <Link href="/usage" className="mt-1.5 inline-block text-[13px] text-[var(--color-text-mute)] underline underline-offset-4">
+            <Link href="/usage" className="mt-1.5 inline-block text-small text-[var(--color-text-mute)] underline underline-offset-4">
               다른 AI와 잣대별로 비교하기 →
             </Link>
           </Section>
@@ -311,10 +311,10 @@ export default async function ToolPage({
                 >
                   <ToolLogo name={r.name} logoUrl={r.logoUrl} size="sm" className="mt-0.5" />
                   <span className="min-w-0">
-                    <span className="block text-[14px] font-semibold text-[var(--color-text)]">
+                    <span className="block text-small font-semibold text-[var(--color-text)]">
                       {r.name}
                     </span>
-                    <span className="block text-[13px] leading-relaxed text-[var(--color-text-mute)]">
+                    <span className="block text-small leading-relaxed text-[var(--color-text-mute)]">
                       {r.summary}
                     </span>
                   </span>
@@ -336,7 +336,7 @@ export default async function ToolPage({
               <li key={m.slug}>
                 <Link
                   href={`/models/${m.slug}`}
-                  className="flex items-center gap-2 text-[14px] text-[var(--color-text-dim)] hover:underline"
+                  className="flex items-center gap-2 text-small text-[var(--color-text-dim)] hover:underline"
                 >
                   {m.tier && (
                     <TierStar
@@ -385,10 +385,10 @@ function Section({
 }) {
   return (
     <section className="mt-7 border-t border-[var(--color-line-soft)] pt-5 md:grid md:grid-cols-[9.5rem_minmax(0,1fr)] md:gap-6">
-      <h2 className="text-[14px] font-semibold text-[var(--color-text)]">
+      <h2 className="text-small font-semibold text-[var(--color-text)]">
         {title}
       </h2>
-      <div className="mt-1.5 text-[15px] leading-[1.75] text-[var(--color-text-dim)] md:mt-0">
+      <div className="mt-1.5 text-body leading-[1.75] text-[var(--color-text-dim)] md:mt-0">
         {children}
       </div>
     </section>
@@ -405,8 +405,8 @@ function Fact({
 }) {
   return (
     <div className="flex items-baseline justify-between gap-3 px-4 py-3 sm:block sm:py-3.5">
-      <dt className="text-[13px] text-[var(--color-text-mute)]">{label}</dt>
-      <dd className="text-right text-[15px] font-semibold text-[var(--color-text)] sm:mt-1 sm:text-left">
+      <dt className="text-small text-[var(--color-text-mute)]">{label}</dt>
+      <dd className="text-right text-body font-semibold text-[var(--color-text)] sm:mt-1 sm:text-left">
         {children}
       </dd>
     </div>
@@ -438,17 +438,17 @@ function LearnList({ links }: { links: LearnLink[] }) {
             {l.title}
             <span
               aria-hidden="true"
-              className="ml-1 text-[13px] text-[var(--color-text-mute)]"
+              className="ml-1 text-small text-[var(--color-text-mute)]"
             >
               ↗
             </span>
           </a>
-          <div className="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[13px] text-[var(--color-text-mute)]">
+          <div className="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-small text-[var(--color-text-mute)]">
             <Badge>{LEARN_KIND_LABEL[l.kind]}</Badge>
             <Badge>{l.lang === "ko" ? "한국어" : "영어"}</Badge>
             <span>{l.by}</span>
           </div>
-          <p className="mt-1 text-[14px] leading-relaxed">{l.note}</p>
+          <p className="mt-1 text-small leading-relaxed">{l.note}</p>
         </li>
       ))}
     </ul>
@@ -457,7 +457,7 @@ function LearnList({ links }: { links: LearnLink[] }) {
 
 function Badge({ children }: { children: React.ReactNode }) {
   return (
-    <span className="rounded-md bg-[var(--color-surface-2)] px-1.5 py-0.5 text-[12px] font-medium text-[var(--color-text-dim)]">
+    <span className="rounded-md bg-[var(--color-surface-2)] px-1.5 py-0.5 text-caption font-semibold text-[var(--color-text-dim)]">
       {children}
     </span>
   );

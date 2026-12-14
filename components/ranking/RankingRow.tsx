@@ -23,7 +23,7 @@ export default function RankingRow({
   return (
     <li className="border-b border-[var(--color-line-soft)]">
       <div className="flex items-center gap-3 py-3.5 sm:gap-4">
-        <span className="w-6 shrink-0 text-right text-sm tabular-nums text-[var(--color-text-mute)]">
+        <span className="w-6 shrink-0 text-right text-small tabular-nums text-[var(--color-text-mute)]">
           {row.rank}
         </span>
 
@@ -37,18 +37,18 @@ export default function RankingRow({
           <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
             <Link
               href={`/models/${row.slug}`}
-              className="truncate text-[15px] font-semibold hover:underline"
+              className="truncate text-body font-semibold hover:underline"
             >
               {row.name}
             </Link>
-            <span className="truncate text-xs text-[var(--color-text-mute)]">
+            <span className="truncate text-caption text-[var(--color-text-mute)]">
               {row.developerName} · {COUNTRY_LABEL[row.country]}
             </span>
           </div>
           <div className="mt-1 flex flex-wrap items-center gap-1.5">
             {/* 공인/평가 중은 리뷰 수에서 나오는 신뢰도 표시라 커뮤니티 탭에서만 의미가 있다 */}
             {isCommunity && <StatusBadge status={row.status} />}
-            <span className="text-[11px] text-[var(--color-text-mute)] tabular-nums">
+            <span className="text-caption text-[var(--color-text-mute)] tabular-nums">
               {isCommunity
                 ? `리뷰 ${row.reviewCount.toLocaleString("ko-KR")}개`
                 : `벤치마크 ${row.reviewCount.toLocaleString("ko-KR")}종`}

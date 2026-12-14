@@ -68,14 +68,14 @@ export default function RankingList({
     const q = params.get("q");
     return (
       <div className="py-20 text-center">
-        <p className="text-sm text-[var(--color-text-dim)]">
+        <p className="text-small text-[var(--color-text-dim)]">
           {q ? `'${q}'와 일치하는 모델이 없어요` : "이 조건에 해당하는 모델이 없어요"}
         </p>
         {/* 홈이 아니라 /models로 보낸다. 여기서 '/'로 보내면 필터를 지우려던
             사람이 도구 목록에 떨어져서, 초기화가 아니라 이탈이 된다. */}
         <Link
           href="/models"
-          className="mt-3 inline-block text-xs text-[var(--color-tier-prism)] hover:underline"
+          className="mt-3 inline-block text-caption text-[var(--color-tier-prism)] hover:underline"
         >
           필터 초기화
         </Link>
@@ -105,10 +105,10 @@ export default function RankingList({
       ))}
       <div ref={sentinel} className="h-8" />
       {loading && (
-        <p className="py-4 text-center text-xs text-[var(--color-text-mute)]">불러오는 중…</p>
+        <p className="py-4 text-center text-caption text-[var(--color-text-mute)]">불러오는 중…</p>
       )}
       {error && (
-        <p className="py-4 text-center text-xs text-[var(--color-down)]">
+        <p className="py-4 text-center text-caption text-[var(--color-down)]">
           {error}{" "}
           <button onClick={() => void loadMore()} className="underline">
             다시 시도

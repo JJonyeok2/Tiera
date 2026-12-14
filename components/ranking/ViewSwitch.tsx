@@ -45,7 +45,7 @@ export default function ViewSwitch({
             key={v.value}
             href={`${v.path}${suffix}`}
             aria-current={active ? "page" : undefined}
-            className={`rounded-lg px-3.5 py-1.5 text-[13px] font-medium transition ${
+            className={`rounded-lg px-3.5 py-1.5 text-small font-semibold transition ${
               active
                 ? "bg-[var(--color-text)] text-[var(--color-bg)]"
                 : "text-[var(--color-text-mute)] hover:text-[var(--color-text)]"

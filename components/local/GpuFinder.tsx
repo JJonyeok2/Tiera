@@ -66,7 +66,7 @@ export default function GpuFinder() {
 
   return (
     <div className="space-y-2">
-      <label htmlFor={id} className="text-[13px] font-medium text-[var(--color-text-dim)]">
+      <label htmlFor={id} className="text-small font-semibold text-[var(--color-text-dim)]">
         내 그래픽카드 이름이나 VRAM 용량
       </label>
       <input
@@ -76,12 +76,12 @@ export default function GpuFinder() {
         onChange={(e) => setQ(e.target.value)}
         placeholder="예: 3060 Ti, RX 7600, 12GB, 맥북"
         autoComplete="off"
-        className="w-full rounded-xl border border-[var(--color-line)] bg-[var(--color-surface)] px-4 py-3 text-[15px] text-[var(--color-text)] outline-none transition placeholder:text-[var(--color-text-mute)] focus:border-[var(--color-text-mute)]"
+        className="w-full rounded-xl border border-[var(--color-line)] bg-[var(--color-surface)] px-4 py-3 text-body text-[var(--color-text)] outline-none transition placeholder:text-[var(--color-text-mute)] focus:border-[var(--color-text-mute)]"
       />
       {q.trim() !== "" && (
         <ul className="space-y-1" data-testid="gpu-finder-results" aria-live="polite">
           {hits.length === 0 ? (
-            <li className="px-1 text-[13px] text-[var(--color-text-mute)]">
+            <li className="px-1 text-small text-[var(--color-text-mute)]">
               목록에 없는 카드예요. VRAM 용량을 숫자로 넣어 보세요(예: 8).
             </li>
           ) : (
@@ -91,8 +91,8 @@ export default function GpuFinder() {
                   href={h.href}
                   className="flex items-baseline justify-between gap-3 rounded-lg px-3 py-2 transition hover:bg-[var(--color-surface-2)]"
                 >
-                  <span className="text-[14px] font-medium text-[var(--color-text)]">{h.label}</span>
-                  <span className="text-[12.5px] text-[var(--color-text-mute)]">{h.sub}</span>
+                  <span className="text-small font-semibold text-[var(--color-text)]">{h.label}</span>
+                  <span className="text-caption text-[var(--color-text-mute)]">{h.sub}</span>
                 </Link>
               </li>
             ))

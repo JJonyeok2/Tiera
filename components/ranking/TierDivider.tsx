@@ -21,13 +21,13 @@ export default function TierDivider({ tier, count }: { tier: TierName; count: nu
       <TierStar tier={k} size={30} glow labelled />
 
       <span
-        className="text-[11px] font-semibold tracking-[0.22em]"
+        className="text-caption font-semibold tracking-[0.22em]"
         style={{ color: tierVar(k) }}
       >
         {TIER_LABEL[k]}
       </span>
 
-      <span className="shrink-0 text-[11px] tabular-nums text-[var(--color-text-mute)]">
+      <span className="shrink-0 text-caption tabular-nums text-[var(--color-text-mute)]">
         {TIER_RANGE_LABEL[k]}
       </span>
 
@@ -41,7 +41,7 @@ export default function TierDivider({ tier, count }: { tier: TierName; count: nu
         }}
       />
 
-      <span className="shrink-0 text-[11px] tabular-nums text-[var(--color-text-mute)]">
+      <span className="shrink-0 text-caption tabular-nums text-[var(--color-text-mute)]">
         {count}개
       </span>
     </div>

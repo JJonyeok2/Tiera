@@ -17,24 +17,24 @@ function Panel({
 }) {
   return (
     <div className="flex-1 rounded-xl border border-[var(--color-line)] bg-[var(--color-surface)] p-5 text-center">
-      <p className="text-[11px] tracking-wider text-[var(--color-text-mute)]">{title}</p>
+      <p className="text-caption tracking-wider text-[var(--color-text-mute)]">{title}</p>
       {cell ? (
         <>
           <div className="mt-3 flex justify-center">
             <TierStar tier={toKey(cell.tier)} size={64} glow />
           </div>
-          <p className="mt-3 text-4xl font-bold tabular-nums">{cell.score.toFixed(1)}</p>
-          <p className="mt-1 text-[11px] tracking-[0.18em] text-[var(--color-text-dim)]">
+          <p className="mt-3 text-h1 font-bold tabular-nums">{cell.score.toFixed(1)}</p>
+          <p className="mt-1 text-caption tracking-[0.18em] text-[var(--color-text-dim)]">
             {TIER_LABEL[toKey(cell.tier)]}
             {rank !== null && <span className="ml-2 tracking-normal">전체 {rank}위</span>}
           </p>
-          <p className="mt-2 text-[11px] text-[var(--color-text-mute)]">
+          <p className="mt-2 text-caption text-[var(--color-text-mute)]">
             {sub}
             {provisional && " · 평가 중"}
           </p>
         </>
       ) : (
-        <p className="py-14 text-xs text-[var(--color-text-mute)]">데이터 없음</p>
+        <p className="py-14 text-caption text-[var(--color-text-mute)]">데이터 없음</p>
       )}
     </div>
   );
@@ -64,14 +64,14 @@ export default function DualScore({
       {gap && (
         <div className="mt-3 flex flex-wrap items-center justify-center gap-2 rounded-xl border border-[var(--color-line)] bg-[var(--color-surface)] px-4 py-3 text-center">
           {gap.verdict === "ALIGNED" ? (
-            <span className="rounded bg-[var(--color-surface-2)] px-2 py-[3px] text-[10px] text-[var(--color-text-dim)]">
+            <span className="rounded-md bg-[var(--color-surface-2)] px-2 py-[3px] text-caption text-[var(--color-text-dim)]">
               일치
             </span>
           ) : (
             <GapBadge gap={gap} />
           )}
-          <span className="text-xs text-[var(--color-text-dim)]">{GAP_LABEL[gap.verdict].desc}</span>
-          <span className="text-[11px] text-[var(--color-text-mute)]">
+          <span className="text-caption text-[var(--color-text-dim)]">{GAP_LABEL[gap.verdict].desc}</span>
+          <span className="text-caption text-[var(--color-text-mute)]">
             벤치마크 {gap.benchmarkRank}위 · 커뮤니티 {gap.communityRank}위
           </span>
         </div>

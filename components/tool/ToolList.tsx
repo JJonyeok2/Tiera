@@ -100,7 +100,7 @@ function ToolRow({ tool }: { tool: ToolListRow }) {
 
       {/* 2열: 하는 일. 좁은 화면에서는 로고 아래 칸을 비우지 않고 전체 폭을 쓴다. */}
       <div className="col-span-2 min-w-0 lg:col-span-1">
-        <p className="line-clamp-2 text-body text-[var(--color-text-dim)]">
+        <p className="line-clamp-3 text-body text-[var(--color-text-dim)] sm:line-clamp-2">
           {tool.summary}
         </p>
         {/* 무료로 오해하기 쉬운 것은 목록에서 미리 말한다. 상세에서만 보이면
