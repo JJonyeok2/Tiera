@@ -14,6 +14,12 @@ export default function NoticeDismiss({ id }: { id: string }) {
       // 사생활 보호 모드 등에서 저장이 막혀도 이번 화면에서는 닫는다.
     }
     document.documentElement.setAttribute("data-notice-hidden", "");
+    // 누른 버튼이 사라지면 포커스가 body로 떨어져 키보드 사용자가 위치를 잃는다.
+    const main = document.querySelector("main");
+    if (main) {
+      main.setAttribute("tabindex", "-1");
+      main.focus({ preventScroll: true });
+    }
   }
 
   return (

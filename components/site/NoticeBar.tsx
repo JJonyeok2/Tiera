@@ -10,12 +10,13 @@ export default function NoticeBar() {
   // 빌드 시점에 이미 끝난 공지는 HTML에 넣지도 않는다.
   if (!isNoticeActive(notice)) return null;
 
-  const external = /^https?:\/\//.test(notice.href);
+  const external = /^https:\/\//.test(notice.href);
+  const hideScript = noticeHideScript(notice);
 
   return (
     <>
       {/* 띠보다 먼저 실행돼야 닫은 사람에게 띠가 한 번도 안 보인다 */}
-      <script dangerouslySetInnerHTML={{ __html: noticeHideScript(notice) }} />
+      {hideScript && <script dangerouslySetInnerHTML={{ __html: hideScript }} />}
       <div
         id="site-notice"
         role="region"
@@ -31,6 +32,7 @@ export default function NoticeBar() {
               {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
             >
               {notice.linkLabel}
+              {external && <span className="sr-only"> (새 탭에서 열림)</span>}
             </a>
           </p>
           <NoticeDismiss id={notice.id} />
