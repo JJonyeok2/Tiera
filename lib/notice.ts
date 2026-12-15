@@ -26,19 +26,49 @@ export function dismissKey(id: string): string {
   return `tiera:notice-dismissed:${id}`;
 }
 
+/** id는 스크립트와 저장 키에 들어가므로 영문 소문자, 숫자, 하이픈만 받는다 */
+const NOTICE_ID = /^[a-z0-9-]{1,64}$/;
+
+/** 링크는 https 바깥 주소나 "/"로 시작하는 사이트 안 주소만 받는다.
+    "//evil.com" 같은 프로토콜 상대 주소와 javascript:, data:는 막는다. */
+export function isSafeNoticeHref(href: string): boolean {
+  if (href.startsWith("/")) return !href.startsWith("//") && !href.startsWith("/\\");
+  try {
+    return new URL(href).protocol === "https:";
+  } catch {
+    return false;
+  }
+}
+
 export function isNoticeActive(notice: SiteNotice | null, now: Date = new Date()): notice is SiteNotice {
   if (!notice) return false;
+  // 지금은 코드 상수지만 나중에 DB나 관리 화면으로 옮겨도 여기서 걸리게 한다 (QA 2026-12-15).
+  if (!NOTICE_ID.test(notice.id) || !isSafeNoticeHref(notice.href)) return false;
   const end = Date.parse(notice.endsAt);
   // 날짜를 잘못 적었으면 띄우지 않는다. 끝나지 않는 공지가 되는 것보다 낫다.
   if (Number.isNaN(end)) return false;
   return now.getTime() <= end;
 }
 
+/** 인라인 <script>에 넣을 JS 문자열 리터럴.
+    JSON.stringify는 <, >를 그대로 둬서 값에 "</script>"가 있으면 HTML 파서가 스크립트를 끝내 버린다.
+    QA에서 실제 브라우저로 alert가 뜨는 걸 확인했다 (2026-12-15). */
+export function jsLiteral(value: unknown): string {
+  return JSON.stringify(value)
+    .replace(/</g, "\\u003c")
+    .replace(/>/g, "\\u003e")
+    .replace(/&/g, "\\u0026")
+    .replace(/\u2028/g, "\\u2028")
+    .replace(/\u2029/g, "\\u2029");
+}
+
 /** 첫 페인트 전에 돌 스크립트. 닫았거나 기간이 지났으면 <html>에 표시를 붙여 CSS로 숨긴다.
     레이아웃은 빌드 때 그려지므로 기간 검사를 브라우저에서도 한 번 더 한다 (SPEC 28.4). */
 export function noticeHideScript(notice: SiteNotice): string {
-  const key = JSON.stringify(dismissKey(notice.id));
   const end = Date.parse(notice.endsAt);
+  // NaN이 박히면 "기간 지남" 검사가 늘 false가 된다. 그럴 바엔 스크립트를 내지 않는다.
+  if (!Number.isFinite(end)) return "";
+  const key = jsLiteral(dismissKey(notice.id));
   return `(function(){try{var h=Date.now()>${end};if(!h)h=localStorage.getItem(${key})==="1";if(h)document.documentElement.setAttribute("data-notice-hidden","")}catch(e){}})();`;
 }
 /* Footer: lib/notice.ts */
