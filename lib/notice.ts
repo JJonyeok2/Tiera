@@ -18,7 +18,7 @@ export const CURRENT_NOTICE: SiteNotice | null = {
   linkLabel: "공식 안내",
   // .go.kr 공식 누리집만 건다. 블로그 정리 글은 번호나 조건이 틀려도 우리가 고칠 수 없다.
   href: "https://ai4all.go.kr",
-  endsAt: "2027-01-31T23:59:59+09:00",
+  endsAt: "2027-01-15T23:59:59+09:00",
 };
 
 /** localStorage 키. 공지마다 따로 둬서 다음 공지는 다시 뜨게 한다 */
