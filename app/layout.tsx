@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import TierStarDefs from "@/components/tier/TierStarDefs";
 import Header from "@/components/site/Header";
+import NoticeBar from "@/components/site/NoticeBar";
 import UserMenu from "@/components/site/UserMenu";
 import { ThemeProvider, themeInitScript } from "@/components/site/ThemeProvider";
 import ThemeToggle from "@/components/site/ThemeToggle";
@@ -79,6 +80,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Suspense fallback={<div className="h-[57px] border-b border-[var(--color-line)]" />}>
           <Header userMenu={<UserMenu />} themeToggle={<ThemeToggle />} />
         </Suspense>
+        <NoticeBar />
         <main className="mx-auto w-full max-w-5xl px-4 pb-24 sm:px-6">{children}</main>
         <footer className="mx-auto w-full max-w-5xl px-4 pb-10 text-caption text-[var(--color-text-mute)] sm:px-6">
           Tiera는 AI 도구를 쓸 일·가격·한국어로 골라보는 곳이에요. 점수 매기는 방식은{" "}

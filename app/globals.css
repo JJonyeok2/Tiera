@@ -301,3 +301,8 @@ body * {
   }
 }
 /* Footer: app/globals.css */
+
+/* 공지 띠 (SPEC 28.4). 닫았거나 기간이 지나면 첫 페인트 전에 붙는 표시로 숨긴다. */
+html[data-notice-hidden] #site-notice {
+  display: none;
+}
