@@ -85,6 +85,10 @@ export const roleEnum = pgEnum("role", ["USER", "ADMIN"]);
 /** 도구 용도. 화면의 탭이 이 값 그대로다. */
 export const toolPurposeEnum = pgEnum("tool_purpose", [
   "CHAT", // 범용 대화
+  // 예약·주문·메일 정리처럼 일을 통째로 맡기는 것. 2026-12 추가(SPEC 29).
+  // CHAT과 따로 둔 이유: 묻고 답을 받는 것과, 계정을 맡기고 일을 시키는 것은 고르는
+  // 기준이 다르다. 맡기는 쪽은 "어디까지 권한을 주나"가 제일 먼저다.
+  "AGENT", // 일 맡기기
   "RESEARCH", // 자료조사·논문
   "TRANSLATE", // 번역·글쓰기
   "SLIDES", // 발표자료·디자인

@@ -89,6 +89,10 @@ export const POPULARITY: PopularityEntry[] = [
   // 국내 앱 이용자는 퍼플렉시티가 더 많다. 규칙 2에 따라 국내 수치를 따른다.
   { slug: "perplexity", kr: { manUsers: 134, month: "2026-10" }, global: { web: 12, mobile: 25 } },
   { slug: "gemini-notebook", kr: { manUsers: 73, month: "2026-10" }, global: { web: 9, mobile: 35 } },
+  // 다른 도구와 조사 회사가 다르다. 와이즈앱 수치를 못 찾아 모바일인덱스 11월 수치
+  // (57만 7천 명)를 썼다. 모바일인덱스는 같은 앱을 와이즈앱보다 적게 잡는 편이라
+  // (챗GPT 11월 1,938만 vs 와이즈앱 10월 2,551만) 이 자리는 낮춰 잡은 것이다.
+  { slug: "pickle", kr: { manUsers: 58, month: "2026-11" } },
   { slug: "google-ai-studio", global: { web: 11 } },
   { slug: "lovable", global: { web: 14 } },
   { slug: "suno", global: { web: 19, mobile: 47 } },

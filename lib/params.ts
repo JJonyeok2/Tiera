@@ -51,6 +51,7 @@ export function parseOffset(v: unknown): number {
 /** 용도 탭의 순서. 화면에 이 순서 그대로 나간다. */
 const PURPOSES: ToolPurpose[] = [
   "CHAT",
+  "AGENT",
   "RESEARCH",
   "TRANSLATE",
   "SLIDES",

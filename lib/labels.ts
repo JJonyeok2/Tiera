@@ -34,6 +34,7 @@ export const SCORE_TYPE_LABEL: Record<ScoreType, string> = {
 /** 용도 탭의 이름. 화면에 그대로 나가는 문구다. */
 export const PURPOSE_LABEL: Record<ToolPurpose, string> = {
   CHAT: "대화",
+  AGENT: "일 맡기기",
   RESEARCH: "자료조사",
   TRANSLATE: "번역·글쓰기",
   SLIDES: "발표자료",
@@ -51,6 +52,7 @@ export const PURPOSE_LABEL: Record<ToolPurpose, string> = {
 /** 용도 탭 아래 한 줄. "이 탭에 뭐가 있는지"를 미리 알려준다. */
 export const PURPOSE_HINT: Record<ToolPurpose, string> = {
   CHAT: "뭐든 물어보는 AI",
+  AGENT: "예약·주문 대신 시키기",
   RESEARCH: "과제 자료 찾고 논문 읽기",
   TRANSLATE: "번역하고 글 다듬기",
   SLIDES: "발표자료와 디자인 만들기",

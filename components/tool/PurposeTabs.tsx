@@ -47,7 +47,7 @@ export default function PurposeTabs({
 
   return (
     // 화면이 넓지 않으면(lg 미만) 줄바꿈 대신 가로 스크롤이다. 태블릿에서 두 줄로 접히면
-    // 마지막 탭 하나만 아랫줄에 떨어져 어색했다. 알약 11개가 세 줄로 접히면서
+    // 마지막 탭 하나만 아랫줄에 떨어져 어색했다. 알약 열두 개가 세 줄로 접히면서
     // 첫 화면을 탭이 다 차지했다. 좌우 여백까지 끌어와(-mx-4) 오른쪽 끝 탭이
     // 반쯤 잘려 보이게 두면 "옆으로 더 있다"는 게 따로 표시 없이 읽힌다.
     <nav
@@ -92,7 +92,9 @@ function Tab({
       aria-current={active ? "page" : undefined}
       // 선택된 탭은 테두리를 바꾸는 대신 **채운다.** 테두리만 바꾸면 알약 12개
       // 사이에서 어느 게 켜졌는지 한눈에 안 들어왔다.
-      className={`shrink-0 whitespace-nowrap rounded-full px-2 py-1.5 text-small transition duration-150 ${
+      // 넓은 화면의 좌우 여백을 조금 줄인 건 용도가 열두 개가 되면서(SPEC 29)
+      // "코딩" 하나만 아랫줄로 떨어졌기 때문이다.
+      className={`shrink-0 whitespace-nowrap rounded-full px-2 py-1.5 text-small transition lg:px-1.5 duration-150 ${
         active
           ? "bg-[var(--color-text)] font-semibold text-[var(--color-bg)]"
           : empty
@@ -102,7 +104,7 @@ function Tab({
     >
       {label}
       <span
-        className={`ml-1.5 tabular-nums text-caption ${
+        className={`ml-1.5 tabular-nums text-caption lg:ml-1 ${
           active ? "opacity-60" : "text-[var(--color-text-mute)]"
         }`}
       >

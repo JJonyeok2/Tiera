@@ -8,6 +8,10 @@
  * 뭘 뜻하는지 눌러 봐야 알았다. 여기서는 칸마다 할 일을 문장으로 적고, 그 칸에
  * 들어 있는 도구 로고를 몇 개 보여준다 — "아, 캔바가 여기 있구나"로 길을 찾는다.
  *
+ * 칸은 용도 열두 개다. 2·3·4열 어디서든 줄이 꽉 찬다. 예전에는 용도가 열한 개라
+ * 마지막 칸에 "한국에서 만든 도구"를 뒀는데, "일 맡기기"가 생기면서(SPEC 29) 그 링크는
+ * 아래 목록 머리로 옮겼다. 용도를 또 늘리면 줄이 비니 그때 다시 정한다.
+ *
  * 링크다(버튼이 아니라). 클라이언트 JS 없이 동작하고, 새 탭으로 열 수도 있고,
  * 검색엔진도 /?for=… 페이지를 따라간다.
  * ------------------------------------------------------------------------- */
@@ -28,9 +32,6 @@ export default function TaskChooser({
   tools: ToolListRow[];
   totals: Record<ToolPurpose, number>;
 }) {
-  const kr = tools.filter((t) => t.origin === "KR");
-  const krPreview = kr.filter((t) => t.logoUrl).slice(0, PREVIEW);
-
   return (
     <nav
       aria-label="용도"
@@ -88,39 +89,6 @@ export default function TaskChooser({
             </Link>
           );
         })}
-        {/* 열두 번째 칸. 용도가 열한 갈래라 격자 끝이 한 칸 비어 있었는데, 그 자리에
-            "한국에서 만든 도구"를 둔다 — 2·3·4열 어디서든 줄이 꽉 찬다. 용도는 아니지만
-            "한국어가 제일 잘 되는 걸 원한다"는 것도 고르는 출발점이 되기 때문이다. */}
-        <Link
-          href="/?origin=KR"
-          className="group flex flex-col rounded-xl border border-dashed border-[var(--color-line)] bg-[var(--color-surface)] p-3 transition-colors hover:border-[var(--color-text-mute)] sm:min-h-[7.5rem] sm:p-4 tall:p-5"
-        >
-          <span className="text-body font-bold leading-snug tracking-tight sm:text-lead tall:text-h3 text-[var(--color-text)]">
-            한국에서 만든 도구
-            <span className="ml-1.5 text-small font-normal tabular-nums tall:text-body text-[var(--color-text-mute)]">
-              {kr.length}
-            </span>
-          </span>
-          <span className="mt-1 text-small leading-snug text-[var(--color-text-mute)] tall:mt-1.5">
-            한국어가 제일 자연스러운 것부터
-          </span>
-          {krPreview.length > 0 && (
-            <span
-              className="mt-auto hidden items-center gap-1 pt-3 sm:flex tall:gap-1.5"
-              aria-hidden="true"
-            >
-              {krPreview.map((t) => (
-                <ToolLogo
-                  key={t.slug}
-                  name={t.name}
-                  logoUrl={t.logoUrl}
-                  size="sm"
-                  className="tall:h-9 tall:w-9 tall:rounded-lg"
-                />
-              ))}
-            </span>
-          )}
-        </Link>
       </div>
     </nav>
   );
