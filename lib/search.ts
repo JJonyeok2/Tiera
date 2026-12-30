@@ -17,7 +17,9 @@ import type { ToolPurpose } from "@/db/schema";
  * 너무 넓은 말("AI", "만들기")은 넣지 않는다 — 전부 걸려서 검색이 무의미해진다.
  */
 export const PURPOSE_KEYWORDS: Record<ToolPurpose, string[]> = {
-  CHAT: ["대화", "챗봇", "챗지피티", "질문", "물어보기", "비서"],
+  CHAT: ["대화", "챗봇", "챗지피티", "질문", "물어보기"],
+  // "비서"는 원래 CHAT에 있었다. 지금 "AI 비서"를 찾는 사람은 일을 시킬 도구를 찾는다.
+  AGENT: ["에이전트", "비서", "맡기기", "예약", "예매", "주문", "장보기", "심부름", "전화"],
   RESEARCH: [
     "자료조사",
     "조사",

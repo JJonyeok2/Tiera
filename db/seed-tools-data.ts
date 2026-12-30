@@ -29,8 +29,13 @@
  *    "~한다"로 끝내면 교과서가 된다. 사람이 옆에서 말해주는 톤을 유지한다.
  *    (주석은 예외다. 주석을 읽는 건 개발자지 사용자가 아니다.)
  *
- * 조사일 2026-09-20, 코딩 도구 3종 추가 2026-09-25, 웹사이트·앱 빌더 8종 추가 2026-10-05.
+ * 조사일 2026-09-20, 코딩 도구 3종 추가 2026-09-25, 웹사이트·앱 빌더 8종 추가 2026-10-05,
+ * 일 맡기기 5종 추가 2026-12-30.
  * 모든 항목 웹 검색으로 확인.
+ *
+ * 규칙 3 예외: muse.ai와 bird.naver.com은 작업 환경에서 막혀 직접 열지 못했다(2026-12-30).
+ * muse.ai는 메타 한국 뉴스룸(12-10)과 앱스토어의 개발자 웹사이트 칸으로, bird.naver.com은
+ * 앱 초대 링크로 확인했다.
  * ------------------------------------------------------------------------- */
 
 import type {
@@ -89,13 +94,13 @@ export const SEED_TOOLS: SeedTool[] = [
     maker: "OpenAI",
     developerSlug: "openai",
     purpose: "CHAT",
-    alsoFor: ["IMAGE", "RESEARCH", "CODE"],
+    alsoFor: ["IMAGE", "RESEARCH", "CODE", "AGENT"],
     origin: "GLOBAL",
     summary:
       "가장 많은 사람이 쓰는 AI예요. 그래서 막혔을 때 검색하면 남들이 써둔 요령이 제일 많이 나와요.",
     howToStart: "chatgpt.com에 들어가서 구글 계정으로 로그인하면 바로 대화할 수 있어요.",
     pricingKind: "FREEMIUM",
-    priceNote: "무료로도 대화는 넉넉해요. 유료는 단계가 여러 개고 자주 바뀌어요.",
+    priceNote: "무료로도 대화는 넉넉해요. 유료는 단계가 여러 개고 자주 바뀌어요. 일을 맡기는 기능(닷츠)은 유료부터예요.",
     koreanLevel: "GOOD",
     koreanNote:
       "일상 대화나 글쓰기는 무리 없어요. 학사일정이나 행정 같은 한국 고유 정보는 약한 편이에요. 그림 안에 한글을 넣는 건 지금 여기가 제일 정확해요.",
@@ -104,7 +109,7 @@ export const SEED_TOOLS: SeedTool[] = [
     platforms: ["WEB", "IOS", "ANDROID", "DESKTOP"],
     caution:
       "한국 요금이 미국보다 비싸요. 가장 싼 유료 단계가 미국은 $8인데 한국은 15,000원이에요.",
-    aliases: ["챗지피티", "챗GPT", "지피티", "gpt", "오픈AI", "openai"],
+    aliases: ["챗지피티", "챗GPT", "지피티", "gpt", "오픈AI", "openai", "닷츠", "dots"],
   },
   {
     slug: "claude",
@@ -131,14 +136,14 @@ export const SEED_TOOLS: SeedTool[] = [
     maker: "Google",
     developerSlug: "google",
     purpose: "CHAT",
-    alsoFor: ["IMAGE", "RESEARCH", "CODE"],
+    alsoFor: ["IMAGE", "RESEARCH", "CODE", "AGENT"],
     origin: "GLOBAL",
     summary:
       "구글 계정만 있으면 되고, 내 지메일이나 드라이브에 있는 자료를 그대로 불러다 쓸 수 있어요.",
     howToStart:
       "gemini.google.com에 구글 계정으로 로그인하면 돼요. 안드로이드 폰에는 이미 깔려 있어요.",
     pricingKind: "FREEMIUM",
-    priceNote: "이미지는 무료로 하루 20장까지 되고 매일 다시 차요. 카드 등록도 필요 없어요.",
+    priceNote: "이미지는 무료로 하루 20장까지 되고 매일 다시 차요. 카드 등록도 필요 없어요. 메일과 일정을 맡기는 에이전트도 무료예요(만 18세 이상 개인 계정, 순서대로 열려요).",
     studentFree: true,
     koreanLevel: "GOOD",
     koreanNote:
@@ -169,6 +174,148 @@ export const SEED_TOOLS: SeedTool[] = [
     platforms: ["WEB", "IOS", "ANDROID"],
     caution: "예전의 클로바X는 2026년 4월에 문을 닫았어요. 그 자리를 대신하는 서비스예요.",
     aliases: ["네이버", "클로바", "클로바X", "하이퍼클로바", "naver"],
+  },
+
+  // --- 일 맡기기 -----------------------------------------------------------
+  // 답을 주는 게 아니라 내 계정으로 일을 끝내는 쪽(SPEC 29). 조사일 2026-12-30.
+  // 계정·카드·메일을 맡기는 도구라 caution에는 "무엇이 위험한가"를 먼저 적는다.
+  //
+  // ChatGPT 닷츠와 제미나이 에이전트는 따로 넣지 않았다. 앱 안의 기능이지 사람이 따로
+  // 여는 도구가 아니라서(규칙 4) ChatGPT·Gemini의 alsoFor에 AGENT를 넣었다.
+  // 클로드 듀엣은 자기 앱이 따로 있어서 클로드 코드처럼 도구로 넣는다.
+  // 모두의 AI 3종(에이닷올·톡톡박사·이음큐브)은 SPEC 28.2에 따라 직접 써 본 뒤 넣는다.
+  {
+    slug: "pickle",
+    name: "피클",
+    maker: "Pickle",
+    purpose: "AGENT",
+    origin: "GLOBAL",
+    summary:
+      "식당에 전화를 걸고, 기차표를 끊고, 물건을 주문하는 일을 말 한마디로 대신 해줘요.",
+    howToStart:
+      "앱을 받아 가입하면 돼요. 초대 링크가 있어야 바로 열릴 수 있어요. 처음에는 식당 예약 전화처럼 가벼운 일부터 시켜 보세요.",
+    pricingKind: "FREEMIUM",
+    priceNote:
+      "한국 계정은 무료예요. 하루 사용량이 정해져 있고 매일 새벽 4시에 다시 차요. 다른 나라에서는 유료라서 바뀔 수 있어요.",
+    koreanLevel: "NATIVE",
+    koreanNote:
+      "한국인 창업팀이 만들어 한국에서 먼저 시작했어요. 국내 번호로 한국어 전화도 걸어줘요. 본사는 미국이에요.",
+    siteUrl: "https://pickle.com",
+    logoUrl: "/logos/pickle.png",
+    platforms: ["IOS", "ANDROID", "DESKTOP"],
+    caution:
+      "권한이 있는 직원은 대화 내용을 볼 수 있다고 공식 안내에 적혀 있어요. 금융 문서를 암호화하지 않고 저장한다는 의혹 보도(2026년 12월)도 있었으니, 신분증이나 금융 서류는 넣지 않는 게 안전해요.",
+    aliases: ["pickle", "피클AI", "피클 에이전트", "AI 비서"],
+  },
+  {
+    slug: "muse",
+    name: "메타 뮤즈",
+    maker: "Meta",
+    developerSlug: "meta",
+    purpose: "AGENT",
+    origin: "GLOBAL",
+    summary:
+      "앱을 닫아도 시킨 일을 이어서 해요. 인스타그램에 저장해 둔 게시물로 주말 계획도 짜줘요.",
+    howToStart:
+      "muse.ai나 앱에서 메타 계정으로 로그인하면 돼요. 이름이 비슷한 앱이 많으니 만든 곳이 Meta Platforms인지 보고 받으세요.",
+    pricingKind: "FREEMIUM",
+    priceNote:
+      "기본 기능은 무료이고 사용량은 매주 다시 차요. 더 많이 쓰려면 유료 구독이 있어요.",
+    koreanLevel: "GOOD",
+    koreanNote:
+      "앱과 대화 모두 한국어가 돼요. 11번가·무신사·요기요 같은 국내 서비스와도 제휴했어요. PC 앱에는 영어가 조금 남아 있어요.",
+    siteUrl: "https://muse.ai",
+    logoUrl: "/logos/muse.png",
+    platforms: ["WEB", "IOS", "ANDROID", "DESKTOP"],
+    caution:
+      "한국에서는 전화를 대신 걸어주지 않아요. 쿠팡처럼 AI 접속을 막아 둔 곳의 일도 못 해요. 성인만 쓸 수 있어요.",
+    aliases: ["muse", "뮤즈", "meta muse", "메타뮤즈", "메타 AI", "AI 비서"],
+  },
+  {
+    slug: "naver-bird",
+    name: "네이버 버드",
+    maker: "네이버",
+    developerSlug: "naver",
+    purpose: "AGENT",
+    origin: "KR",
+    summary:
+      "네이버 쇼핑·예약·지도·캘린더를 오가며 찾고, 예약하고, 일정에 넣는 것까지 이어서 해줘요.",
+    howToStart:
+      "앱을 받아 네이버 아이디로 로그인하고 본인 인증을 하면 돼요. 초대받은 사람부터 열려서, 초대가 없으면 대기 명단에 올려야 해요.",
+    pricingKind: "FREE",
+    priceNote: "무료예요. 하루에 쓸 수 있는 양은 정해져 있어요.",
+    koreanLevel: "NATIVE",
+    siteUrl: "https://bird.naver.com",
+    logoUrl: "/logos/naver-bird.png",
+    platforms: ["IOS", "ANDROID"],
+    caution:
+      "만 19세 이상만 쓸 수 있고 PC에서는 안 돼요. 전화를 대신 거는 기능은 아직 없어요.",
+    aliases: ["bird", "버드", "네이버버드", "naver bird", "네이버 에이전트", "AI 비서"],
+  },
+  {
+    slug: "vooy",
+    name: "부이",
+    maker: "부이코리아",
+    purpose: "AGENT",
+    origin: "KR",
+    summary:
+      "식당과 항공권을 찾아 비교하고 예약을 도와줘요. 친구의 AI 비서와 약속 날짜를 맞추기도 해요.",
+    howToStart:
+      "앱을 받거나 웹에서 시작할 수 있어요. 가입할 때 초대 코드를 물어볼 수 있어요.",
+    pricingKind: "FREEMIUM",
+    priceNote:
+      "기본은 무료예요. 하루 사용량에 한도를 둘 수 있다고 약관에 적혀 있어요. 다른 회사의 고급 모델을 골라 쓰려면 따로 충전해요.",
+    koreanLevel: "NATIVE",
+    siteUrl: "https://vooy.com/ko",
+    logoUrl: "/logos/vooy.png",
+    platforms: ["WEB", "IOS", "ANDROID"],
+    caution:
+      "맡긴 주문이나 예약의 최종 책임은 이용자에게 있다고 약관에 적혀 있어요. 마지막 결제는 직접 해야 하고, AI 접속을 막아 둔 쇼핑몰이나 배달 앱의 일은 못 해요.",
+    aliases: ["vooy", "부이AI", "AI 비서"],
+  },
+  {
+    slug: "claude-duet",
+    name: "클로드 듀엣",
+    maker: "Anthropic",
+    developerSlug: "anthropic",
+    purpose: "AGENT",
+    origin: "GLOBAL",
+    summary:
+      "메일과 일정을 먼저 살펴보고 아침마다 할 일을 정리해 줘요. 장보기보다 회사 일에 맞아요.",
+    howToStart:
+      "Claude 유료 요금제를 쓰고 있다면 앱이나 claude.ai/duet에서 같은 계정으로 로그인하면 돼요.",
+    pricingKind: "PAID",
+    priceNote:
+      "Claude 유료 요금제에 들어 있어요. 따로 더 내는 돈은 없고, Claude와 사용량을 나눠 써요.",
+    koreanLevel: "GOOD",
+    siteUrl: "https://claude.com/product/claude-duet",
+    logoUrl: "/logos/claude-duet.png",
+    platforms: ["WEB", "IOS", "ANDROID", "DESKTOP"],
+    caution:
+      "Claude 무료 요금제로는 쓸 수 없어요. 한국에서는 물건 결제나 전화 걸기를 대신 해주지 않아요.",
+    aliases: ["claude duet", "듀엣", "duet", "클로드듀엣", "AI 비서"],
+  },
+  {
+    slug: "manus",
+    name: "마누스",
+    maker: "Manus AI",
+    purpose: "AGENT",
+    alsoFor: ["RESEARCH", "SLIDES", "CODE"],
+    origin: "GLOBAL",
+    summary:
+      "답만 주는 게 아니라 시킨 일을 끝까지 해요. 자료를 찾고 파일을 만들고 사이트를 돌아다니며 결과물을 내놔요.",
+    howToStart: "웹에 가입하고 시킬 일을 한 줄로 적으면 돼요. 앱과 PC 프로그램도 있어요.",
+    pricingKind: "FREEMIUM",
+    priceNote:
+      "무료 플랜이 있고 크레딧은 결제 주기마다 다시 차요. 매일 차는 방식이 아니라서 아껴 써야 해요.",
+    koreanLevel: "GOOD",
+    koreanNote: "공식 문서를 한국어로 운영해요. 한국어로 지시해도 알아들어요.",
+    siteUrl: "https://manus.im",
+    logoUrl: "/logos/manus.png",
+    platforms: ["WEB", "DESKTOP", "IOS", "ANDROID"],
+    caution:
+      "일 하나에 크레딧이 꽤 많이 들어가요. 무료 크레딧은 '몇 번 시켜보는' 정도지 계속 쓰는 용도가 아니에요.",
+    aliases: ["manus", "마누스AI", "매너스", "마뉴스"],
   },
 
   // --- 자료조사 · 논문 -----------------------------------------------------
@@ -776,28 +923,6 @@ export const SEED_TOOLS: SeedTool[] = [
   // --- 만능 에이전트 -------------------------------------------------------
   // 대화만 하는 게 아니라 **대신 일까지 해주는** 쪽. 대표 용도를 하나로 정하기
   // 어려운 종류라 alsoFor를 넉넉히 준다. 그래야 "PPT 만들려면?" 탭에서도 뜬다.
-  {
-    slug: "manus",
-    name: "마누스",
-    maker: "Manus AI",
-    purpose: "CHAT",
-    alsoFor: ["RESEARCH", "SLIDES", "CODE"],
-    origin: "GLOBAL",
-    summary:
-      "답만 주는 게 아니라 시킨 일을 끝까지 해요. 자료를 찾고 파일을 만들고 사이트를 돌아다니며 결과물을 내놔요.",
-    howToStart: "웹에 가입하고 시킬 일을 한 줄로 적으면 돼요. 앱과 PC 프로그램도 있어요.",
-    pricingKind: "FREEMIUM",
-    priceNote:
-      "무료 플랜이 있고 크레딧은 결제 주기마다 다시 차요. 매일 차는 방식이 아니라서 아껴 써야 해요.",
-    koreanLevel: "GOOD",
-    koreanNote: "공식 문서를 한국어로 운영해요. 한국어로 지시해도 알아들어요.",
-    siteUrl: "https://manus.im",
-    logoUrl: "/logos/manus.png",
-    platforms: ["WEB", "DESKTOP", "IOS", "ANDROID"],
-    caution:
-      "일 하나에 크레딧이 꽤 많이 들어가요. 무료 크레딧은 '몇 번 시켜보는' 정도지 계속 쓰는 용도가 아니에요.",
-    aliases: ["manus", "마누스AI", "매너스", "마뉴스"],
-  },
   {
     slug: "genspark",
     name: "젠스파크",

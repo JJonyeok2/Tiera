@@ -80,7 +80,7 @@ describe("프롬프트", () => {
     for (const key of ["purpose", "alsoFor", "pricingKind", "koreanLevel", "platforms", "studentFree"]) {
       expect(p).toContain(key);
     }
-    for (const v of ["CHAT", "RESEARCH", "TRANSLATE", "SLIDES", "NOTE", "IMAGE", "VIDEO", "AVATAR", "AUDIO", "WEBSITE", "CODE",
+    for (const v of ["CHAT", "AGENT", "RESEARCH", "TRANSLATE", "SLIDES", "NOTE", "IMAGE", "VIDEO", "AVATAR", "AUDIO", "WEBSITE", "CODE",
       "FREE", "FREEMIUM", "TRIAL", "PAID", "NATIVE", "GOOD", "PARTIAL", "NONE", "UNKNOWN",
       "WEB", "IOS", "ANDROID", "DESKTOP", "EXTENSION", "PLUGIN"]) {
       expect(p).toContain(v);

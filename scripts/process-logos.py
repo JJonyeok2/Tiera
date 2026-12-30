@@ -20,6 +20,8 @@
 #     zaemit               zaemit.kr 헤더 워드마크 SVG에서 'Z' 마크만 잘라냄 (파비콘과 같은 모양)
 #   2026-10-05 추가분(wix·framer·google-ai-studio·bolt·replit·v0·base44)은 변환 서비스로
 #   180~256px를 받았다.
+#   2026-12-30 추가분(pickle·muse·naver-bird·vooy·claude-duet)은 한국 앱스토어의 공식 앱
+#   페이지에 뜬 아이콘을 화면에서 잘라 왔다(약 190px). 둥근 모서리 바깥은 투명으로 뺐다.
 #   clova-note는 구하지 못했다(사이트 접근 불가, 변환 서비스에도 없음) —
 #   카드에서 첫 글자 타일로 나간다.
 #

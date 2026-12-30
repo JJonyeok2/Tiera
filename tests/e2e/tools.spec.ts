@@ -85,6 +85,8 @@ test("탭에 적힌 숫자와 실제 목록 개수가 같다", async ({ page }) 
 test("한국 필터가 한국 도구만 남긴다", async ({ page }) => {
   await page.goto("/?origin=KR");
   const cards = page.locator("main ul > li");
+  // 목록은 스트리밍으로 늦게 온다. 기다리지 않고 세면 가끔 0개가 나온다.
+  await expect(cards.first()).toBeVisible();
   const n = await cards.count();
   expect(n).toBeGreaterThan(5);
   for (let i = 0; i < n; i++) {
@@ -276,6 +278,8 @@ test("용도 탭에서는 그 용도가 본업인 도구가 겸하는 도구보�
   // 예전엔 enum 순서 때문에 감마(발표자료)·캔바가 웹사이트 탭 맨 위를 차지했다.
   await page.goto("/?for=WEBSITE");
   const rows = page.locator("main ul > li a[data-purpose]");
+  // 목록은 스트리밍으로 늦게 온다. 기다리지 않고 세면 가끔 0개가 나온다.
+  await expect(rows.first()).toBeVisible();
   const purposes = await rows.evaluateAll((els) =>
     els.map((e) => e.getAttribute("data-purpose")),
   );
@@ -295,6 +299,8 @@ test("용도 탭 안에서는 많이 쓰는 도구가 먼저 나온다 (SPEC 24)
   // 찾는 캡컷이 그 아래에 있었다.
   await page.goto("/?for=VIDEO");
   const rows = page.locator("main ul > li a[data-purpose]");
+  // 목록은 스트리밍으로 늦게 온다. 기다리지 않고 세면 가끔 0개가 나온다.
+  await expect(rows.first()).toBeVisible();
   const list = await rows.evaluateAll((els) =>
     els.map((e) => ({
       slug: (e.getAttribute("href") ?? "").replace("/tools/", ""),
@@ -387,6 +393,34 @@ test("둘러보기 버튼은 떠 있다가 목록이 보이면 사라진다", as
   // 다시 맨 위로 올라가면 돌아온다.
   await page.evaluate(() => window.scrollTo(0, 0));
   await expect(cue).toHaveCSS("opacity", "1");
+});
+
+test("일 맡기기 탭에 피클·뮤즈가 본업으로, ChatGPT·Gemini가 겸업으로 뜬다 (SPEC 29)", async ({
+  page,
+}) => {
+  await page.goto("/?for=AGENT");
+  const rows = main(page).locator("ul > li a[data-purpose]");
+  // 목록은 스트리밍으로 늦게 온다. 기다리지 않고 세면 가끔 0개가 나온다.
+  await expect(rows.first()).toBeVisible();
+  const list = await rows.evaluateAll((els) =>
+    els.map((e) => [
+      (e.getAttribute("href") ?? "").replace("/tools/", ""),
+      e.getAttribute("data-purpose"),
+    ]),
+  );
+  const home = list.filter(([, p]) => p === "AGENT").map(([s]) => s);
+  const guest = list.filter(([, p]) => p !== "AGENT").map(([s]) => s);
+  expect(home).toEqual(
+    expect.arrayContaining(["pickle", "muse", "naver-bird", "vooy", "claude-duet", "manus"]),
+  );
+  expect(guest).toEqual(expect.arrayContaining(["chatgpt", "gemini"]));
+});
+
+test("첫 화면 목록 머리에서 한국 도구만 볼 수 있다 (SPEC 29.3)", async ({ page }) => {
+  // 고르기 칸에서 빠진 대신 목록 제목 옆으로 옮겼다. 길이 아예 없어지면 안 된다.
+  await page.goto("/");
+  await main(page).locator('#all-tools a[href="/?origin=KR"]').click();
+  await expect(page).toHaveURL(/origin=KR/);
 });
 
 test("키 큰 화면에서는 고르기 칸이 남는 높이를 채운다", async ({ page }) => {

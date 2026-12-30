@@ -11,6 +11,8 @@
  *
  * 비어 있는 도구와 이유:
  * - papago, clova-note: 네이버 도움말이 확인 도구에서 차단돼 열어 보지 못했다.
+ * - muse, naver-bird: 작업 환경에서 사이트가 막혀 열어 보지 못했다(2026-12-30).
+ * - vooy: 회사 소개와 블로그만 있고 사용 가이드 페이지를 찾지 못했다.
  * - supertone-play: 공식 가이드 페이지가 엉뚱한 도메인으로 리다이렉트된다.
  *
  * 인프런 "지금 무료" 표시는 기간 한정일 수 있다. tests/seed-tools.test.ts가 형식을
@@ -64,6 +66,30 @@ export const LEARN_LINKS: Record<string, LearnLink[]> = {
       lang: "en",
       by: "Anthropic 아카데미",
       note: "프로젝트·아티팩트·리서치로 일상 업무에 쓰는 법 (무료, 수료증)",
+    },
+  ],
+  // --- 일 맡기기 (2026-12-30 확인) -----------------------------------------
+  pickle: [
+    {
+      title: "피클 도움말",
+      url: "https://pickle.com/help",
+      kind: "OFFICIAL",
+      lang: "ko",
+      by: "Pickle",
+      note: "일 시키는 법, 결제 전 확인, 계정 보관함, 누가 내 정보를 볼 수 있는지",
+    },
+  ],
+  muse: [],
+  "naver-bird": [],
+  vooy: [],
+  "claude-duet": [
+    {
+      title: "Claude Duet 소개",
+      url: "https://claude.com/product/claude-duet",
+      kind: "OFFICIAL",
+      lang: "en",
+      by: "Anthropic",
+      note: "아침 브리핑, 자리를 비운 동안 하는 일, 내보내기 전 확인 방식",
     },
   ],
   gemini: [

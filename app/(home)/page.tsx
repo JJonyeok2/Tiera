@@ -207,8 +207,7 @@ export default async function HomePage({
       )}
 
       {/* 한국 필터는 탭과 다른 줄, 다른 모양으로 둔다. 같은 알약이면 '용도 하나'로 읽혔다.
-          첫 화면에서는 고르는 칸 중 하나(TaskChooser 마지막 칸)가 같은 일을 하므로 빼고,
-          그 자리에 목록 제목만 둔다. */}
+          첫 화면에서는 켜고 끄는 단추가 아니라 목록 제목 옆의 링크로 둔다(SPEC 29.3). */}
       <div
         id={landing ? "all-tools" : undefined}
         // 첫 화면에서는 목록 제목도 섹션들과 같이 커지며 들어온다(app/globals.css).
@@ -220,8 +219,15 @@ export default async function HomePage({
               전체 도구
             </h2>
             <SortNote />
-            <div className="ml-auto">
+            <div className="ml-auto flex items-center gap-x-3">
               <LabelGuide />
+              <Link
+                href="/?origin=KR"
+                className="rounded-lg px-2.5 py-1.5 text-small text-[var(--color-text-mute)] transition hover:bg-[var(--color-surface)] hover:text-[var(--color-text-dim)]"
+              >
+                한국에서 만든 것만
+                <span className="ml-1.5 tabular-nums opacity-70">{krCount}</span>
+              </Link>
             </div>
           </>
         ) : (

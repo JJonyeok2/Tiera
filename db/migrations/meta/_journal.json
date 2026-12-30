@@ -71,6 +71,13 @@
       "when": 1795526215391,
       "tag": "0009_jazzy_vivisector",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1798619675660,
+      "tag": "0010_heavy_banshee",
+      "breakpoints": true
     }
   ]
 }
